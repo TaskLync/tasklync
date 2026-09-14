@@ -46,9 +46,9 @@ export function Header() {
         role="banner"
         className={[
           "fixed left-0 right-0 top-0 z-50 px-6 lg:px-10",
-          "transition-[background-color,border-color,box-shadow] duration-300 ease-out",
+          "transition-[background-color,border-color,box-shadow,margin,border-radius] duration-300 ease-out",
           solid
-            ? "bg-[#FAF9F6]/92 backdrop-blur-[18px] backdrop-saturate-150 border-b border-[#1F6F5F]/10 shadow-[0_1px_28px_rgba(0,0,0,0.07)]"
+            ? "mx-3 mt-3 lg:mx-6 lg:mt-4 rounded-full bg-[#FAF9F6]/92 backdrop-blur-[18px] backdrop-saturate-150 border border-[#1F6F5F]/10 shadow-[0_1px_28px_rgba(0,0,0,0.07)]"
             : "bg-transparent border-b border-transparent",
         ].join(" ")}
       >
@@ -56,7 +56,7 @@ export function Header() {
           className={[
             "mx-auto max-w-[1240px] flex items-center justify-between gap-6",
             "transition-[height] duration-300",
-            solid ? "h-[66px]" : "h-[80px]",
+            solid ? "h-[72px]" : "h-[86px]",
           ].join(" ")}
         >
           {/* ── Logo ── */}
