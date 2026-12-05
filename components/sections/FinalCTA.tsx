@@ -1,14 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { useToast } from "@/components/ui/Toast";
+import { DownloadButtons } from "@/components/download/DownloadButtons";
 
 export function FinalCTA() {
-  const { show } = useToast();
-
   return (
     <section className="relative overflow-hidden bg-[#F7F7F5] py-16 md:py-24">
-
       {/* Dot texture */}
       <div
         className="pointer-events-none absolute inset-0 z-0"
@@ -18,9 +14,7 @@ export function FinalCTA() {
         }}
       />
 
-      {/* Constrain to 1200px with side margins */}
       <div className="relative z-10 mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16">
-
         {/* Green card */}
         <div
           className="relative overflow-hidden rounded-[20px]"
@@ -29,7 +23,6 @@ export function FinalCTA() {
             boxShadow: "0 24px 80px rgba(31,111,95,0.3), inset 0 1px 0 rgba(255,255,255,0.1)",
           }}
         >
-          {/* Subtle blobs */}
           <div
             className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full opacity-20"
             style={{ background: "radial-gradient(circle,#6FCF97 0%,transparent 70%)" }}
@@ -39,17 +32,15 @@ export function FinalCTA() {
             style={{ background: "radial-gradient(circle,#0D1F1C 0%,transparent 70%)" }}
           />
 
-          {/* Card content */}
-          <div className="relative z-10 flex flex-col items-center text-center px-8 py-14 md:px-20 md:py-20">
-
+          <div className="relative z-10 flex flex-col items-center px-6 py-14 text-center sm:px-10 md:px-20 md:py-20">
             {/* Eyebrow */}
-            <span className="font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50 mb-4">
-              Available on iOS & Android
+            <span className="mb-4 font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
+              Now serving Faisalabad
             </span>
 
             {/* Headline */}
             <h2
-              className="font-['Fredoka'] font-bold text-white leading-[1.05] tracking-[-0.02em] mb-4"
+              className="mb-5 font-['Fredoka'] font-bold leading-[1.05] tracking-[-0.02em] text-white"
               style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
               Ready to get{" "}
@@ -65,40 +56,18 @@ export function FinalCTA() {
               </span>
             </h2>
 
-            {/* Subtitle */}
-            <p className="hidden md:block font-['Poppins'] text-[15px] leading-[1.72] text-white/55 mb-10 max-w-md">
+            {/* Subtitle (visible on all screens now) */}
+            <p className="mb-9 max-w-md font-['Poppins'] text-[14px] leading-[1.7] text-white/75 md:mb-10 md:text-[15px]">
               Download the TaskLync app and connect with verified professionals
               in minutes, wherever you are.
             </p>
 
-            {/* App store buttons */}
-            <div className="flex items-center justify-center gap-4 flex-wrap">
-              <button
-                onClick={() =>
-                  show({
-                    message:
-                      "TaskLync App isn't available yet, join the waitlist to get notified the moment we launch in your city.",
-                    variant: "success",
-                  })
-                }
-                className="cursor-pointer border-none bg-transparent p-0"
-                aria-label="Get it on Google Play"
-              >
-                <Image
-                  src="/images/home/play-store.webp"
-                  alt="Get it on Google Play"
-                  width={200}
-                  height={58}
-                  className="h-17 w-auto"
-                />
-              </button>
-            </div>
-
-            {/* Fine print */}
-            <p className="font-['Poppins'] mt-6 text-[11px] tracking-[0.01em] text-white/35">
-              Find and book trusted professionals near you.
-            </p>
-
+            {/* App store buttons: column layout so any helper text sits UNDER the buttons */}
+            <DownloadButtons
+              audience="customer"
+              tone="dark"
+              className="flex w-full flex-col items-center text-center"
+            />
           </div>
         </div>
       </div>

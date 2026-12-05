@@ -8,20 +8,20 @@ import logo from "@/public/images/logo/tasklync-logo-primary@2x.png";
 
 import { NAV_LINKS } from "@/config/nav";
 import { MobileMenu } from "./MobileMenu";
-import { useWaitlist } from "@/components/waitlist/WaitlistContext";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { openModal } = useWaitlist();
   const { track } = useAnalytics();
   const pathname = usePathname();
 
   // Pages where navbar should always appear solid (no transparent state)
-  const forceSolid = pathname === "/blog" ||
-  pathname.startsWith("/blog/");
+  const SOLID_ROUTES = ["/blog", "/download", "/careers"];
+  const forceSolid = SOLID_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
 
   const solid = scrolled || forceSolid;
 
@@ -59,7 +59,7 @@ export function Header() {
             solid ? "h-[72px]" : "h-[86px]",
           ].join(" ")}
         >
-          {/* ── Logo ── */}
+          {/* Logo */}
           <Link
             href="/"
             aria-label="TaskLync Home"
@@ -86,7 +86,7 @@ export function Header() {
             </span>
           </Link>
 
-          {/* ── Desktop Navigation ── */}
+          {/* Desktop Navigation */}
           <nav
             aria-label="Primary navigation"
             className="hidden items-center lg:flex"
@@ -121,7 +121,7 @@ export function Header() {
             })}
           </nav>
 
-          {/* ── Desktop Actions ── */}
+          {/* Desktop Actions */}
           <div className="hidden items-center gap-3 lg:flex">
             <Link
               href="/for-professionals"
@@ -137,12 +137,9 @@ export function Header() {
               For Professionals
             </Link>
 
-            <button
-              type="button"
-              onClick={() => {
-                openModal();
-                track(ANALYTICS_EVENTS.NAV_CTA_CLICKED);
-              }}
+            <Link
+              href="/download"
+              onClick={() => track(ANALYTICS_EVENTS.NAV_CTA_CLICKED)}
               className={[
                 "cursor-pointer inline-flex items-center rounded-full px-6 py-[0.5625rem]",
                 "font-['Poppins'] text-[0.875rem] font-semibold text-white",
@@ -151,11 +148,11 @@ export function Header() {
                 "hover:bg-[#18594c] hover:shadow-[0_4px_18px_rgba(31,111,95,0.38)]",
               ].join(" ")}
             >
-              Get Started
-            </button>
+              Download App
+            </Link>
           </div>
 
-          {/* ── Mobile Hamburger ── */}
+          {/* Mobile Hamburger */}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

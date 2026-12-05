@@ -1,13 +1,14 @@
+// components/blog/PostGrid.tsx
 import { Fragment } from 'react'
 import type { BlogListItem } from '@/types/blog'
 import { PostCard } from './PostCard'
-import { NewsletterBlock } from './NewsletterBlock'
+import { AppDownloadBlock } from './AppDownloadBlock'
 
 interface Props {
   posts: BlogListItem[]
 }
 
-const NEWSLETTER_INTERVAL = 6
+const PROMO_INTERVAL = 6
 
 export function PostGrid({ posts }: Props) {
   return (
@@ -16,10 +17,10 @@ export function PostGrid({ posts }: Props) {
         {posts.map((post, index) => (
           <Fragment key={post.slug}>
             <PostCard post={post} />
-            {(index + 1) % NEWSLETTER_INTERVAL === 0 &&
+            {(index + 1) % PROMO_INTERVAL === 0 &&
               index !== posts.length - 1 && (
                 <div className="col-span-1 sm:col-span-2 lg:col-span-3">
-                  <NewsletterBlock />
+                  <AppDownloadBlock />
                 </div>
               )}
           </Fragment>

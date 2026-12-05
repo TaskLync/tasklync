@@ -4,7 +4,7 @@ import HowItWorksHero from "@/components/sections/HowitWorkHero";
 import HowItWorks from "@/components/sections/HowItWorks";
 import PageHero from "@/components/sections/PageHero";
 import ProSteps from "@/components/sections/ProSteps";
-import WaitlistCTA from "@/components/sections/WaitListCTA";
+import LaunchCTA from "@/components/sections/LaunchCTA";
 
 import { generateMetadata } from "@/lib/seo/metadata";
 import {
@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
 
       <HowItWorks />
       <ProSteps />
-      <WaitlistCTA />
+      <LaunchCTA />
       <FAQ />
       <FinalCTA />
     </main>

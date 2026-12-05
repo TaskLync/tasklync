@@ -1,15 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useToast } from "@/components/ui/Toast";
-
-function ShieldIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[16px] w-[16px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    </svg>
-  );
-}
+import { DownloadLink } from "@/components/download/DownloadLink";
 
 function ChevronRight() {
   return (
@@ -20,8 +12,6 @@ function ChevronRight() {
 }
 
 export function SafetyHero() {
-  const { show } = useToast();
-
   return (
     <section
       aria-label="Safety at TaskLync"
@@ -65,19 +55,7 @@ export function SafetyHero() {
         {/* CTAs */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Primary — Download App */}
-          <a
-            onClick={() =>
-              show({
-                message:
-                  "TaskLync App isn't available yet, join the waitlist to get notified the moment we launch in your city.",
-                variant: "success",
-              })
-            }
-            className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#1F6F5F] px-6 py-[11px] font-['Poppins'] text-[0.875rem] font-semibold text-white transition-[background,box-shadow] duration-200 hover:bg-[#18594c] hover:shadow-[0_4px_20px_rgba(31,111,95,0.55)] active:scale-[0.97]"
-          >
-            <ShieldIcon />
-            Download App
-          </a>
+          <DownloadLink audience="customer" />
 
           {/* Secondary — Learn More */}
           <Link

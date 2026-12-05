@@ -5,7 +5,7 @@ import ForProfessionalsPage from "@/components/sections/ForProfessionals";
 import { HomeHero } from "@/components/sections/HomeHero";
 import HowItWorks from "@/components/sections/HowItWorks";
 import SocialProof from "@/components/sections/SocialProof";
-import WaitlistCTA from "@/components/sections/WaitListCTA";
+import LaunchCTA from "@/components/sections/LaunchCTA";
 
 import { generateMetadata } from "@/lib/seo/metadata";
 import {
@@ -43,7 +43,7 @@ export default function HomePage() {
         <HowItWorks />
         <Features />
         <ForProfessionalsPage />
-        <WaitlistCTA />
+        <LaunchCTA />
         <FAQ />
         <FinalCTA />
       </main>

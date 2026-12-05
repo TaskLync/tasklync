@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useToast } from "@/components/ui/Toast";
+import { DownloadLink } from "@/components/download/DownloadLink";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -32,7 +32,7 @@ const SLIDES: Slide[] = [
       </>
     ),
     sub: "Browse verified professionals nearby and book instantly, all from your phone.",
-    primaryCta: { label: "Download App", href: "#download" },
+    primaryCta: { label: "Download App", href: "/download?for=customer" },
     secondaryCta: { label: "Find a Pro", href: "/services" },
     transition: "door",
   },
@@ -46,7 +46,7 @@ const SLIDES: Slide[] = [
       </>
     ),
     sub: "Every professional is background verified, rated, and ready to deliver quality work.",
-    primaryCta: { label: "Download App", href: "#download" },
+    primaryCta: { label: "Download App", href: "/download?for=customer" },
     secondaryCta: { label: "Meet the Pros", href: "/for-professionals" },
     transition: "grid",
   },
@@ -60,7 +60,7 @@ const SLIDES: Slide[] = [
       </>
     ),
     sub: "Real time dispatch. Fast response. Fair pricing. Zero hidden fees.",
-    primaryCta: { label: "Download App", href: "#download" },
+    primaryCta: { label: "Download App", href: "/download?for=customer" },
     secondaryCta: { label: "How It Works", href: "/how-it-works" },
     transition: "diagonal",
   },
@@ -74,7 +74,7 @@ const SLIDES: Slide[] = [
       </>
     ),
     sub: "Escrow payments, ID verified pros, and our TaskLync guarantee every single booking.",
-    primaryCta: { label: "Download App", href: "#download" },
+    primaryCta: { label: "Download App", href: "/download?for=customer" },
     secondaryCta: { label: "Our Guarantee", href: "/safety" },
     transition: "iris",
   },
@@ -88,22 +88,21 @@ const SLIDES: Slide[] = [
       </>
     ),
     sub: "A movement to formalize home services and empower skilled workers across Pakistan.",
-    primaryCta: { label: "Download App", href: "#download" },
+    primaryCta: { label: "Download App", href: "/download?for=customer" },
     secondaryCta: { label: "Our Story", href: "/blog/our-founding-story" },
     transition: "venetian",
   },
   {
     image: "tasklync-home-services-coverage-across-pakistan-cities.png",
-    alt: "Aerial drone view of Pakistani city neighbourhoods showing TaskLync city-wide service coverage",
+    alt: "Aerial view of Faisalabad neighbourhoods where TaskLync is now available",
     headline: (
       <>
-        Every Street.{" "}
-        <em className="not-italic text-[#4ECBA5]">Every Home.</em>{" "}
-        Every City.
+        Now Serving{" "}
+        <em className="not-italic text-[#4ECBA5]">Faisalabad</em>
       </>
     ),
-    sub: "From Karachi to Lahore to Faisalabad, scaling across Pakistan, one city at a time.",
-    primaryCta: { label: "Download App", href: "#download" },
+    sub: "Download the TaskLync app to check available services in your area. We are expanding across Faisalabad.",
+    primaryCta: { label: "Download App", href: "/download?for=customer" },
     secondaryCta: { label: "See Coverage", href: "/blog/where-is-tasklync-available-right-now" },
     transition: "cube",
   },
@@ -238,14 +237,6 @@ const RUNNERS: Record<TransitionType, Runner> = {
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
 
-function DownloadIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[16px] w-[16px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M17 12l-5 5-5-5M12 17V3M5 21h14" />
-    </svg>
-  );
-}
-
 function ChevronRight() {
   return (
     <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -265,8 +256,6 @@ function NavArrow({ dir }: { dir: "left" | "right" }) {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function HomeHero() {
-  const { show } = useToast();
-
   const [current, setCurrent] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -407,7 +396,7 @@ export function HomeHero() {
         aria-hidden
       />
 
-      {/* ── Content — centered ── */}
+      {/* ── Content ── */}
       <div className="absolute inset-0 z-20 flex flex-col items-start justify-end px-6 sm:px-10 lg:px-16 pb-20 sm:pb-16">
 
         {/* Headline */}
@@ -428,19 +417,7 @@ export function HomeHero() {
 
         {/* CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3" style={contentStyle(210)}>
-          <a
-            onClick={() =>
-              show({
-                message:
-                  "TaskLync App isn't available yet, join the waitlist to get notified the moment we launch in your city.",
-                variant: "success",
-              })
-            }
-            className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#1F6F5F] px-6 py-[11px] font-['Poppins'] text-[0.875rem] font-semibold text-white transition-[background,box-shadow] duration-200 hover:bg-[#18594c] hover:shadow-[0_4px_20px_rgba(31,111,95,0.55)] active:scale-[0.97]"
-          >
-            <DownloadIcon />
-            {slide.primaryCta.label}
-          </a>
+          <DownloadLink audience="customer" label={slide.primaryCta.label} />
 
           <Link
             href={slide.secondaryCta.href}
@@ -471,7 +448,7 @@ export function HomeHero() {
         <NavArrow dir="right" />
       </button>
 
-      {/* ── Story progress lines — floating above bottom, with horizontal margins ── */}
+      {/* ── Story progress lines ── */}
       <div
         role="tablist"
         aria-label="Story slides"
@@ -488,7 +465,6 @@ export function HomeHero() {
             onClick={() => goTo(i)}
             className="group relative flex-1 h-[3px] rounded-full overflow-hidden bg-white/20 cursor-pointer transition-transform duration-150 hover:scale-y-[1.8]"
           >
-            {/* Fill bar — animates across when active */}
             <span
               className="absolute inset-y-0 left-0 rounded-full bg-[#4ECBA5]"
               style={{

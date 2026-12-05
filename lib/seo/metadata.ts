@@ -216,8 +216,8 @@ export function generateLocationMetadata(
     : `Home Services in ${city.name}, ${city.state}`
 
   const description = service
-    ? `Find trusted ${service.name.toLowerCase()} professionals in ${city.name}. Verified, insured, and background-checked pros. Join the waitlist.`
-    : `Trusted home service professionals in ${city.name}, ${city.state}. Background-checked, insured, and ready to help. Join the TaskLync waitlist.`
+    ? `Find trusted ${service.name.toLowerCase()} professionals in ${city.name}. Verified, insured, and background-checked pros. Download the TaskLync app to check availability.`
+    : `Trusted home service professionals in ${city.name}, ${city.state}. Background-checked, insured, and ready to help. Download the TaskLync app to check availability in your area.`
 
   const path = service
     ? `/${city.slug}/${service.slug}`

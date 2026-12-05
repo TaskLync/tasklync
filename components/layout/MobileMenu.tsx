@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import type { NavItem } from "@/config/nav";
-import { useWaitlist } from "../waitlist/WaitlistContext";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 
@@ -15,7 +14,6 @@ interface MobileMenuProps {
 
 export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const { openModal } = useWaitlist();
   const { track } = useAnalytics();
 
   // Focus first focusable element when opened
@@ -37,7 +35,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
 
   return (
     <>
-      {/* ── Backdrop ── */}
+      {/* Backdrop */}
       <div
         aria-hidden="true"
         onClick={onClose}
@@ -52,7 +50,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
         }}
       />
 
-      {/* ── Drawer — slides from RIGHT ── */}
+      {/* Drawer: slides from RIGHT */}
       <div
         ref={panelRef}
         id="mobile-menu"
@@ -80,7 +78,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
           overflow: "hidden",
         }}
       >
-        {/* ── Top bar ── */}
+        {/* Top bar */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 20px 0" }}>
           <span style={{
             fontFamily: "'Fredoka', cursive",
@@ -109,11 +107,11 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
               lineHeight: 1,
             }}
           >
-            ✕
+            &#10005;
           </button>
         </div>
 
-        {/* ── Nav links ── */}
+        {/* Nav links */}
         <nav
           aria-label="Mobile navigation"
           style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 24px" }}
@@ -150,14 +148,14 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
                   }}
                 >
                   {link.label}
-                  <span style={{ fontSize: "0.9rem", color: "rgba(31,111,95,0.35)" }}>→</span>
+                  <span style={{ fontSize: "0.9rem", color: "rgba(31,111,95,0.35)" }}>&rarr;</span>
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* ── Bottom CTAs ── */}
+        {/* Bottom CTAs */}
         <div style={{ borderTop: "1px solid rgba(31,111,95,0.08)", padding: "20px" }}>
           <Link
             href="/for-professionals"
@@ -181,9 +179,9 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
             For Professionals
           </Link>
 
-          <button
+          <Link
+            href="/download"
             onClick={() => {
-              openModal();
               track(ANALYTICS_EVENTS.NAV_CTA_CLICKED);
               onClose();
             }}
@@ -198,14 +196,13 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
               fontSize: "0.8125rem",
               fontWeight: 600,
               color: "white",
-              border: "none",
-              cursor: "pointer",
+              textDecoration: "none",
               boxShadow: "0 4px 20px rgba(31,111,95,0.28)",
               boxSizing: "border-box",
             }}
           >
-            Get Started
-          </button>
+            Download App
+          </Link>
         </div>
       </div>
     </>

@@ -1,6 +1,8 @@
+// app/(marketing)/contact/page.tsx
 import ContactHero from "@/components/sections/contact/ContactHero";
-import PageHero from "@/components/sections/PageHero";
 import ContactTypeSelector from "@/components/sections/contact/ContactTypeSelector";
+import { ContactHeroSection } from "@/components/sections/contact/ContactHeroSection";
+import { getPublicForms } from "@/lib/forms/server";
 
 import { generateMetadata } from "@/lib/seo/metadata";
 import {
@@ -8,7 +10,8 @@ import {
   buildBreadcrumbSchema,
   buildOrganizationSchema,
 } from "@/lib/seo/schemas";
-import { ContactHeroSection } from "@/components/sections/contact/ContactHeroSection";
+
+export const revalidate = 60;
 
 export const metadata = generateMetadata({
   title: "Contact",
@@ -17,7 +20,9 @@ export const metadata = generateMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const forms = await getPublicForms("support,inquiry");
+
   const schema = buildSchemaGraph([
     buildOrganizationSchema(),
     buildBreadcrumbSchema([
@@ -28,18 +33,10 @@ export default function ContactPage() {
 
   return (
     <main>
-      {/* Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema),
-        }}
-      />
-
-      <ContactHeroSection/>
-
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <ContactHeroSection />
       <ContactHero />
-      <ContactTypeSelector />
+      <ContactTypeSelector forms={forms} />
     </main>
   );
 }

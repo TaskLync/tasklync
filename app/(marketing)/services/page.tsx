@@ -4,7 +4,7 @@ import HowItWorks from "@/components/sections/HowItWorks";
 import PageHero from "@/components/sections/PageHero";
 import ServiceCategoryGrid from "@/components/sections/ServiceCategoryGrid";
 import ServicesHero from "@/components/sections/ServiceHero";
-import WaitlistCTA from "@/components/sections/WaitListCTA";
+import LaunchCTA from "@/components/sections/LaunchCTA";
 
 import { generateMetadata } from "@/lib/seo/metadata";
 import {
@@ -41,7 +41,7 @@ export default function Page() {
         <div className="w-full">
           <ServiceCategoryGrid />
           <HowItWorks />
-          <WaitlistCTA />
+          <LaunchCTA />
           <FAQ />
           <FinalCTA />
         </div>

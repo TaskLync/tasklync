@@ -129,8 +129,8 @@ export default async function BlogPostPage({
 
         <InlineCTA
           headline="Ready to find a vetted professional?"
-          body="TaskLync connects homeowners with background-checked, reviewed home service professionals. Get early access when we launch."
-          cta="Join the Waitlist"
+          body="TaskLync is now serving Faisalabad. Download the app to check which services are available in your area."
+          cta="Download the app"
         />
 
         <AuthorBox author={post.authorData} />

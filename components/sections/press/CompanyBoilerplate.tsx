@@ -9,7 +9,7 @@ const boilerplates = [
   },
   {
     length: "Extended (for profiles and features)",
-    text: "TaskLync is a Pakistan based startup building infrastructure for trust in the home services industry. Founded in 2026, the company is focused on creating a platform where homeowners can discover and hire professionals through a more structured and verification driven experience. Rather than operating as a traditional classified marketplace, TaskLync is building systems around accountability, professional standards, and long term platform reliability. The company is currently in its early stage and is preparing for its initial launch while continuing to develop product infrastructure, professional onboarding systems, and marketplace operations.",
+    text: "TaskLync is a Pakistan based startup building infrastructure for trust in the home services industry. Founded in 2026, the company is focused on creating a platform where homeowners can discover and hire professionals through a more structured and verification driven experience. Rather than operating as a traditional classified marketplace, TaskLync is building systems around accountability, professional standards, and long term platform reliability. The company is in its early stage. It has launched in Faisalabad, Pakistan, and is onboarding professionals gradually while it continues to develop product infrastructure, professional onboarding systems, and marketplace operations.",
   },
 ];
 
@@ -17,7 +17,7 @@ const keyFacts = [
   ["Founded", "2026"],
   ["Headquarters", "Pakistan"],
   ["Industry", "Home Services Technology"],
-  ["Stage", "Pre Launch / Waitlist"],
+  ["Stage", "Early stage, launched in Faisalabad"],
   ["Website", "tasklync.pk"],
   ["Category", "Home Services Marketplace"],
   ["Focus", "Trust and Verification Infrastructure"],

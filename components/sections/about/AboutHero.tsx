@@ -1,17 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useToast } from "@/components/ui/Toast";
-
-function DownloadIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[16px] w-[16px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="7 10 12 15 17 10" />
-      <line x1="12" y1="15" x2="12" y2="3" />
-    </svg>
-  );
-}
+import { DownloadLink } from "@/components/download/DownloadLink";
 
 function ChevronRight() {
   return (
@@ -22,8 +12,6 @@ function ChevronRight() {
 }
 
 export function AboutHero() {
-  const { show } = useToast();
-
   return (
     <section
       aria-label="About TaskLync"
@@ -62,19 +50,7 @@ export function AboutHero() {
         {/* CTAs */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Primary — Download App */}
-          <a
-            onClick={() =>
-              show({
-                message:
-                  "TaskLync App isn't available yet, join the waitlist to get notified the moment we launch in your city.",
-                variant: "success",
-              })
-            }
-            className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[#1F6F5F] px-6 py-[11px] font-['Poppins'] text-[0.875rem] font-semibold text-white transition-[background,box-shadow] duration-200 hover:bg-[#18594c] hover:shadow-[0_4px_20px_rgba(31,111,95,0.55)] active:scale-[0.97]"
-          >
-            <DownloadIcon />
-            Download App
-          </a>
+          <DownloadLink audience="customer" />
           {/* Secondary — Our Story */}
           <Link
             href="/blog/our-founding-story"

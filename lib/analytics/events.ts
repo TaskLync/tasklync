@@ -9,18 +9,16 @@ export const ANALYTICS_EVENTS = {
   SCROLL_DEPTH:             'scroll_depth',          // { depth_pct: 25|50|75|90 }
 
   // CTA interactions
-  HERO_CTA_CLICKED:         'hero_cta_clicked',      // { cta_text }
+  HERO_CTA_CLICKED:         'hero_cta_clicked',      // { cta_text, audience }
   NAV_CTA_CLICKED:          'nav_cta_clicked',
   STICKY_CTA_CLICKED:       'sticky_cta_clicked',
   FINAL_CTA_CLICKED:        'final_cta_clicked',
 
-  // Waitlist funnel — track every step to find drop-off
-  WAITLIST_FORM_VIEWED:     'waitlist_form_viewed',
-  WAITLIST_FORM_STARTED:    'waitlist_form_started',    // first field interaction
-  WAITLIST_FORM_SUBMITTED:  'waitlist_form_submitted',  // submit button pressed
-  WAITLIST_SIGNUP_SUCCESS:  'waitlist_signup_success',  // { position }
-  WAITLIST_SIGNUP_ERROR:    'waitlist_signup_error',    // { error_message }
-  WAITLIST_ALREADY_JOINED:  'waitlist_already_joined',  // { position }
+  // App download funnel
+  DOWNLOAD_CLICKED:         'download_clicked',      // { audience: 'customer'|'worker', store: 'android'|'ios' }
+
+  // Forms (support, careers, enquiries)
+  FORM_SUBMITTED:           'form_submitted',        // { form: slug }
 
   // Engagement
   FAQ_EXPANDED:             'faq_expanded',          // { question_index }

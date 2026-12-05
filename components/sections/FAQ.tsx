@@ -12,7 +12,7 @@ interface FAQItem {
 const homeownerFAQs: FAQItem[] = [
   {
     q: "How quickly can I get a professional to my home?",
-    a: "Most requests are matched within minutes. Based on availability in your area, a professional can arrive the same day or at a scheduled time that suits you.",
+    a: "Where professionals are available in your area, requests can be matched quickly and scheduled for the same day or a time that suits you. Availability varies by location, service and time of day while we onboard professionals in Faisalabad.",
   },
   {
     q: "How do I know the professionals are trustworthy?",
@@ -24,14 +24,14 @@ const homeownerFAQs: FAQItem[] = [
   },
   {
     q: "Which cities is TaskLync available in?",
-    a: "TaskLync is launching city by city. Join the waitlist to get notified when it becomes available in your area.",
+    a: "TaskLync is now available in Faisalabad, Pakistan. Download the app to check available services in your area. Availability depends on your location and the service you choose, and some areas may not have professionals yet. We will expand to more cities over time.",
   },
 ];
 
 const professionalFAQs: FAQItem[] = [
   {
     q: "How much does it cost to join as a professional?",
-    a: "Joining TaskLync is free. There are no upfront fees or subscriptions. We only charge a small commission on completed jobs.",
+    a: "Joining TaskLync is free. There are no upfront fees or subscriptions, and TaskLync is currently commission-free. If fees are introduced later, we will tell you in advance.",
   },
   {
     q: "What does the verification process involve?",
@@ -39,7 +39,7 @@ const professionalFAQs: FAQItem[] = [
   },
   {
     q: "How does TaskLync help me grow my income?",
-    a: "You receive consistent local job requests without spending on advertising. Higher-rated professionals get better visibility and more booking opportunities.",
+    a: "You receive job requests from customers in your area without spending on advertising. How many requests you get depends on demand for your service and location, and higher-rated professionals get better visibility.",
   },
   {
     q: "What if a customer raises a dispute?",

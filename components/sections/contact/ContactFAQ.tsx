@@ -1,18 +1,16 @@
-import type { ContactType } from "./ContactTypeSelector";
-
-const faqs: Record<ContactType, { q: string; a: string }[]> = {
+const faqs: Record<string, { q: string; a: string }[]> = {
   support: [
     {
-      q: "I joined the waitlist. How and when will I get access?",
-      a: "TaskLync is currently rolling out in controlled phases. Access is granted in batches based on location, demand, and service availability. Once your area is activated, you will receive an email with onboarding instructions.",
+      q: "How do I find out which services are available near me?",
+      a: "Download the TaskLync app and enter your address. Availability depends on your location and the service you choose. TaskLync is now serving Faisalabad, but professionals are being onboarded gradually, so some services may not be available in every area yet.",
     },
     {
-      q: "I signed up but did not receive any confirmation email.",
-      a: "Please check your spam or promotions folder first. If it is not there, your submission may not have completed successfully. You can re join the waitlist at tasklync.pk/#waitlist and you will receive a confirmation shortly after submission.",
+      q: "I joined the waitlist earlier. What happens now?",
+      a: "TaskLync is now live in Faisalabad. You do not need a waitlist spot to use it: download the Customer app and sign in. If you are a professional, download the Worker app to apply.",
     },
     {
       q: "What happens if I have an issue with a booking or service?",
-      a: "Once the platform is live in your area, all booking related disputes are handled through the TaskLync resolution system. For pre-launch inquiries, select Support in this form and our team will guide you on how the process will work.",
+      a: "Use this form and choose a category, or raise a concern from the app. Our team reviews every request and will follow up by email.",
     },
   ],
 
@@ -49,11 +47,11 @@ const faqs: Record<ContactType, { q: string; a: string }[]> = {
   professional: [
     {
       q: "How do I apply to become a TaskLync professional?",
-      a: "Applications are submitted through tasklync.pk/for-professionals. All professionals go through a structured vetting process that includes identity verification, background screening, licence validation, and insurance checks.",
+      a: "Download the TaskLync Worker app from tasklync.pk/download and create your profile. All professionals go through a structured vetting process that includes identity verification, background screening, licence validation, and insurance checks.",
     },
     {
       q: "Is there a fee to join TaskLync?",
-      a: "There is no application fee. TaskLync earns a service fee per completed booking. The full fee structure is shared during onboarding before your profile is activated.",
+      a: "There is no application fee, and TaskLync is currently commission-free for professionals. If fees are introduced later, they will be announced in advance.",
     },
     {
       q: "What if my application is not approved?",
@@ -62,8 +60,9 @@ const faqs: Record<ContactType, { q: string; a: string }[]> = {
   ],
 };
 
-export default function ContactFAQ({ type }: { type: ContactType }) {
-  const items = faqs[type];
+export default function ContactFAQ({ type }: { type: string }) {
+  const items = faqs[type] ?? [];
+  if (items.length === 0) return null;
 
   return (
     <div>

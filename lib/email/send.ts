@@ -1,40 +1,7 @@
 // lib/email/send.ts
-import { siteConfig }    from "@/config/site";
-import { welcomeSubject, welcomeText, welcomeHTML } from "./templates/waitlist";
+import { siteConfig } from "@/config/site";
 
-interface SendWelcomeEmailParams {
-  email: string;
-  position: number;
-}
-
-export async function sendWelcomeEmail({ email, position }: SendWelcomeEmailParams) {
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "api-key": process.env.BREVO_API_KEY!,
-    },
-    body: JSON.stringify({
-      sender: {
-        email: siteConfig.contact.email.sender,
-        name:  siteConfig.contact.email.senderName,
-      },
-      to: [{ email }],
-      subject: welcomeSubject(position),
-      textContent: welcomeText({ position }),
-      htmlContent: welcomeHTML({ position }),
-    }),
-  });
-
-  if (!res.ok) {
-    const error = await res.json();
-    throw new Error(`Brevo API error: ${JSON.stringify(error)}`);
-  }
-
-  return res.json();
-}
-
-interface SendContactEmailParams {
+interface SendSubmissionEmailParams {
   to: string;
   subject: string;
   html: string;
@@ -42,13 +9,8 @@ interface SendContactEmailParams {
   replyTo?: string;
 }
 
-export async function sendContactEmail({
-  to,
-  subject,
-  html,
-  text,
-  replyTo,
-}: SendContactEmailParams) {
+/** Supplementary notification only. The admin panel is the system of record. */
+export async function sendSubmissionEmail({ to, subject, html, text, replyTo }: SendSubmissionEmailParams) {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
@@ -69,9 +31,8 @@ export async function sendContactEmail({
   });
 
   if (!res.ok) {
-    const error = await res.json();
+    const error = await res.json().catch(() => ({}));
     throw new Error(`Brevo API error: ${JSON.stringify(error)}`);
   }
-
   return res.json();
 }

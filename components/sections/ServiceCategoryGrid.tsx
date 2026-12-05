@@ -2,8 +2,8 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
 import { Wrench, Zap, Hammer, Sparkles, Tv, ArrowRight } from "lucide-react";
-import { useToast } from "@/components/ui/Toast";
 
 const categories = [
   {
@@ -158,7 +158,6 @@ export default function ServiceCategoryGrid() {
 
 function ServiceCard({ cat }: { cat: typeof categories[0] }) {
   const Icon = cat.icon;
-  const { show } = useToast();
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-[20px] border border-black/[0.07] bg-white hover:shadow-[0_20px_60px_rgba(13,31,28,0.08)] hover:-translate-y-0.5 transition-[box-shadow,transform] duration-300">
@@ -213,17 +212,12 @@ function ServiceCard({ cat }: { cat: typeof categories[0] }) {
         <div className="h-px bg-black/[0.06] mb-4" />
 
         {/* CTA row */}
-        <button
-          onClick={() =>
-            show({
-              message: `You'll be able to view and book ${cat.name} services once the app goes live.`,
-              variant: "success",
-            })
-          }
+        <Link
+          href="/download?for=customer"
           className="cursor-pointer flex items-center justify-between bg-transparent border-none p-0 w-full text-left"
         >
           <span className="font-['Poppins'] text-[13px] font-semibold text-[#1F6F5F]">
-            View Service
+            Check availability in the app
           </span>
           <span
             className="flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-200 group-hover:bg-[#1F6F5F] group-hover:text-white"
@@ -231,7 +225,7 @@ function ServiceCard({ cat }: { cat: typeof categories[0] }) {
           >
             <ArrowRight size={14} strokeWidth={2.5} />
           </span>
-        </button>
+        </Link>
 
       </div>
     </div>

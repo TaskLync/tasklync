@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowRight, Zap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
-import { useWaitlist } from "../waitlist/WaitlistContext";
 
 const customerFeatures = [
   "Find verified local professionals quickly",
@@ -21,7 +21,6 @@ const proFeatures = [
 ];
 
 export function Features() {
-  const { openModal } = useWaitlist();
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -103,8 +102,8 @@ export function Features() {
             ))}
           </ul>
 
-          <button
-            onClick={openModal}
+          <Link
+            href="/download?for=customer"
             className="
               inline-flex items-center gap-2
               font-['Poppins'] text-[13px] font-semibold text-white
@@ -113,8 +112,8 @@ export function Features() {
               transition-opacity duration-150 hover:opacity-80
             "
           >
-            Book your first task <ArrowRight size={14} strokeWidth={2.5} />
-          </button>
+            Get the app <ArrowRight size={14} strokeWidth={2.5} />
+          </Link>
         </div>
 
         {/* Card 2 — Professionals */}
@@ -151,8 +150,8 @@ export function Features() {
             ))}
           </ul>
 
-          <button
-            onClick={openModal}
+          <Link
+            href="/download?for=worker"
             className="
               inline-flex items-center gap-2
               font-['Poppins'] text-[13px] font-semibold text-[#0D1F1C]
@@ -163,7 +162,7 @@ export function Features() {
             "
           >
             Join as a professional
-          </button>
+          </Link>
         </div>
       </div>
 

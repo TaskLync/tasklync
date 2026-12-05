@@ -4,7 +4,7 @@ import PageHero from "@/components/sections/PageHero";
 import PlatformBenefits from "@/components/sections/PlatformBenefits";
 import ProfessionalsHero from "@/components/sections/ProfessionalsHero";
 import ProSteps from "@/components/sections/ProSteps";
-import WaitlistCTA from "@/components/sections/WaitListCTA";
+import LaunchCTA from "@/components/sections/LaunchCTA";
 
 import { generateMetadata } from "@/lib/seo/metadata";
 import {
@@ -44,7 +44,7 @@ export default function Page() {
       <section className="bg-[#F7F7F5] pt-12">
         <div className="w-full">
           <ProSteps />
-          <WaitlistCTA />
+          <LaunchCTA />
           <PlatformBenefits />
           <FAQ />
           <FinalCTA />

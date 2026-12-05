@@ -2,15 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useWaitlist } from "../waitlist/WaitlistContext";
-
-function SparkleIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6L12 2z" />
-    </svg>
-  );
-}
+import { DownloadLink } from "@/components/download/DownloadLink";
 
 function ChevronRight() {
   return (
@@ -21,8 +13,6 @@ function ChevronRight() {
 }
 
 export function ServicesHero() {
-  const { openModal } = useWaitlist();
-
   return (
     <section
       aria-label="TaskLync Services"
@@ -67,12 +57,7 @@ export function ServicesHero() {
 
         {/* CTAs */}
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            onClick={openModal}
-            className="inline-flex items-center gap-2 rounded-full bg-[#1F6F5F] px-6 py-[11px] font-['Poppins'] text-[0.875rem] font-semibold text-white border-none cursor-pointer hover:bg-[#18594c] hover:shadow-[0_4px_20px_rgba(31,111,95,0.55)]"
-          >
-            Book a Service
-          </button>
+          <DownloadLink audience="customer" label="Book a Service" icon={false} />
 
           <Link
             href="/how-it-works"

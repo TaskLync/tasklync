@@ -1,10 +1,9 @@
 "use client";
 import Link from "next/link";
 import { MapPin, Mail, ArrowUpRight } from "lucide-react";
-import { useToast } from "@/components/ui/Toast";
 import { useConsentStore } from "@/lib/cookies/store";
 
-// ─── Social icons ─────────────────────────────────────────────────────────────
+// ─── Social icons ───
 
 function TwitterX() {
   return (
@@ -39,7 +38,7 @@ function YoutubeIcon() {
   );
 }
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
+// ─── Data ───
 
 const NAV_COLUMNS = [
   {
@@ -78,18 +77,10 @@ const SOCIALS = [
   { Icon: YoutubeIcon,   label: "YouTube",     href: "#" },
 ];
 
-// ─── Footer ───────────────────────────────────────────────────────────────────
+// ─── Footer ───
 
 export function Footer() {
-  const { show } = useToast();
   const { openModal } = useConsentStore();
-
-  function handleDownloadApp() {
-    show({
-      message: "TaskLync App isn't available yet. Join the waitlist to get notified the moment we launch in your city.",
-      variant: "success",
-    });
-  }
 
   return (
     <footer className="relative overflow-hidden" style={{ background: "#162420" }}>
@@ -120,7 +111,7 @@ export function Footer() {
 
             {/* Tagline */}
             <p className="font-['Poppins'] text-[13.5px] leading-[1.7] text-[rgba(232,245,240,0.42)]">
-              Connecting you instantly with verified local professionals on demand, every time.
+              Pakistan&apos;s trusted home service platform. Now serving Faisalabad.
             </p>
 
             {/* Contact info */}
@@ -174,19 +165,6 @@ export function Footer() {
                 <ul className="flex flex-col gap-2.5">
                   {col.links.map(({ label, href }) => {
 
-                    if (label === "Download App") {
-                      return (
-                        <li key={label}>
-                          <button
-                            onClick={handleDownloadApp}
-                            className="font-['Poppins'] text-[13.5px] text-[rgba(232,245,240,0.46)] bg-none border-none p-0 cursor-pointer text-left transition-colors duration-200 hover:text-[#e8f5f0]"
-                          >
-                            {label}
-                          </button>
-                        </li>
-                      );
-                    }
-
                     if (label === "Cookie Settings") {
                       return (
                         <li key={label}>
@@ -226,7 +204,7 @@ export function Footer() {
             suppressHydrationWarning
             className="font-['Poppins'] text-[12px] text-[rgba(232,245,240,0.25)] tracking-[0.01em]"
           >
-            © {new Date().getFullYear()} TaskLync. All rights reserved.
+            &copy; {new Date().getFullYear()} TaskLync. All rights reserved.
           </p>
         </div>
 

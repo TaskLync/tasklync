@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { useWaitlist } from "../waitlist/WaitlistContext";
 import { useRouter } from "next/navigation";
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ForProfessionals() {
-  const { openModal } = useWaitlist();
   const router = useRouter();
 
   return (
@@ -66,16 +65,13 @@ export function ForProfessionals() {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-3 mt-8">
-            <button
-              onClick={openModal}
+            <Link
+              href="/download?for=worker"
               className="cursor-pointer inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-85"
-              style={{
-                fontFamily: "'Poppins', sans-serif",
-                background: "#1F6F5F",
-              }}
+              style={{ fontFamily: "'Poppins', sans-serif", background: "#1F6F5F" }}
             >
-              Apply to Join <ArrowRight size={14} strokeWidth={2} />
-            </button>
+              Download Worker App <ArrowRight size={14} strokeWidth={2} />
+            </Link>
 
             <button
               onClick={() => router.push("/how-it-works")}
