@@ -1,0 +1,207 @@
+{
+  "homePage": {
+    "title": "Bharosemand Home Services Platform",
+    "description": "Bharosemand, verified home service professionals se raabta karein. TaskLync ghar ki khidmaat book karna aasan, tez aur qabil-e-aitmaad banata hai."
+  },
+  "homeHero": {
+    "ariaLabel": "TaskLync Hero",
+    "previous": "Pichli slide",
+    "next": "Agli slide",
+    "storyLabel": "Story slides",
+    "slideN": "Slide {n}",
+    "slides": {
+      "booking": {
+        "alt": "Pakistan mein TaskLync app par home service professional book karta hua shakhs",
+        "pre": "Aap ka Ghar ka Mahir,",
+        "em": "Sirf Ek Tap Door",
+        "sub": "Qareeb ke verified professionals dekhein aur foran book karein, sab kuch apne phone se.",
+        "primary": "App Download Karein",
+        "secondary": "Professional Talash Karein"
+      },
+      "pros": {
+        "alt": "Pakistan mein ghar ka kaam mukammal karta hua verified TaskLync professional",
+        "pre": "Behtareen Mahireen,",
+        "em": "Aap ke Ghar Mein",
+        "sub": "Har professional ka background verify hota hai, rating hoti hai, aur woh umda kaam ke liye tayyar hota hai.",
+        "primary": "App Download Karein",
+        "secondary": "Professionals se Milein"
+      },
+      "arrive": {
+        "alt": "Pakistan mein TaskLync professional foran job booking aur pohanchne ki tasdeeq karta hua",
+        "pre": "Professionals Pohanchte Hain",
+        "em": "Palak Jhapakne Se Pehle",
+        "sub": "Real time dispatch. Tez jawab. Munsifana qeemat. Koi chhupe hue charges nahi.",
+        "primary": "App Download Karein",
+        "secondary": "Kaise Kaam Karta Hai"
+      },
+      "trust": {
+        "alt": "Pakistani ghar ka malik bharose ke sath TaskLync ke bharosemand professional ka istiqbal karta hua",
+        "pre": "Aap ka Ghar,",
+        "em": "Aap ka Bharosa",
+        "sub": "Escrow payments, ID se verified professionals, aur har booking par hamari TaskLync guarantee.",
+        "primary": "App Download Karein",
+        "secondary": "Hamari Guarantee"
+      },
+      "pakistan": {
+        "alt": "Professional ki uniform par TaskLync ka badge jo meyaar aur maqsad ki numainda hai",
+        "pre": "Banaya Gaya",
+        "em": "Pakistan ke Gharon ke Liye",
+        "sub": "Ghar ki khidmaat ko munazzam karne aur Pakistan bhar ke hunarmand karigaron ko mazboot karne ki tehreek.",
+        "primary": "App Download Karein",
+        "secondary": "Hamari Kahani"
+      },
+      "faisalabad": {
+        "alt": "Faisalabad ke mohallon ka fazaai manzar jahan TaskLync ab dastiyab hai",
+        "pre": "Ab Faisalabad Mein",
+        "em": "Khidmat Haazir",
+        "sub": "Apne ilaqe mein dastiyab khidmaat dekhne ke liye TaskLync app download karein. Hum poore Faisalabad mein phail rahe hain.",
+        "primary": "App Download Karein",
+        "secondary": "Coverage Dekhein"
+      }
+    }
+  },
+  "socialProof": {
+    "verificationSteps": "Verification ke Marahil",
+    "avgBookingTime": "Ausat Booking Waqt",
+    "proAcceptanceRate": "Pro Qabooliyat ki Sharah",
+    "stepsToBook": "Book Karne ke Marahil",
+    "escrowProtected": "Escrow se Mehfooz",
+    "always": "Hamesha"
+  },
+  "howItWorks": {
+    "eyebrow": "Kaise Kaam Karta Hai",
+    "headingPre": "Ghar theek karwane ke",
+    "headingEm": "teen qadam.",
+    "steps": {
+      "search": {
+        "title": "Khidmat Talash Karein aur Muntakhib Karein",
+        "body": "Khidmaat dekhein ya jo chahiye us par tap karein. Hamara smart matching engine dastiyab, qareeb ke verified professionals shaffaf qeemat ke sath dikhata hai.",
+        "alt": "Pakistan mein TaskLync app par ghar ki khidmat talash aur muntakhib karta hua user"
+      },
+      "book": {
+        "title": "30 Second Se Kam Mein Book Karein",
+        "body": "Waqt ka slot chunein, apni location confirm karein aur foran book karein. Confirm karne se pehle professional ka profile, ratings aur andaazan pohanchne ka waqt dekhein.",
+        "alt": "TaskLync par 30 second se kam mein verified professional book karta hua ghar ka malik"
+      },
+      "pay": {
+        "title": "Kaam Mukammal. Mehfooz Adaigi Karein.",
+        "body": "Professional pohanchta hai, kaam mukammal karta hai, aur aap app mein mehfooz tareeqe se ya cash mein adaigi karte hain. Tajurbe ko rate karein. 24 ghanton ke andar kisi bhi masle par shikayat karein, adaigi ki poori hifazat ke sath.",
+        "alt": "TaskLync par kaam mukammal hone ke baad mehfooz adaigi karta hua Pakistani ghar ka malik"
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "Aap ko kya milta hai",
+    "headingPre": "Dono taraf ke liye",
+    "headingEm": "banaya gaya.",
+    "goToCard": "Card {n} par jaayein",
+    "customers": {
+      "label": "Customers ke liye",
+      "line1": "Pehli hi dafa,",
+      "line2": "kaam theek karwayein.",
+      "cta": "App hasil karein",
+      "items": {
+        "f1": "Verified local professionals jaldi talash karein",
+        "f2": "Confirm karne se pehle saaf qeemat dekhein",
+        "f3": "Real time pohanchne aur khidmat ki tracking",
+        "f4": "Har booking par makhsoos support",
+        "f5": "App ke andar mehfooz messaging"
+      }
+    },
+    "professionals": {
+      "label": "Professionals ke liye",
+      "line1": "Aisa karobar banayein",
+      "line2": "jis par aap ko fakhar ho.",
+      "cta": "Professional ke tor par shamil hon",
+      "items": {
+        "f1": "Apne ilaqe ke customers se jurein",
+        "f2": "Bharosemand, aasan payouts",
+        "f3": "Verified reviews se bharosa banayein",
+        "f4": "Apna schedule aur service zones manage karein",
+        "f5": "Business analytics se taraqqi track karein"
+      }
+    }
+  },
+  "proSection": {
+    "eyebrow": "Professionals ke liye",
+    "headingPre": "Apni mahaarat ko",
+    "headingEm": "mustaqil aamdani mein badlein,",
+    "headingPost": "apni shartein par.",
+    "p1": "Pakistan mein millions hunarmand karigar hain aur millions ghar jinhein un ki zaroorat hai. TaskLync dono ko jodta hai aur aap jaise professionals ko verified profile, haqeeqi bookings aur aisa platform deta hai jo waqai aap ke liye kaam karta hai. Na koi darmiyani, na andaza, na muh zabani shohrat ka intezar.",
+    "p2": "Apne auqaat khud tay karein, verified reviews se apni saakh banayein, aur har kaam ke baad mehfooz adaigi hasil karein. Chahe aap electrician, plumber, AC technician ya safai karne wale hon, abhi aap ke liye demand maujood hai.",
+    "downloadWorker": "Worker App Download Karein",
+    "seeHow": "Dekhein kaise kaam karta hai",
+    "imageAlt": "Pakistan mein ghar par AC theek karta hua verified TaskLync professional"
+  },
+  "launchCta": {
+    "headingPre": "TaskLync download karein aur dekhein",
+    "headingEm": "aap ke qareeb kya dastiyab hai.",
+    "customersEyebrow": "Customers ke liye",
+    "customerApp": "Customer app",
+    "customerBody": "Apne ghar ke liye verified professionals talash karein aur book karein.",
+    "professionalsEyebrow": "Professionals ke liye",
+    "workerApp": "Worker app",
+    "workerBody": "Apna profile banayein, verified hon aur job requests hasil karein."
+  },
+  "faq": {
+    "eyebrow": "Aksar Pooche Jaane Wale Sawalat",
+    "headingPre": "Woh sab kuch jo aap ko",
+    "headingEm": "jaanna chahiye.",
+    "subtitle": "Koi sawal hai? Hamare paas seedhe jawab hain. Agar aap ko apna jawab na mile to hamari team sirf ek message door hai.",
+    "tabHomeowners": "Ghar ke Malik",
+    "tabProfessionals": "Professionals",
+    "stillHaveQuestions": "Abhi bhi sawal hain?",
+    "contactTeam": "Hamari team se raabta karein →",
+    "homeowner": {
+      "h1": {
+        "q": "Mujhe apne ghar par professional kitni jaldi mil sakta hai?",
+        "a": "Jahan aap ke ilaqe mein professionals dastiyab hon, wahan requests jaldi match ho sakti hain aur usi din ya aap ke munasib waqt par schedule ki ja sakti hain. Jab tak hum Faisalabad mein professionals ko onboard kar rahe hain, dastiyabi location, khidmat aur din ke waqt ke mutabiq mukhtalif hoti hai."
+      },
+      "h2": {
+        "q": "Mujhe kaise pata chale ke professionals bharosemand hain?",
+        "a": "Har professional platform mein shamil hone se pehle sakht verification se guzarta hai jis mein shanakht ki jaanch, background screening, zaroorat par license ki tasdeeq aur salahiyat ka jaiza shamil hai."
+      },
+      "h3": {
+        "q": "Agar kaam mein kuch ghalat ho jaye to kya hota hai?",
+        "a": "Tamam bookings TaskLync Guarantee ke tehat hain. Agar kuch umeed ke mutabiq mukammal na ho to aap 24 ghanton ke andar shikayat darj kar sakte hain. Hamari team adaigi ki hifazat ke sath us ka jaiza le kar munsifana hal karti hai."
+      },
+      "h4": {
+        "q": "TaskLync kin shehron mein dastiyab hai?",
+        "a": "TaskLync ab Faisalabad, Pakistan mein dastiyab hai. Apne ilaqe mein dastiyab khidmaat dekhne ke liye app download karein. Dastiyabi aap ki location aur chuni hui khidmat par munhasir hai, aur kuch ilaqon mein abhi professionals maujood nahi hain. Hum waqt ke sath mazeed shehron mein phailenge."
+      }
+    },
+    "professional": {
+      "p1": {
+        "q": "Professional ke tor par shamil hone mein kitna kharcha hai?",
+        "a": "TaskLync mein shamil hona muft hai. Koi peshgi fees ya subscription nahi hai, aur TaskLync filhal commission-free hai. Agar baad mein fees lagayi gayin to hum pehle se bata denge."
+      },
+      "p2": {
+        "q": "Verification ke amal mein kya kya shamil hai?",
+        "a": "Hum aap ki shanakht, mutaliqa licenses aur salahiyat ki tasdeeq karte hain, jo aap ki service category par munhasir hai. Kuch categories mein manzoori se pehle mazeed jaanch bhi ho sakti hai."
+      },
+      "p3": {
+        "q": "TaskLync meri aamdani barhane mein kaise madad karta hai?",
+        "a": "Aap ko ishtihar par kharcha kiye baghair apne ilaqe ke customers se job requests milti hain. Kitni requests milti hain, yeh aap ki khidmat aur location ki demand par munhasir hai, aur zyada rating wale professionals ko behtar visibility milti hai."
+      },
+      "p4": {
+        "q": "Agar customer shikayat darj kare to kya hoga?",
+        "a": "Tamam shikayaat ka jaiza job ke records aur baat cheet ki tareekh ki bunyad par liya jata hai. Hum saboot ki bunyad par munsifana nateeja yaqeeni banate hain aur professionals ko ghalat istemal se bachate hain."
+      }
+    }
+  },
+  "finalCta": {
+    "eyebrow": "Ab Faisalabad mein khidmat haazir",
+    "headingPre": "Kaam karwane ke liye",
+    "headingEm": "tayyar hain?",
+    "subtitle": "TaskLync app download karein aur chand minutes mein verified professionals se jurein, aap jahan bhi hon."
+  },
+  "downloadButtons": {
+    "kickerGet": "Hasil karein",
+    "kickerDownload": "Download karein",
+    "comingSoon": "Jald aa raha hai",
+    "finalising": "Store links final kiye ja rahe hain. Barah-e-karam thori der baad dobara dekhein."
+  },
+  "downloadLink": {
+    "defaultLabel": "App Download Karein"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "contactPage": {
+    "title": "Raabta",
+    "description": "TaskLync ki team se raabta karein. Support, press, partnership aur professional onboarding ke sawalat ke liye alag alag makhsoos zaraye hain."
+  },
+  "contactHeroSection": {
+    "ariaLabel": "TaskLync Se Raabta Karein",
+    "alt": "Mez par ek dusre ke samne rakhe do phones, jo TaskLync support se baat cheet ki numainda hain",
+    "eyebrow": "Raabta Karein",
+    "pre": "Hum Hamesha Haazir Hain,",
+    "em": "Jab Bhi Aap Ko Zaroorat Ho",
+    "sub": "Koi sawal, fikr ya kuch poochna hai? Hamari team sunne aur jawab dene ke liye tayyar hai, kyunke har baat cheet hamare liye ahem hai.",
+    "send": "Paigham Bhejein",
+    "faqs": "FAQs Dekhein"
+  },
+  "contactHero": {
+    "eyebrow": "Raabta Karein",
+    "title": "TaskLync Se Raabta",
+    "sub": "Neeche apne sawal ki qisam chunein. Har qisam hamari team ke munasib fard tak pohanchti hai aur jawab ke waqt ka makhsoos wada rakhti hai. Hamara koi aam inbox nahi hai."
+  },
+  "contactSelector": {
+    "unavailable": "Hamare raabta forms filhal dastiyab nahi hain. Barah-e-karam <mail>{email}</mail> par email karein."
+  },
+  "contactFaq": {
+    "heading": "Aam sawalat",
+    "support": {
+      "q1": {
+        "q": "Mujhe kaise pata chale ke mere qareeb kaun si khidmaat dastiyab hain?",
+        "a": "TaskLync app download karein aur apna address darj karein. Dastiyabi aap ki location aur chuni hui khidmat par munhasir hai. TaskLync ab Faisalabad mein khidmat de raha hai, lekin professionals ko tadreeji tor par onboard kiya ja raha hai, is liye kuch khidmaat har ilaqe mein abhi dastiyab nahi hongi."
+      },
+      "q2": {
+        "q": "Main ne pehle waitlist join ki thi. Ab kya hoga?",
+        "a": "TaskLync ab Faisalabad mein live hai. Istemal ke liye aap ko waitlist ki zaroorat nahi: Customer app download karein aur sign in karein. Agar aap professional hain to Worker app download kar ke apply karein."
+      },
+      "q3": {
+        "q": "Agar booking ya khidmat mein koi masla ho to kya hoga?",
+        "a": "Is form ka istemal karein aur ek category chunein, ya app se shikayat darj karein. Hamari team har request ka jaiza leti hai aur email par jawab degi."
+      }
+    },
+    "press": {
+      "q1": {
+        "q": "Kya aap ke paas official press materials maujood hain?",
+        "a": "Ji haan. Hamare press kit mein logos, founders ki maloomat, product screenshots, mukhtalif formats mein company ki tafseel aur platform ke ahem haqaiq shamil hain. Yeh tasklync.pk/press par dastiyab hai."
+      },
+      "q2": {
+        "q": "Kya main founders ya leadership team ka interview kar sakta hoon?",
+        "a": "Ji haan. TaskLync ki leadership media interviews ke liye dastiyab hai. Barah-e-karam apni publication ki tafseel, deadline aur mauzu ke sath press@tasklync.pk par raabta karein. Hamari media team aam tor par ek karobari din ke andar jawab deti hai."
+      },
+      "q3": {
+        "q": "Kya aap exclusives ya embargoed announcements dete hain?",
+        "a": "Hum kabhi kabhi waqt aur publication ki pohanch ke lihaz se case by case buniyad par embargoed updates ya exclusives coordinate karte hain. Apne paigham mein apni request ki tafseel shamil karein."
+      }
+    },
+    "partnerships": {
+      "q1": {
+        "q": "TaskLync kis qisam ki partnerships ko support karta hai?",
+        "a": "Hum real estate, insurance, property management aur ghar ki khidmaat ke ecosystem ki tanzeemon ke sath kaam karte hain. Koi bhi karobar jo customers ko ghar se mutaliq khidmaat se jodta hai, mumkina partner hai."
+      },
+      "q2": {
+        "q": "Referral partnerships kaise kaam karti hain?",
+        "a": "Partners aise customers refer karte hain jinhein verified ghar ke professionals chahiye. TaskLync vetting, matching, scheduling aur payment flow sambhalta hai. Partnership ke models mein scale ke mutabiq referral fees, integration support ya co marketing shamil ho sakti hai."
+      },
+      "q3": {
+        "q": "Hum ek bari tanzeem hain. Hum kis se raabta karein?",
+        "a": "Enterprise partnership ki requests seedhe hamari partnerships team sambhalti hai. Barah-e-karam is form se apni darkhwast bhejein aur Partnerships muntakhib karein. Aap ka paigham munasib raabte tak pohancha diya jayega."
+      }
+    },
+    "professional": {
+      "q1": {
+        "q": "Main TaskLync professional kaise ban sakta hoon?",
+        "a": "tasklync.pk/download se TaskLync Worker app download karein aur apna profile banayein. Tamam professionals ek munazzam vetting se guzarte hain jis mein shanakht ki tasdeeq, background screening, license ki tasdeeq aur insurance ki jaanch shamil hai."
+      },
+      "q2": {
+        "q": "Kya TaskLync mein shamil hone ki koi fees hai?",
+        "a": "Application fees nahi hai, aur TaskLync filhal professionals ke liye commission-free hai. Agar baad mein fees lagayi gayin to pehle se ittila di jayegi."
+      },
+      "q3": {
+        "q": "Agar meri application manzoor na ho to?",
+        "a": "Agar aap ki application manzoor na ho to aap 14 din ke andar appeals@tasklync.pk par email kar ke jaiza talab kar sakte hain. Us marhale se mutaliq mazeed dastaweezat shamil karein jahan aap ki application pass nahi hui. Hum 10 karobari dinon ke andar jawab dete hain."
+      }
+    }
+  }
+}

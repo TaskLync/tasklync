@@ -1,0 +1,118 @@
+{
+  "language": {
+    "label": "Language",
+    "english": "English",
+    "romanUrdu": "Roman Urdu",
+    "englishShort": "EN",
+    "romanUrduShort": "RU"
+  },
+  "common": {
+    "learnMore": "Learn more",
+    "getStarted": "Get started",
+    "submit": "Submit",
+    "sending": "Sending...",
+    "close": "Close",
+    "skipToContent": "Skip to content"
+  },
+  "meta": {
+    "defaultTitle": "TaskLync | On-Demand Home Services",
+    "defaultDescription": "Connect with verified home service professionals in minutes. TaskLync is the intelligent layer between homeowners and the tradespeople they trust."
+  },
+  "nav": {
+    "services": { "label": "Services", "description": "Browse all home services" },
+    "professionals": { "label": "Professionals", "description": "Join as a pro" },
+    "howItWorks": { "label": "How It Works", "description": "See how TaskLync works" },
+    "safety": { "label": "Safety", "description": "Trust & safety standards" },
+    "blog": { "label": "Blog", "description": "Home service guides and expert tips for hiring." }
+  },
+  "header": {
+    "home": "TaskLync Home",
+    "primaryNav": "Primary navigation",
+    "forProfessionals": "For Professionals",
+    "downloadApp": "Download App",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "mobileMenu": {
+    "dialogLabel": "Navigation menu",
+    "closeAria": "Close navigation menu",
+    "navigation": "Navigation",
+    "mobileNav": "Mobile navigation",
+    "forProfessionals": "For Professionals",
+    "downloadApp": "Download App"
+  },
+  "footer": {
+    "homeAria": "TaskLync Home",
+    "tagline": "Pakistan's trusted home service platform. Now serving Faisalabad.",
+    "location": "Faisalabad, Pakistan",
+    "copyright": "© {year} TaskLync. All rights reserved.",
+    "columns": {
+      "product": "Product",
+      "company": "Company",
+      "legal": "Legal"
+    },
+    "links": {
+      "howItWorks": "How It Works",
+      "forCustomers": "For Customers",
+      "forProfessionals": "For Professionals",
+      "downloadApp": "Download App",
+      "aboutUs": "About Us",
+      "blog": "Blog",
+      "careers": "Careers",
+      "pressKit": "Press Kit",
+      "contact": "Contact",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookieSettings": "Cookie Settings"
+    }
+  },
+  "cookies": {
+    "banner": {
+      "ariaLabel": "Cookie consent",
+      "title": "Privacy preferences",
+      "body": "TaskLync uses essential cookies to keep the platform secure, reliable, and functioning properly. With your permission, we may also use analytics cookies to understand product usage and improve the experience over time.",
+      "manage": "Manage cookie preferences",
+      "essentialOnly": "Essential only",
+      "acceptAll": "Accept all cookies"
+    },
+    "modal": {
+      "ariaLabel": "Cookie preferences",
+      "title": "Cookie Preferences",
+      "close": "Close",
+      "essentialLabel": "Essential",
+      "alwaysOn": "Always on",
+      "essentialDescription": "Required for the site to function. Cannot be disabled. Includes session tokens and this consent record.",
+      "essentialRetention": "1 year",
+      "cookiesLine": "Cookies: {names} · Retention: {retention}",
+      "toggleAria": "Toggle {label} cookies",
+      "rejectAll": "Reject all",
+      "savePreferences": "Save preferences",
+      "acceptAll": "Accept all",
+      "categories": {
+        "analytics": {
+          "label": "Analytics",
+          "description": "Help us understand how visitors interact with TaskLync. All data is aggregated and anonymised.",
+          "retention": "Up to 2 years"
+        },
+        "marketing": {
+          "label": "Marketing",
+          "description": "Allow us to measure the effectiveness of our advertising campaigns and show relevant ads on other platforms. Data is shared with ad partners.",
+          "retention": "Up to 90 days"
+        },
+        "functional": {
+          "label": "Functional",
+          "description": "Remember your preferences (language, theme) so you don't have to re-select them on every visit.",
+          "retention": "1 year"
+        }
+      }
+    }
+  },
+  "notFound": {
+    "ariaLabel": "404 – Page not found",
+    "heading": "This page took the day off.",
+    "backHome": "Back to home"
+  },
+  "toast": {
+    "dismiss": "Dismiss notification"
+  }
+}

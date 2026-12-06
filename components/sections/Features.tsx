@@ -3,24 +3,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 
-const customerFeatures = [
-  "Find verified local professionals quickly",
-  "Review clear pricing before confirming",
-  "Real time arrival & service tracking",
-  "Dedicated support on every booking",
-  "Secure in app messaging",
-];
-
-const proFeatures = [
-  "Connect with customers in your area",
-  "Reliable, streamlined payouts",
-  "Build trust through verified reviews",
-  "Manage your schedule & service zones",
-  "Track growth with business analytics",
-];
+const FEATURE_IDS = ["f1", "f2", "f3", "f4", "f5"] as const;
 
 export function Features() {
+  const t = useTranslations("features");
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -44,11 +32,11 @@ export function Features() {
       {/* Header */}
       <div className="text-center mb-12">
         <span className="inline-block font-['Poppins'] text-[11px] font-semibold tracking-[0.14em] uppercase text-[#1F6F5F] mb-3.5">
-          What you get
+          {t("eyebrow")}
         </span>
         <h2 className="font-['Fredoka'] text-[clamp(2rem,4vw,3rem)] font-bold text-[#0D1F1C] leading-[1.08] tracking-[-0.025em]">
-          Built for{" "}
-          <em className="not-italic text-[#4ECBA5]">both sides.</em>
+          {t("headingPre")}{" "}
+          <em className="not-italic text-[#4ECBA5]">{t("headingEm")}</em>
         </h2>
       </div>
 
@@ -78,25 +66,25 @@ export function Features() {
           "
         >
           <p className="font-['Poppins'] text-[11px] font-semibold tracking-[0.12em] uppercase text-[#1F6F5F] mb-3">
-            For Customers
+            {t("customers.label")}
           </p>
           <h3 className="font-['Fredoka'] text-[clamp(1.7rem,2.4vw,2.2rem)] font-bold text-[#0D1F1C] leading-[1.1] tracking-[-0.02em] mb-8 max-[720px]:mb-6">
-            Get it done right,<br />the first time.
+            {t("customers.line1")}<br />{t("customers.line2")}
           </h3>
 
           <div className="h-px bg-black/[0.07] mb-7" />
 
           <ul className="list-none p-0 m-0 mb-9 flex flex-col flex-1 max-[720px]:mb-7">
-            {customerFeatures.map((f) => (
+            {FEATURE_IDS.map((id) => (
               <li
-                key={f}
+                key={id}
                 className="
                   font-['Poppins'] text-sm font-medium text-[#0D1F1C]
                   py-3.5 border-b border-black/[0.06] last:border-b-0
                   flex items-center justify-between cursor-default
                 "
               >
-                {f}
+                {t(`customers.items.${id}`)}
                 <span className="text-base text-black/[0.18]">›</span>
               </li>
             ))}
@@ -112,7 +100,7 @@ export function Features() {
               transition-opacity duration-150 hover:opacity-80
             "
           >
-            Get the app <ArrowRight size={14} strokeWidth={2.5} />
+            {t("customers.cta")} <ArrowRight size={14} strokeWidth={2.5} />
           </Link>
         </div>
 
@@ -126,25 +114,25 @@ export function Features() {
           "
         >
           <p className="font-['Poppins'] text-[11px] font-semibold tracking-[0.12em] uppercase text-[#1F6F5F] mb-3">
-            For Professionals
+            {t("professionals.label")}
           </p>
           <h3 className="font-['Fredoka'] text-[clamp(1.7rem,2.4vw,2.2rem)] font-bold text-[#0D1F1C] leading-[1.1] tracking-[-0.02em] mb-8 max-[720px]:mb-6">
-            Grow a business<br />you're proud of.
+            {t("professionals.line1")}<br />{t("professionals.line2")}
           </h3>
 
           <div className="h-px bg-black/[0.07] mb-7" />
 
           <ul className="list-none p-0 m-0 mb-9 flex flex-col flex-1 max-[720px]:mb-7">
-            {proFeatures.map((f) => (
+            {FEATURE_IDS.map((id) => (
               <li
-                key={f}
+                key={id}
                 className="
                   font-['Poppins'] text-sm font-medium text-[#0D1F1C]
                   py-3.5 border-b border-black/[0.06] last:border-b-0
                   flex items-center justify-between cursor-default
                 "
               >
-                {f}
+                {t(`professionals.items.${id}`)}
                 <span className="text-base text-black/[0.18]">›</span>
               </li>
             ))}
@@ -161,7 +149,7 @@ export function Features() {
               hover:border-[rgba(13,31,28,0.45)] hover:bg-[rgba(13,31,28,0.04)]
             "
           >
-            Join as a professional
+            {t("professionals.cta")}
           </Link>
         </div>
       </div>
@@ -184,7 +172,7 @@ export function Features() {
                 : "w-1.5 bg-[#0D1F1C]/20"
               }
             `}
-            aria-label={`Go to card ${i + 1}`}
+            aria-label={t("goToCard", { n: i + 1 })}
           />
         ))}
       </div>

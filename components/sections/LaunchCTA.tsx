@@ -1,12 +1,15 @@
 // components/sections/LaunchCTA.tsx
 "use client";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { DownloadButtons } from "@/components/download/DownloadButtons";
 import { AvailabilityNotice } from "@/components/site/AvailabilityNotice";
 import { useSiteConfig } from "@/components/site/SiteConfigProvider";
 
 export default function LaunchCTA() {
+  const t = useTranslations("launchCta");
+  // launch.headline / launch.subheadline come from the admin-managed database,
+  // so they are intentionally NOT translated.
   const { launch } = useSiteConfig();
 
   return (
@@ -27,7 +30,7 @@ export default function LaunchCTA() {
             className="font-['Fredoka'] font-bold leading-[1.05] tracking-[-0.025em] text-[#0D1F1C]"
             style={{ fontSize: "clamp(2rem, 3.5vw, 2.8rem)" }}
           >
-            Download TaskLync and check{" "}
+            {t("headingPre")}{" "}
             <span
               style={{
                 backgroundImage: "linear-gradient(100deg,#1F6F5F 0%,#2FA084 60%,#6FCF97 100%)",
@@ -36,7 +39,7 @@ export default function LaunchCTA() {
                 backgroundClip: "text",
               }}
             >
-              what is available near you.
+              {t("headingEm")}
             </span>
           </h2>
           <p className="mt-4 font-['Poppins'] text-[15px] leading-[1.75] text-[rgba(13,31,28,0.5)]">
@@ -46,19 +49,19 @@ export default function LaunchCTA() {
 
         <div className="grid gap-5 md:grid-cols-2">
           <div className="rounded-[20px] border border-black/[0.07] bg-white p-8">
-            <p className="font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1F6F5F]">For customers</p>
-            <h3 className="mt-2 font-['Fredoka'] text-[1.5rem] font-bold text-[#0D1F1C]">Customer app</h3>
+            <p className="font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1F6F5F]">{t("customersEyebrow")}</p>
+            <h3 className="mt-2 font-['Fredoka'] text-[1.5rem] font-bold text-[#0D1F1C]">{t("customerApp")}</h3>
             <p className="mb-6 mt-2 font-['Poppins'] text-[13.5px] leading-[1.7] text-[rgba(13,31,28,0.5)]">
-              Find and book verified professionals for your home.
+              {t("customerBody")}
             </p>
             <DownloadButtons audience="customer" />
           </div>
 
           <div className="rounded-[20px] border border-black/[0.07] bg-white p-8">
-            <p className="font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1F6F5F]">For professionals</p>
-            <h3 className="mt-2 font-['Fredoka'] text-[1.5rem] font-bold text-[#0D1F1C]">Worker app</h3>
+            <p className="font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1F6F5F]">{t("professionalsEyebrow")}</p>
+            <h3 className="mt-2 font-['Fredoka'] text-[1.5rem] font-bold text-[#0D1F1C]">{t("workerApp")}</h3>
             <p className="mb-6 mt-2 font-['Poppins'] text-[13.5px] leading-[1.7] text-[rgba(13,31,28,0.5)]">
-              Create your profile, get verified and receive job requests.{" "}
+              {t("workerBody")}{" "}
             </p>
             <DownloadButtons audience="worker" />
           </div>

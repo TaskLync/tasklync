@@ -1,6 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 interface PageHeroProps {
+  /** Already-translated breadcrumb text. */
   breadcrumb: string;
   title: string;
   subtitle?: string;
@@ -11,6 +14,8 @@ export default function PageHero({
   title,
   subtitle,
 }: PageHeroProps) {
+  const t = useTranslations("pageHero");
+
   return (
     <section className="relative overflow-hidden">
 
@@ -69,7 +74,7 @@ export default function PageHero({
             className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6FCF97] mb-5"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Home / {breadcrumb}
+            {t("home")} / {breadcrumb}
           </div>
 
           {/* title */}

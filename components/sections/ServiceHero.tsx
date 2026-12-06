@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { DownloadLink } from "@/components/download/DownloadLink";
 
 function ChevronRight() {
@@ -13,15 +14,17 @@ function ChevronRight() {
 }
 
 export function ServicesHero() {
+  const t = useTranslations("servicesHero");
+
   return (
     <section
-      aria-label="TaskLync Services"
+      aria-label={t("ariaLabel")}
       className="relative h-[60svh] sm:h-[100svh] min-h-[500px] w-full overflow-hidden"
     >
       {/* Background image */}
       <Image
         src="/images/services/clean-modern-home-interior-by-tasklync-services-pakistan.png"
-        alt="Spotlessly clean and beautifully maintained home interior showcasing TaskLync professional home services in Pakistan"
+        alt={t("alt")}
         fill
         priority
         loading="eager"
@@ -41,29 +44,29 @@ export function ServicesHero() {
 
         {/* Eyebrow */}
         <span className="font-['Poppins'] inline-block mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#4ECBA5]">
-          Professional Home Services
+          {t("eyebrow")}
         </span>
 
         {/* Headline */}
         <h1 className="font-['Fredoka'] mb-4 font-bold leading-[1.06] tracking-[-0.01em] text-white text-[clamp(2rem,5.5vw,3.75rem)] max-w-[min(620px,92vw)] drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]">
-          Your Home Deserves{" "}
-          <em className="not-italic text-[#4ECBA5]">Nothing But Tasklync</em>
+          {t("pre")}{" "}
+          <em className="not-italic text-[#4ECBA5]">{t("em")}</em>
         </h1>
 
         {/* Description */}
         <p className="font-['Poppins'] mb-8 text-[clamp(0.85rem,1.35vw,1rem)] font-normal leading-[1.6] text-white/70 max-w-[min(420px,85vw)] drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)]">
-          From deep cleaning to repairs and beyond book verified local professionals who treat your home like their own.
+          {t("sub")}
         </p>
 
         {/* CTAs */}
         <div className="flex flex-wrap items-center gap-3">
-          <DownloadLink audience="customer" label="Book a Service" icon={false} />
+          <DownloadLink audience="customer" label={t("primary")} icon={false} />
 
           <Link
             href="/how-it-works"
             className="inline-flex items-center gap-[6px] rounded-full border border-white/30 bg-white/10 px-6 py-[11px] font-['Poppins'] text-[0.875rem] font-medium text-white no-underline backdrop-blur-sm hover:border-white/55 hover:bg-white/20"
           >
-            How It Works
+            {t("secondary")}
             <ChevronRight />
           </Link>
         </div>

@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import type { Author } from '@/types/blog'
 
 interface Props {
@@ -21,6 +22,12 @@ const LinkedInIcon = (props: React.SVGProps<SVGSVGElement>) => (
 )
 
 export function AuthorBox({ author }: Props) {
+  const t = useTranslations('blogAuthor')
+
+  // Author names stay as written. Title and bio use a translation when one exists for this author slug.
+  const title = t.has(`authors.${author.slug}.title`) ? t(`authors.${author.slug}.title`) : author.title
+  const bio = t.has(`authors.${author.slug}.bio`) ? t(`authors.${author.slug}.bio`) : author.bio
+
   return (
     <aside
       className="mt-12 p-6 sm:p-8 rounded-2xl border flex flex-col sm:flex-row gap-5 items-start"
@@ -52,7 +59,7 @@ export function AuthorBox({ author }: Props) {
             color: 'rgba(13,31,28,0.35)',
           }}
         >
-          Written by
+          {t('writtenBy')}
         </p>
 
         <p
@@ -65,7 +72,7 @@ export function AuthorBox({ author }: Props) {
           {author.name}
         </p>
 
-        {author.title && (
+        {title && (
           <p
             className="text-[12.5px] mt-0.5"
             style={{
@@ -73,11 +80,11 @@ export function AuthorBox({ author }: Props) {
               color: '#1F6F5F',
             }}
           >
-            {author.title}
+            {title}
           </p>
         )}
 
-        {author.bio && (
+        {bio && (
           <p
             className="text-[13.5px] leading-[1.7] mt-3"
             style={{
@@ -85,7 +92,7 @@ export function AuthorBox({ author }: Props) {
               color: 'rgba(13,31,28,0.5)',
             }}
           >
-            {author.bio}
+            {bio}
           </p>
         )}
 

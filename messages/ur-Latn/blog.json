@@ -1,0 +1,103 @@
+{
+  "blogIndex": {
+    "title": "Ghar ki Khidmaat ka Blog | Mashware, Guides aur Qeemat ki Tafseel",
+    "description": "Ghar ke malikon ke liye mahireen ki guides: sahi professional ko kaise hire karein, ghar ki khidmaat ki qeemat kya hoti hai, aur apne ghar ki saal bhar dekh-bhal kaise karein."
+  },
+  "blogHero": {
+    "eyebrow": "TaskLync Blog",
+    "headingPre": "Ghar ki Khidmaat,",
+    "headingEm": "Saaf Aur Aasan.",
+    "sub": "Sahi professional ko hire karne, ghar ki khidmaat ki asal qeemat, aur TaskLync ke andar kya ho raha hai, in sab par mahireen ki guides."
+  },
+  "blogFilter": {
+    "all": "Tamam Posts"
+  },
+  "blogCategories": {
+    "home-maintenance": "Ghar ki Dekh-bhal",
+    "hiring-professionals": "Professionals ko Hire Karna",
+    "cost-guides": "Qeemat ki Guides",
+    "safety": "Hifazat aur Bharosa",
+    "local-guides": "Local Khidmat Guides",
+    "professional-growth": "Professionals ke liye",
+    "company": "Company",
+    "people-of-tasklync": "TaskLync ke Log",
+    "coverage": "Coverage",
+    "purpose": "Maqsad",
+    "tech": "Technology",
+    "uncategorized": "Be-qisam"
+  },
+  "blogFeatured": {
+    "featured": "Numayan",
+    "readArticle": "Article parhein"
+  },
+  "blogGrid": {
+    "empty": "Is category mein koi post nahi mili."
+  },
+  "blogPostMeta": {
+    "updated": "{date} ko update kiya gaya",
+    "readTime": "{minutes} minute ka mutala",
+    "date": "{day} {month} {year}",
+    "months": {
+      "jan": "January",
+      "feb": "February",
+      "mar": "March",
+      "apr": "April",
+      "may": "May",
+      "jun": "June",
+      "jul": "July",
+      "aug": "August",
+      "sep": "September",
+      "oct": "October",
+      "nov": "November",
+      "dec": "December"
+    }
+  },
+  "blogShare": {
+    "label": "Share karein:",
+    "copy": "Link copy karein",
+    "copied": "Copy ho gaya!"
+  },
+  "blogToc": {
+    "title": "Is page par",
+    "ariaLabel": "Fehrist-e-mazameen"
+  },
+  "blogAuthor": {
+    "writtenBy": "Likhne wala",
+    "authors": {
+      "tasklync-team": {
+        "title": "Ghar ki Khidmaat ke Mahireen",
+        "bio": "TaskLync ki editorial team tehqeeq karti hai aur aisi guides likhti hai jo ghar ke malikon ko samajhdari se hire karne aur professionals ko apna karobar barhane mein madad dein."
+      },
+      "furqan-dev": {
+        "title": "Founder aur Product Lead",
+        "bio": "TaskLync is liye bana rahe hain ke bharosemand local professionals ko hire karna sab ke liye aasan, tez aur mehfooz ho."
+      }
+    }
+  },
+  "blogRelated": {
+    "heading": "Parhna Jaari Rakhein"
+  },
+  "blogFaq": {
+    "title": "Aksar Pooche Jaane Wale Sawalat"
+  },
+  "blogCta": {
+    "eyebrow": "TaskLync",
+    "headline": "Apne qareeb verified professional talash karein.",
+    "body": "TaskLync ab Faisalabad mein khidmat de raha hai. Apne ilaqe mein dastiyab khidmaat dekhne ke liye app download karein.",
+    "cta": "App download karein"
+  },
+  "blogDownload": {
+    "eyebrow": "Ab Faisalabad mein khidmat haazir",
+    "heading": "Dekhein aap ke qareeb kya dastiyab hai.",
+    "body": "TaskLync app download karein aur dekhein ke aap ke ilaqe mein kin khidmaat ke professionals maujood hain."
+  },
+  "blogPostPage": {
+    "titleSuffix": "TaskLync Blog",
+    "ctaHeadline": "Verified professional talash karne ke liye tayyar hain?",
+    "ctaBody": "TaskLync ab Faisalabad mein khidmat de raha hai. Apne ilaqe mein dastiyab khidmaat dekhne ke liye app download karein.",
+    "ctaButton": "App download karein"
+  },
+  "blogProgress": {
+    "label": "Parhne ki pesh-raft"
+  }
+}

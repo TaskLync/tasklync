@@ -1,65 +1,22 @@
+import { useTranslations } from "next-intl";
+
+// Text lives in messages: pressKit.categories.<id> and pressKit.items.<id>.
+// File paths and format labels (SVG, PNG) are technical and are never translated.
 const assets = [
   {
-    category: "Logos",
+    id: "logos",
     items: [
-      {
-        name: "Primary Logo",
-        format: "SVG",
-        usage: "Main brand logo for editorial and digital use.",
-        file: "images/press/tasklync-logo-primary.svg",
-      },
-      {
-        name: "Primary Logo",
-        format: "PNG",
-        usage: "Transparent background version for general use.",
-        file: "images/press/tasklync-logo-primary@2x.png",
-      },
-      {
-        name: "Dark Background Logo",
-        format: "SVG",
-        usage: "Optimized for dark surfaces and overlays.",
-        file: "images/press/tasklync-logo-dark.svg",
-      },
-      {
-        name: "TaskLync Symbol",
-        format: "SVG",
-        usage: "App icon, favicon, and square placements.",
-        file: "images/press/tasklync-icon.svg",
-      },
+      { id: "primarySvg", format: "SVG", file: "images/press/tasklync-logo-primary.svg" },
+      { id: "primaryPng", format: "PNG", file: "images/press/tasklync-logo-primary@2x.png" },
+      { id: "dark",       format: "SVG", file: "images/press/tasklync-logo-dark.svg" },
+      { id: "icon",       format: "SVG", file: "images/press/tasklync-icon.svg" },
     ],
   },
-  // {
-  //   category: "Product Screens",
-  //   items: [
-  //     {
-  //       name: "Homepage Experience",
-  //       format: "PNG",
-  //       usage: "Desktop product screenshot.",
-  //       file: "/press/screenshot-homepage-desktop.png",
-  //     },
-  //     {
-  //       name: "Professional Profile",
-  //       format: "PNG",
-  //       usage: "Verified professional profile interface.",
-  //       file: "/press/screenshot-professional-profile.png",
-  //     },
-  //     {
-  //       name: "Mobile Booking Flow",
-  //       format: "PNG",
-  //       usage: "Customer booking experience on mobile.",
-  //       file: "/press/screenshot-booking-mobile.png",
-  //     },
-  //     {
-  //       name: "Verification Dashboard",
-  //       format: "PNG",
-  //       usage: "Internal vetting and verification system.",
-  //       file: "/press/screenshot-vetting-dashboard.png",
-  //     },
-  //   ],
-  // },
-];
+] as const;
 
 export default function PressKit() {
+  const t = useTranslations("pressKit");
+
   return (
     <section className="w-full bg-[#F7F7F5] py-20 lg:py-32 px-6 sm:px-10 lg:px-16 border-b border-[rgba(31,111,95,0.1)] overflow-hidden">
       <div className="mx-auto w-full" style={{ maxWidth: "1200px" }}>
@@ -67,7 +24,7 @@ export default function PressKit() {
           className="inline-block mb-4 text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.14em]"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
-          Press Kit
+          {t("eyebrow")}
         </span>
 
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-14">
@@ -79,16 +36,14 @@ export default function PressKit() {
                 fontSize: "clamp(1.85rem, 3.6vw, 2.85rem)",
               }}
             >
-              Brand and media assets
+              {t("heading")}
             </h2>
 
             <p
               className="text-[rgba(13,31,28,0.52)] leading-[1.8] mt-4 max-w-[460px]"
               style={{ fontFamily: "'Poppins', sans-serif", fontSize: "0.9rem" }}
             >
-              Official TaskLync logos, founder photos, product screenshots,
-              and media resources for publications, articles, interviews,
-              and editorial coverage.
+              {t("sub")}
             </p>
           </div>
 
@@ -96,27 +51,27 @@ export default function PressKit() {
 
         <div className="space-y-14">
           {assets.map((cat) => (
-            <div key={cat.category}>
+            <div key={cat.id}>
               <div className="flex items-center justify-between mb-6 pb-3 border-b border-[rgba(31,111,95,0.1)]">
                 <h3
                   className="text-[#0D1F1C] font-semibold text-[13px] uppercase tracking-[0.08em]"
                   style={{ fontFamily: "'Fredoka', sans-serif" }}
                 >
-                  {cat.category}
+                  {t(`categories.${cat.id}`)}
                 </h3>
 
                 <div
                   className="text-[rgba(13,31,28,0.4)] text-[12px]"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
-                  {cat.items.length} Assets
+                  {t("assetsCount", { count: cat.items.length })}
                 </div>
               </div>
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {cat.items.map((item) => (
                   <div
-                    key={`${cat.category}-${item.name}-${item.format}`}
+                    key={`${cat.id}-${item.id}`}
                     className="group relative w-full bg-white border border-[rgba(31,111,95,0.1)] rounded-2xl hover:border-[rgba(31,111,95,0.18)] hover:shadow-md transition-all"
                   >
                     {/* Square ratio box — padding-top trick guarantees 1:1 regardless of Tailwind version */}
@@ -136,14 +91,14 @@ export default function PressKit() {
                             className="text-[#0D1F1C] text-[14px] font-semibold leading-snug"
                             style={{ fontFamily: "'Fredoka', sans-serif" }}
                           >
-                            {item.name}
+                            {t(`items.${item.id}.name`)}
                           </h4>
 
                           <p
                             className="text-[rgba(13,31,28,0.5)] leading-[1.6] mt-2 line-clamp-3"
                             style={{ fontFamily: "'Poppins', sans-serif", fontSize: "12.5px" }}
                           >
-                            {item.usage}
+                            {t(`items.${item.id}.usage`)}
                           </p>
 
                           <a
@@ -152,7 +107,7 @@ export default function PressKit() {
                             className="inline-flex items-center text-[#1F6F5F] text-[12.5px] font-medium underline underline-offset-2 hover:opacity-70 transition-opacity mt-3"
                             style={{ fontFamily: "'Poppins', sans-serif" }}
                           >
-                            Download Asset
+                            {t("download")}
                           </a>
                         </div>
                       </div>

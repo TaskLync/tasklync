@@ -1,0 +1,101 @@
+{
+  "pressPage": {
+    "title": "TaskLync Press Kit",
+    "description": "TaskLync ko cover karne wale sahafiyon ke liye press kit, media assets, coverage aur raabte ki maloomat."
+  },
+  "pressHero": {
+    "ariaLabel": "TaskLync Press Kit",
+    "alt": "Samne microphone aur peeche ek speaker, jo TaskLync ki media mojoodgi ki numainda hai",
+    "eyebrow": "Press aur Media",
+    "pre": "TaskLync Ki Kahani,",
+    "em": "Sunane Ke Liye Tayyar",
+    "sub": "Logos, brand assets, founders ki bio, aur Pakistan ke tezi se barhte hue home services platform ke haqaiq, TaskLync ko cover karne ki har zaroori cheez.",
+    "primary": "Press Kit Download Karein",
+    "secondary": "Media Sawalat"
+  },
+  "pressKit": {
+    "eyebrow": "Press Kit",
+    "heading": "Brand aur media assets",
+    "sub": "Publications, articles, interviews aur editorial coverage ke liye TaskLync ke official logos, founders ki photos, product screenshots aur media wasail.",
+    "assetsCount": "{count} Assets",
+    "download": "Asset Download Karein",
+    "categories": {
+      "logos": "Logos"
+    },
+    "items": {
+      "primarySvg": {
+        "name": "Asal Logo",
+        "usage": "Editorial aur digital istemal ke liye mukhya brand logo."
+      },
+      "primaryPng": {
+        "name": "Asal Logo",
+        "usage": "Aam istemal ke liye transparent background wala version."
+      },
+      "dark": {
+        "name": "Dark Background Logo",
+        "usage": "Dark surfaces aur overlays ke liye behtar banaya gaya."
+      },
+      "icon": {
+        "name": "TaskLync Symbol",
+        "usage": "App icon, favicon aur square jagahon ke liye."
+      }
+    }
+  },
+  "pressMentions": {
+    "eyebrow": "Coverage",
+    "heading": "Press aur ailanaat",
+    "sub": "TaskLync filhal apne ibtidai marhale mein hai. Is hisse mein company updates, founders ki kahaniyan, platform ke ailanaat aur mustaqbil ki media coverage shamil hain.",
+    "learnMore": "Mazeed jaanein",
+    "bottom": "Kya aap sahafi, publication, podcast ya creator hain aur TaskLync ko cover karna chahte hain? Interviews, company ki maloomat, founders ke tabsare ya media assets ke liye <mail>press@tasklync.pk</mail> par raabta karein.",
+    "items": {
+      "trust": {
+        "heading": "TaskLync trust-first platform kyun bana raha hai",
+        "alt": "Pakistan mein ghar ki khidmaat ke liye TaskLync ka trust-first platform",
+        "type": "Company Update",
+        "date": "May 2026"
+      },
+      "story": {
+        "heading": "Woh masla jis ne TaskLync ko janam diya",
+        "alt": "TaskLync ke peeche founder ki kahani",
+        "type": "Kahani",
+        "date": "March 2026"
+      },
+      "verification": {
+        "heading": "Bharosay ke liye banaye gaye verification systems ke andar",
+        "alt": "TaskLync ke verification systems ke andar ka manzar",
+        "type": "Product",
+        "date": "March 2026"
+      }
+    }
+  },
+  "boilerplate": {
+    "eyebrow": "Company ki Tafseel",
+    "heading": "Boilerplate copy",
+    "intro": "In tafseelat ko TaskLync se mutaliq articles, profiles, interviews, company ke hawalon aur media coverage ke liye istemal karein. Mazeed maloomat ke liye <mail>press@tasklync.pk</mail> par raabta karein.",
+    "items": {
+      "sentence": {
+        "label": "Ek jumla",
+        "text": "TaskLync ek trust-focused home services platform hai jo Pakistan bhar mein ghar ke malikon ko verified professionals se jodne ka ziyada bharosemand tareeqa bana raha hai."
+      },
+      "paragraph": {
+        "label": "Ek paragraph",
+        "text": "TaskLync Pakistan mein qaim ek technology company hai jo ghar ki khidmaat ke liye ek jadeed platform bana rahi hai. Company ka maqsad ek aise shobe mein bharosa, jawabdehi aur shaffafiyat behtar banana hai jo taareekhi tor par ghair-rasmi referrals aur na-hamwar service meyaar par munhasir raha hai. TaskLync aise verification systems bana raha hai jo ghar ke malikon ko ziyada aitmaad ke sath professionals se jodne mein madad dein, aur hunarmand service providers ko aisa platform dein jahan sirf nazar aane se ziyada meyaar aur bharosemandi ki ahmiyat ho."
+      },
+      "extended": {
+        "label": "Tafseeli (profiles aur features ke liye)",
+        "text": "TaskLync Pakistan mein qaim ek startup hai jo ghar ki khidmaat ke shobe mein bharosay ka dhancha bana raha hai. 2026 mein qaim hone wali yeh company aisa platform banane par markooz hai jahan ghar ke malik ziyada munazzam aur verification par mabni tajurbe ke zariye professionals ko talash aur hire kar saken. Ek aam classified marketplace ki tarah kaam karne ke bajaye, TaskLync jawabdehi, professional ma'yaar aur platform ki taweel muddat bharosemandi ke ird gird nizam bana raha hai. Company ibtidai marhale mein hai. Us ne Faisalabad, Pakistan mein aaghaz kar diya hai aur tadreeji tor par professionals ko onboard kar rahi hai, sath hi product infrastructure, professional onboarding systems aur marketplace operations par kaam jaari hai."
+      }
+    },
+    "keyFactsTitle": "Durustgi ke liye ahem haqaiq",
+    "facts": {
+      "founded": { "label": "Qaim hone ka saal", "value": "2026" },
+      "hq": { "label": "Sadar maqam", "value": "Pakistan" },
+      "industry": { "label": "Shobah", "value": "Home Services Technology" },
+      "stage": { "label": "Marhala", "value": "Ibtidai marhala, Faisalabad mein aaghaz" },
+      "website": { "label": "Website", "value": "tasklync.pk" },
+      "category": { "label": "Category", "value": "Home Services Marketplace" },
+      "focus": { "label": "Markaz-e-tawajjoh", "value": "Bharosay aur verification ka dhancha" },
+      "press": { "label": "Press raabta", "value": "press@tasklync.pk" }
+    }
+  }
+}

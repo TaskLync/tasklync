@@ -1,0 +1,39 @@
+{
+  "dynamicForm": {
+    "optional": "(optional)",
+    "select": "Select…",
+    "consentRequired": "Please accept the Privacy Policy and Terms to continue.",
+    "tooMany": "Too many submissions. Please try again later.",
+    "generic": "Something went wrong. Please try again.",
+    "network": "Network error. Please check your connection and try again.",
+    "received": "Received",
+    "agree": "I agree to the <privacy>Privacy Policy</privacy> and <terms>Terms of Service</terms>",
+    "submit": "Submit",
+    "sending": "Sending..."
+  },
+  "formValidation": {
+    "required": "{label} is required",
+    "maxLength": "{label} must be at most {max} characters",
+    "minLength": "{label} must be at least {min} characters",
+    "email": "{label} must be a valid email address",
+    "tel": "{label} must be a valid phone number",
+    "url": "{label} must be a valid link",
+    "urlTooLong": "{label} is too long",
+    "number": "{label} must be a number",
+    "numberMin": "{label} must be at least {min}",
+    "numberMax": "{label} must be at most {max}",
+    "select": "Please choose a valid option for {label}",
+    "pattern": "{label} is not in the expected format"
+  },
+  "formApi": {
+    "notFound": "Form not found",
+    "tooMany": "Too many submissions. Please try again later.",
+    "tooLarge": "Submission is too large",
+    "invalidRequest": "Invalid request",
+    "inactive": "This form is not accepting submissions right now.",
+    "invalidInput": "Invalid input",
+    "saveFailed": "We could not save your submission. Please try again.",
+    "unexpected": "An unexpected error occurred. Please try again later.",
+    "thanks": "Thank you."
+  }
+}

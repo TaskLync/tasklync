@@ -1,4 +1,8 @@
+import { useTranslations } from "next-intl";
+
 export default function ContactHero() {
+  const t = useTranslations("contactHero");
+
   return (
     <section className="bg-[#F7F7F5] pt-20 pb-14 px-6 sm:px-10 lg:px-16 border-b border-[rgba(31,111,95,0.1)]">
       <div className="max-w-5xl mx-auto">
@@ -6,7 +10,7 @@ export default function ContactHero() {
           className="inline-block mb-5 text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.12em]"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
-          Get In Touch
+          {t("eyebrow")}
         </span>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-end">
           <div>
@@ -17,16 +21,14 @@ export default function ContactHero() {
                 fontSize: "clamp(2rem, 4vw, 3rem)",
               }}
             >
-              Contact TaskLync
+              {t("title")}
             </h1>
           </div>
           <p
             className="text-[rgba(13,31,28,0.6)] text-[15px] leading-[1.8]"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
-            Select the category that matches your enquiry below. Each type
-            routes to the right person on our team and carries a specific
-            response time commitment. We do not have a general inbox.
+            {t("sub")}
           </p>
         </div>
       </div>

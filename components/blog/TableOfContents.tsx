@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import type { TOCItem } from '@/types/blog'
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export function TableOfContents({ items }: Props) {
+  const t = useTranslations('blogToc')
   const [activeId, setActiveId] = useState<string>('')
   const observerRef = useRef<IntersectionObserver | null>(null)
 
@@ -33,12 +35,12 @@ export function TableOfContents({ items }: Props) {
   if (!items.length) return null
 
   return (
-    <nav aria-label="Table of contents">
+    <nav aria-label={t('ariaLabel')}>
       <p
         className="text-[11px] font-bold tracking-[0.12em] uppercase mb-4"
         style={{ fontFamily: 'var(--font-poppins)', color: '#1F6F5F' }}
       >
-        On this page
+        {t('title')}
       </p>
       <ul className="space-y-1">
         {items.map(item => {

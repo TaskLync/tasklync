@@ -1,10 +1,12 @@
 // app/(marketing)/contact/page.tsx
+import { getTranslations } from "next-intl/server";
+
 import ContactHero from "@/components/sections/contact/ContactHero";
 import ContactTypeSelector from "@/components/sections/contact/ContactTypeSelector";
 import { ContactHeroSection } from "@/components/sections/contact/ContactHeroSection";
 import { getPublicForms } from "@/lib/forms/server";
 
-import { generateMetadata } from "@/lib/seo/metadata";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata";
 import {
   buildSchemaGraph,
   buildBreadcrumbSchema,
@@ -13,12 +15,15 @@ import {
 
 export const revalidate = 60;
 
-export const metadata = generateMetadata({
-  title: "Contact",
-  description:
-    "Get in touch with the TaskLync team. Support, press, partnership, and professional onboarding enquiries each have a dedicated channel.",
-  path: "/contact",
-});
+export async function generateMetadata() {
+  const t = await getTranslations("contactPage");
+
+  return buildMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/contact",
+  });
+}
 
 export default async function ContactPage() {
   const forms = await getPublicForms("support,inquiry");

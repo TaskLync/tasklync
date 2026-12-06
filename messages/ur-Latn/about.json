@@ -1,0 +1,66 @@
+{
+  "aboutPage": {
+    "title": "TaskLync Ke Bare Mein | Hum Kaun Hain Aur Humne Yeh Kyun Banaya",
+    "description": "TaskLync is liye banaya gaya ke ek bharosemand, verified ghar ke professional ka milna koi juwa nahi hona chahiye. Team se milein, hamari kahani jaanein aur samjhein ke hum is tarah kaam kyun karte hain."
+  },
+  "aboutHero": {
+    "ariaLabel": "TaskLync Ke Bare Mein",
+    "alt": "Professional ki qameez par TaskLync badge ka qareebi manzar, jo hamare bharosemand brand ki numainda hai",
+    "eyebrow": "Hum Kaun Hain",
+    "pre": "Bharosay Par Qaim,",
+    "em": "Aap Ke Darwaze Tak",
+    "sub": "TaskLync ek bigre hue nizam ko theek karne ke liye bana, jahan ghar ke malik yeh bharosa nahi kar pate the ke kaun aayega, aur hunarmand professionals ko woh kaam nahi milta tha jis ke woh haqdar hain.",
+    "ourStory": "Hamari Kahani"
+  },
+  "foundingStory": {
+    "altWhiteboard": "Furqan aur un ka co-founder raat gaye whiteboard par TaskLync ki planning karte hue",
+    "altCalling": "Pakistan mein ghar ki khidmat ke professional ko talash karne aur call karne mein pareshan shakhs",
+    "altCar": "Pakistani sarak par garmi mein gari ka bonnet khula hua, jo masle ko dikhata hai",
+    "eyebrow": "Hamari Bunyadi Kahani",
+    "headingPre": "Har Koi Kisi Ko Jaanta Hai.",
+    "headingEm": "Jab Tak Nahi Jaanta.",
+    "tagline": "Pakistan, 2026. Ek saada kaam. Zaroorat se ziyada lambi talash.",
+    "p1": "Tasawwur karein, July mein Pakistani highway par 42°C ki garmi. Aap ki gari ruk jati hai. Bonnet khula hai, traffic rengti hui guzar rahi hai. Aap mechanic ko call karne ke liye phone uthate hain aur achanak pata chalta hai ke do saal pehle save kiya hua number ab laga hi nahi. Doosra rasta?",
+    "p2": "Pakistan mein hunarmand logon ki kami nahi. Har mohalle mein ek car mechanic, plumber, electrician aur painter hota hai. Har kisi ke paas saalon pehle save kiya hua koi contact hota hai. Magar jab aap ko waqai madad chahiye hoti hai, jab July mein AC kharab ho jaye, jab khandani ijtima se pehle kitchen theek karwana ho, to woh sara network achanak kamzor mehsoos hota hai.",
+    "p3": "Pakistan ke paas professionals hamesha se rahe hain. Jo kabhi nahi tha woh yeh tha ke un ko aitmaad ke sath talash kiya ja sake, un ka naam, un ki rating, un ka record, un ke aap ke darwaze se andar aane se pehle jaana ja sake. Bharosay ki yahi gum shuda parat hum banane nikle hain.",
+    "learnMore": "Hamari kahani ke bare mein mazeed jaanein"
+  },
+  "missionStatement": {
+    "eyebrow": "Hamara Mishan",
+    "headingPre": "Hum bana rahe hain",
+    "headingEm": "bharosay ka bunyadi dhancha.",
+    "p1": "Ghar ki khidmaat ek trillion dollar ke musafahay par chalti hain, aur bohat arse se yeh musafaha ek juwa raha hai. Ghar ke malik bas dua karte hain. Hunarmand professionals sirf ek phone number ke sath be-tasdeeq ajnabiyon ke darmiyan dab jate hain.",
+    "p2": "Hamara maanna hai ke bharosemand hona kismat nahi hona chahiye. Meyaar nazar se oojhal nahi hona chahiye. Aur bharosa har baar sifar se dobara nahi banana parna chahiye. Is liye humne aisa nizam banaya jo isay itefaqi nahi, bunyadi bana deta hai.",
+    "learnMore": "Mazeed jaanein",
+    "alt": "Aaram se phone istemal karta hua shakhs, jo bharosemand professionals ko hire karne mein TaskLync ki di hui aasani ki numainda hai"
+  },
+  "companyValues": {
+    "eyebrow": "Hum Kis Par Qaim Hain",
+    "headingPre": "Har us cheez ke peeche",
+    "headingEm": "ki iqdaar jo hum banate hain.",
+    "learnMore": "Mazeed jaanein",
+    "scrollHint": "Dekhne ke liye scroll karein",
+    "cards": {
+      "verified": {
+        "heading": "Pehle Verified",
+        "alt": "Magnifying glass se dastaweez ka jaiza lete hue shakhs ka qareebi manzar, TaskLync ke verification ke amal ki numainda"
+      },
+      "built": {
+        "heading": "Yahin Banaya Gaya",
+        "alt": "TaskLync ki team ka ek rukn daftar ki deewar par dastaweezat ka jaiza leta hua, peeth camera ki taraf"
+      },
+      "grow": {
+        "heading": "Hamare Sath Aage Barhein",
+        "alt": "Mitti mein ugta hua beej, jo TaskLync par professional taraqqi aur mauqe ki numainda hai"
+      },
+      "trust": {
+        "heading": "Haqeeqi Bharosa",
+        "alt": "Gali mein chalta hua TaskLync professional, peeche se liya gaya manzar, jo bharosay aur aitmaad ki numainda hai"
+      },
+      "name": {
+        "heading": "Aap Ka Naam. Hamara Platform.",
+        "alt": "Qameez par TaskLync worker badge ka qareebi manzar jis par naam aur TaskLync ki branding hai"
+      }
+    }
+  }
+}

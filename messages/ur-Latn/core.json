@@ -1,0 +1,118 @@
+{
+  "language": {
+    "label": "Zubaan",
+    "english": "English",
+    "romanUrdu": "Roman Urdu",
+    "englishShort": "EN",
+    "romanUrduShort": "RU"
+  },
+  "common": {
+    "learnMore": "Mazeed jaanein",
+    "getStarted": "Shuru karein",
+    "submit": "Jama karein",
+    "sending": "Bheja ja raha hai...",
+    "close": "Band karein",
+    "skipToContent": "Mawad par jaayein"
+  },
+  "meta": {
+    "defaultTitle": "TaskLync | On-Demand Ghar ki Khidmaat",
+    "defaultDescription": "Chand minutes mein verified home service professionals se raabta karein. TaskLync ghar ke malikon aur un ke bharosemand karigaron ke darmiyan ek smart zariya hai."
+  },
+  "nav": {
+    "services": { "label": "Khidmaat", "description": "Ghar ki tamam khidmaat dekhein" },
+    "professionals": { "label": "Professionals", "description": "Professional ke tor par shamil hon" },
+    "howItWorks": { "label": "Kaise Kaam Karta Hai", "description": "Dekhein TaskLync kaise kaam karta hai" },
+    "safety": { "label": "Hifazat", "description": "Bharosa aur hifazat ke ma'yaar" },
+    "blog": { "label": "Blog", "description": "Ghar ki khidmaat ke guides aur hire karne ke expert mashware." }
+  },
+  "header": {
+    "home": "TaskLync Home",
+    "primaryNav": "Asal navigation",
+    "forProfessionals": "Professionals ke liye",
+    "downloadApp": "App Download Karein",
+    "openMenu": "Menu kholein",
+    "closeMenu": "Menu band karein"
+  },
+  "mobileMenu": {
+    "dialogLabel": "Navigation menu",
+    "closeAria": "Navigation menu band karein",
+    "navigation": "Navigation",
+    "mobileNav": "Mobile navigation",
+    "forProfessionals": "Professionals ke liye",
+    "downloadApp": "App Download Karein"
+  },
+  "footer": {
+    "homeAria": "TaskLync Home",
+    "tagline": "Pakistan ka bharosemand home service platform. Ab Faisalabad mein khidmat ke liye haazir.",
+    "location": "Faisalabad, Pakistan",
+    "copyright": "© {year} TaskLync. Tamam huqooq mehfooz hain.",
+    "columns": {
+      "product": "Product",
+      "company": "Company",
+      "legal": "Qanooni"
+    },
+    "links": {
+      "howItWorks": "Kaise Kaam Karta Hai",
+      "forCustomers": "Customers ke liye",
+      "forProfessionals": "Professionals ke liye",
+      "downloadApp": "App Download Karein",
+      "aboutUs": "Hamare Bare Mein",
+      "blog": "Blog",
+      "careers": "Careers",
+      "pressKit": "Press Kit",
+      "contact": "Raabta Karein",
+      "privacy": "Privacy Policy",
+      "terms": "Khidmat ki Shartein",
+      "cookieSettings": "Cookie Settings"
+    }
+  },
+  "cookies": {
+    "banner": {
+      "ariaLabel": "Cookie ki razamandi",
+      "title": "Privacy ki tarjeehaat",
+      "body": "TaskLync platform ko mehfooz, bharosemand aur theek tarah chalane ke liye zaroori cookies istemal karta hai. Aap ki ijazat se hum analytics cookies bhi istemal kar sakte hain taake samajh sakein ke product kaise istemal hota hai aur waqt ke sath tajurba behtar banayein.",
+      "manage": "Cookie tarjeehaat manage karein",
+      "essentialOnly": "Sirf zaroori",
+      "acceptAll": "Tamam cookies qabool karein"
+    },
+    "modal": {
+      "ariaLabel": "Cookie tarjeehaat",
+      "title": "Cookie Tarjeehaat",
+      "close": "Band karein",
+      "essentialLabel": "Zaroori",
+      "alwaysOn": "Hamesha on",
+      "essentialDescription": "Website ke chalne ke liye lazmi hain. Inhein band nahi kiya ja sakta. Is mein session tokens aur yeh razamandi ka record shamil hain.",
+      "essentialRetention": "1 saal",
+      "cookiesLine": "Cookies: {names} · Muddat: {retention}",
+      "toggleAria": "{label} cookies on/off karein",
+      "rejectAll": "Sab reject karein",
+      "savePreferences": "Tarjeehaat save karein",
+      "acceptAll": "Sab qabool karein",
+      "categories": {
+        "analytics": {
+          "label": "Analytics",
+          "description": "Hamein samajhne mein madad dein ke visitors TaskLync ko kaise istemal karte hain. Tamam data jama kiya hua aur gumnaam hota hai.",
+          "retention": "Ziyada se ziyada 2 saal"
+        },
+        "marketing": {
+          "label": "Marketing",
+          "description": "Hamein apni ishtihari muhimmon ki kaarkardagi napne aur doosre platforms par mutaliqa ads dikhane ki ijazat dein. Data ad partners ke sath share hota hai.",
+          "retention": "Ziyada se ziyada 90 din"
+        },
+        "functional": {
+          "label": "Functional",
+          "description": "Aap ki pasand (zubaan, theme) yaad rakhta hai taake har dafa dobara muntakhib na karni paray.",
+          "retention": "1 saal"
+        }
+      }
+    }
+  },
+  "notFound": {
+    "ariaLabel": "404 – Page nahi mila",
+    "heading": "Yeh page aaj chhutti par hai.",
+    "backHome": "Wapas home par"
+  },
+  "toast": {
+    "dismiss": "Notification band karein"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "safetyPage": {
+    "title": "Hifazat aur Bharosay ke Ma'yaar",
+    "description": "Har TaskLync professional ka background check hota hai, woh licensed aur insured hota hai. Jaaniye ke hum ghar mein dakhil hone se pehle har professional ko kaise verify karte hain."
+  },
+  "safetyHero": {
+    "ariaLabel": "TaskLync par Hifazat",
+    "alt": "TaskLync professional aur Pakistani ghar ka malik ghar ki chabiyan aapas mein dete hue, jo baahmi bharosay aur hifazat ki numainda hai",
+    "eyebrow": "Aap ki Hifazat, Hamari Tarjeeh",
+    "pre": "Bharosa Dono Taraf,",
+    "em": "Barabar Ka",
+    "sub": "Kisi ko apne ghar mein aane dena bharosa maangta hai. Har TaskLync professional ka background check hota hai, woh verified aur badged hota hai, taake bharosa kabhi ek taraf ka na rahe.",
+    "secondary": "Hamare Ma'yaar"
+  },
+  "vetting": {
+    "eyebrow": "Hum Kaise Jaanchte Hain",
+    "heading": "Chhe qadam. Koi shortcut nahi.",
+    "subtitle": "Har professional chhe ke chhe marahil mukammal karta hai. Koi fast track nahi hai. Adhoori applications khud ba khud mustarad ho jati hain.",
+    "learnMore": "Mazeed jaanein",
+    "steps": {
+      "identity": {
+        "name": "Shanakht ki Tasdeeq",
+        "desc": "Manzoori se pehle hukoomat ka jaari kardah ID aur chehre ke match ki tasdeeq."
+      },
+      "background": {
+        "name": "Background Check",
+        "desc": "Mutaliqa public databases mein criminal background ki jaanch."
+      },
+      "license": {
+        "name": "License ki Tasdeeq",
+        "desc": "Trade licenses ki jaanch seedhe sarkari idaaron se ki jati hai."
+      },
+      "insurance": {
+        "name": "Insurance ki Tasdeeq",
+        "desc": "Activation se pehle coverage aur policy ki halat verify ki jati hai."
+      },
+      "skills": {
+        "name": "Salahiyat ka Jaiza",
+        "desc": "Kaam ke meyaar, references aur certifications ka bariki se jaiza liya jata hai."
+      },
+      "monitoring": {
+        "name": "Musalsal Nigrani",
+        "desc": "Ratings, shikayaat aur platform par rawayye ka musalsal jaiza."
+      }
+    }
+  },
+  "requirements": {
+    "eyebrow": "Dastaweezaat",
+    "headingPre": "Har professional ko jo",
+    "headingEm": "lazmi dena hoga.",
+    "learnMore": "Mazeed jaanein",
+    "scrollHint": "Dekhne ke liye scroll karein",
+    "items": {
+      "identity": {
+        "heading": "Shanakht",
+        "alt": "Lamp ki roshni mein shanakhti card jo TaskLync professional ki shanakht ki tasdeeq ki numainda hai"
+      },
+      "licensing": {
+        "heading": "Licensing",
+        "alt": "Deewar par latka hua trade certificate jo TaskLync professional ki licensing ki tasdeeq ki numainda hai"
+      },
+      "insurance": {
+        "heading": "Insurance",
+        "alt": "Ek ke upar ek rakhe 5-star review cards jo TaskLync professional ke insurance aur bharosay ke ma'yaar ki numainda hain"
+      },
+      "verification": {
+        "heading": "Tasdeeq",
+        "alt": "Kaghaz par checklist jo TaskLync professional ke background verification ke amal ki numainda hai"
+      }
+    }
+  },
+  "proSafety": {
+    "eyebrow": "Professionals ke liye",
+    "heading": "Hifazat dono taraf kaam karti hai.",
+    "guideLink": "Professional onboarding guide",
+    "cards": {
+      "identity": {
+        "title": "Aap ki shanakht hi aap ki rasai hai",
+        "body": "Aap ke naam par kisi aur ko kaam par bhejna foran aur hamesha ke liye platform se nikaale jaane ki wajah hai.",
+        "link": "Mazeed jaanein"
+      },
+      "payments": {
+        "title": "Adaigi platform ke andar rakhein",
+        "body": "TaskLync se bahar cash ya transfer maangna code of conduct ki khilaf-warzi hai. Funds kaam ki tasdeeq ke baad release hote hain.",
+        "link": "Mazeed jaanein"
+      },
+      "scope": {
+        "title": "Shuru karne se pehle kaam ka daira tay karein",
+        "body": "Ziyada kaam ki qeemat app mein quote ho kar manzoor honi chahiye. Be-manzoor charges khud ba khud reverse ho jate hain.",
+        "link": "Shikayaat kaise hal hoti hain"
+      },
+      "rating": {
+        "title": "Aap ki rating aap ka license hai",
+        "body": "4.3 stars se kam ya 2% se ziyada dispute rate wale accounts ka jaiza liya jata hai aur unhein suspend kiya ja sakta hai.",
+        "link": "Ratings kaise kaam karti hain"
+      }
+    }
+  },
+  "homeownerSafety": {
+    "eyebrow": "Ghar ke Malikon ke liye",
+    "headingLine1": "Har booking ke liye",
+    "headingLine2": "amli hifazati rehnumai.",
+    "subtitle": "Hamari jaanch bunyadi kaam karti hai. Yeh aadaat har kaam ko mazeed mehfooz bana dete hain.",
+    "imageAlt": "Pakistan mein ghar ke andar TaskLync ki amli rehnumai parhta hua ghar ka malik",
+    "fullGuide": "Ghar ke malikon ki mukammal hifazati rehnumai",
+    "tips": {
+      "verify": {
+        "title": "Darwaza kholne se pehle tasdeeq karein",
+        "body": "Har professional ke profile par un ka verified naam, photo, trade category aur reviews ki tareekh dikhai deti hai. Ghar mein dakhil karne se pehle apne darwaze par maujood shakhs ki shakal profile ki photo se milayein. Un ka ID badge app mein dastiyab hai.",
+        "link": "Professional ke credentials kaise check karein"
+      },
+      "present": {
+        "title": "Access wale kaamon ke dauran maujood rahein",
+        "body": "Jin kaamon mein kai kamron ya utilities tak rasai chahiye, un mein ghar par rahein ya kisi bharosemand baalig fard ko muqarrar karein. Kisi bhi booking ke dauran aap app se apni live location kisi raabte mein share kar sakte hain."
+      },
+      "stop": {
+        "title": "Agar kuch ghalat lage to kaam rok dein",
+        "body": "Aap kaam jaari rakhne ke paband nahi hain. App mein kisi bhi waqt \"End Job\" par tap karein. Adhoore kaam ka koi charge nahi lagega. Hamari team in app support chat par 24/7 dastiyab hai.",
+        "link": "Agar aap ko khatra mehsoos ho to kya karein"
+      },
+      "payments": {
+        "title": "Adaigi app mein rakhein",
+        "body": "Kaam shuru hone se pehle kabhi cash adaa na karein, aur platform se bahar kabhi paisay transfer na karein. TaskLync funds ko escrow mein rakhta hai aur sirf us waqt release karta hai jab aap kaam mukammal hone ki tasdeeq karte hain."
+      }
+    }
+  }
+}

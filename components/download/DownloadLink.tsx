@@ -2,11 +2,13 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 
 interface Props {
   audience?: "customer" | "worker";
+  /** Already-translated label. Falls back to the translated "Download App". */
   label?: string;
   icon?: boolean;
   className?: string;
@@ -18,15 +20,18 @@ const HERO_CLASS =
 /** Replaces every "Download App" button that used to show a waitlist toast. */
 export function DownloadLink({
   audience = "customer",
-  label = "Download App",
+  label,
   icon = true,
   className,
 }: Props) {
+  const t = useTranslations("downloadLink");
   const { track } = useAnalytics();
+  const text = label ?? t("defaultLabel");
+
   return (
     <Link
       href={`/download?for=${audience}`}
-      onClick={() => track(ANALYTICS_EVENTS.HERO_CTA_CLICKED, { cta_text: label, audience })}
+      onClick={() => track(ANALYTICS_EVENTS.HERO_CTA_CLICKED, { cta_text: text, audience })}
       className={className ?? HERO_CLASS}
     >
       {icon && (
@@ -43,7 +48,7 @@ export function DownloadLink({
           <path d="M17 12l-5 5-5-5M12 17V3M5 21h14" />
         </svg>
       )}
-      {label}
+      {text}
     </Link>
   );
 }

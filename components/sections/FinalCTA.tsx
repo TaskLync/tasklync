@@ -1,8 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { DownloadButtons } from "@/components/download/DownloadButtons";
 
 export function FinalCTA() {
+  const t = useTranslations("finalCta");
+
   return (
     <section className="relative overflow-hidden bg-[#F7F7F5] py-16 md:py-24">
       {/* Dot texture */}
@@ -35,7 +38,7 @@ export function FinalCTA() {
           <div className="relative z-10 flex flex-col items-center px-6 py-14 text-center sm:px-10 md:px-20 md:py-20">
             {/* Eyebrow */}
             <span className="mb-4 font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70">
-              Now serving Faisalabad
+              {t("eyebrow")}
             </span>
 
             {/* Headline */}
@@ -43,7 +46,7 @@ export function FinalCTA() {
               className="mb-5 font-['Fredoka'] font-bold leading-[1.05] tracking-[-0.02em] text-white"
               style={{ fontSize: "clamp(2rem, 4.5vw, 3.5rem)" }}
             >
-              Ready to get{" "}
+              {t("headingPre")}{" "}
               <span
                 style={{
                   backgroundImage: "linear-gradient(100deg,#d4f5e6 0%,#a7edcc 50%,#6FCF97 100%)",
@@ -52,14 +55,13 @@ export function FinalCTA() {
                   backgroundClip: "text",
                 }}
               >
-                things done?
+                {t("headingEm")}
               </span>
             </h2>
 
             {/* Subtitle (visible on all screens now) */}
             <p className="mb-9 max-w-md font-['Poppins'] text-[14px] leading-[1.7] text-white/75 md:mb-10 md:text-[15px]">
-              Download the TaskLync app and connect with verified professionals
-              in minutes, wherever you are.
+              {t("subtitle")}
             </p>
 
             {/* App store buttons: column layout so any helper text sits UNDER the buttons */}

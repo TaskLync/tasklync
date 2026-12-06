@@ -1,0 +1,66 @@
+{
+  "aboutPage": {
+    "title": "About TaskLync | Who We Are and Why We Built This",
+    "description": "TaskLync was built because finding a reliable, vetted home professional should not be a gamble. Meet the team, learn our story, and understand why we operate the way we do."
+  },
+  "aboutHero": {
+    "ariaLabel": "About TaskLync",
+    "alt": "Close-up of a TaskLync badge on a professional's shirt, representing our trusted brand",
+    "eyebrow": "Who We Are",
+    "pre": "Built on Trust,",
+    "em": "Delivered at Your Door",
+    "sub": "TaskLync was born to fix a broken system where homeowners couldn't trust who showed up, and skilled professionals couldn't find the work they deserved.",
+    "ourStory": "Our Story"
+  },
+  "foundingStory": {
+    "altWhiteboard": "Furqan and co-founder planning TaskLync late at night on a whiteboard",
+    "altCalling": "Person struggling to find and call a home service professional in Pakistan",
+    "altCar": "Car bonnet open on a Pakistani road in summer heat — showing the problem",
+    "eyebrow": "Our Founding Story",
+    "headingPre": "Everyone Knows Someone.",
+    "headingEm": "Until They Don't.",
+    "tagline": "Pakistan, 2026. A simple job. A longer search than it should have been.",
+    "p1": "Imagine 42°C on a Pakistani highway in July. Your car stops. Bonnet open, traffic crawling past. You reach for your phone to call a mechanic and suddenly realize the number you saved two years ago no longer connects. The backup?",
+    "p2": "Pakistan has no shortage of skilled people. Every neighbourhood has a car mechanic, plumber, an electrician, a painter. Everyone has a contact saved from years ago. But when you actually need help when the AC stops working in July, when the kitchen needs fixing before a family gathering, that network suddenly feels thin.",
+    "p3": "Pakistan has always had the professionals. What it never had was a way to find them with confidence to know their name, their rating, their track record, before they ever walk through your door. That missing layer of trust is exactly what we set out to build.",
+    "learnMore": "Learn more about our story"
+  },
+  "missionStatement": {
+    "eyebrow": "Our Mission",
+    "headingPre": "We’re building the",
+    "headingEm": "infrastructure of trust.",
+    "p1": "Home services run on a trillion dollar handshake and for too long, that handshake has been a gamble. Homeowners cross their fingers. Skilled professionals get buried next to unverified strangers with nothing but a phone number.",
+    "p2": "We believe reliability shouldn’t be luck. Quality shouldn’t be invisible. And trust shouldn’t be rebuilt from scratch every single time. So we built a system that makes it structural, not accidental.",
+    "learnMore": "Learn more",
+    "alt": "Person relaxed, using phone — representing the ease TaskLync brings to hiring trusted professionals"
+  },
+  "companyValues": {
+    "eyebrow": "What We Stand For",
+    "headingPre": "The values behind",
+    "headingEm": "everything we build.",
+    "learnMore": "Learn more",
+    "scrollHint": "Scroll to explore",
+    "cards": {
+      "verified": {
+        "heading": "Verified First",
+        "alt": "Close-up of a person reviewing a document through a magnifying glass — TaskLync verification process"
+      },
+      "built": {
+        "heading": "Built Here",
+        "alt": "TaskLync team member reviewing documents on an office wall, back toward camera"
+      },
+      "grow": {
+        "heading": "Grow With Us",
+        "alt": "Seed growing from soil — representing professional growth and opportunity on TaskLync"
+      },
+      "trust": {
+        "heading": "Real Trust",
+        "alt": "TaskLync professional walking down a street, shot from behind — representing trust and reliability"
+      },
+      "name": {
+        "heading": "Your Name. Our Platform.",
+        "alt": "Close-up of a TaskLync worker badge on a shirt showing name and TaskLync branding"
+      }
+    }
+  }
+}

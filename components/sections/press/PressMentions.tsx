@@ -3,39 +3,33 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
-// ─── Content ──────────────────────────────────────────────────────────────────
+// ─── Content (text lives in messages: pressMentions.items.<id>) ───────────────
 
 const mentions = [
   {
+    id: "trust",
     image: "/images/press/press-trust-first-platform.jpg",
-    alt: "TaskLync trust first platform for home services in Pakistan",
-    heading: "Why TaskLync is building a trust first platform",
-    type: "Company Update",
-    date: "May 2026",
     href: "/blog/what-is-tasklync",
   },
   {
+    id: "story",
     image: "/images/press/press-founder-story.png",
-    alt: "The founder story behind TaskLync",
-    heading: "The problem that led to the creation of TaskLync",
-    type: "Story",
-    date: "March 2026",
     href: "/our-founding-story",
   },
   {
+    id: "verification",
     image: "/images/press/press-verification-systems.jpg",
-    alt: "Inside TaskLync's verification systems",
-    heading: "Inside the verification systems built for trust",
-    type: "Product",
-    date: "March 2026",
     href: "/blog/how-tasklync-vets-professionals",
   },
-];
+] as const;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function PressMentions() {
+  const t = useTranslations("pressMentions");
+
   return (
     <section className="bg-[#F7F7F5] py-16 lg:py-24 border-b border-[rgba(31,111,95,0.1)]">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16">
@@ -45,7 +39,7 @@ export function PressMentions() {
           className="inline-block mb-3 text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.14em]"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
-          Coverage
+          {t("eyebrow")}
         </span>
 
         <h2
@@ -55,22 +49,20 @@ export function PressMentions() {
             fontSize: "clamp(1.85rem, 3.4vw, 2.7rem)",
           }}
         >
-          Press and announcements
+          {t("heading")}
         </h2>
 
         <p
           className="text-[rgba(13,31,28,0.52)] leading-[1.8] mb-12 max-w-[460px]"
           style={{ fontFamily: "'Poppins', sans-serif", fontSize: "0.9rem" }}
         >
-          TaskLync is currently in its early stage. This section includes
-          company updates, founder stories, platform announcements, and
-          future media coverage.
+          {t("sub")}
         </p>
 
         {/* Cards — 3 per row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {mentions.map((m) => (
-            <div key={m.heading} className="group">
+            <div key={m.id} className="group">
               <div
                 className="relative rounded-2xl overflow-hidden"
                 style={{ aspectRatio: "3/4" }}
@@ -78,7 +70,7 @@ export function PressMentions() {
                 {/* Image */}
                 <Image
                   src={m.image}
-                  alt={m.alt}
+                  alt={t(`items.${m.id}.alt`)}
                   fill
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                   sizes="(max-width: 768px) 90vw, 33vw"
@@ -99,13 +91,13 @@ export function PressMentions() {
                     className="inline-flex items-center rounded-full bg-white/15 backdrop-blur-sm border border-white/30 px-2.5 py-1 text-[10.5px] uppercase tracking-[0.08em] font-semibold text-white"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
-                    {m.type}
+                    {t(`items.${m.id}.type`)}
                   </span>
                   <span
                     className="text-white/70 text-[11px]"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
-                    {m.date}
+                    {t(`items.${m.id}.date`)}
                   </span>
                 </div>
 
@@ -119,7 +111,7 @@ export function PressMentions() {
                       textShadow: "0 1px 8px rgba(0,0,0,0.35)",
                     }}
                   >
-                    {m.heading}
+                    {t(`items.${m.id}.heading`)}
                   </h3>
 
                   <Link
@@ -127,7 +119,7 @@ export function PressMentions() {
                     className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-semibold text-white border border-white/40 backdrop-blur-sm bg-white/10 hover:bg-white/20 transition-colors duration-200"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
-                    Learn more <ArrowRight size={11} strokeWidth={2.5} />
+                    {t("learnMore")} <ArrowRight size={11} strokeWidth={2.5} />
                   </Link>
                 </div>
               </div>
@@ -141,16 +133,16 @@ export function PressMentions() {
             className="text-[rgba(13,31,28,0.58)] leading-[1.75]"
             style={{ fontFamily: "'Poppins', sans-serif", fontSize: "13.5px" }}
           >
-            Are you a journalist, publication, podcast, or creator interested
-            in covering TaskLync? Reach out at{" "}
-            <a
-              href="mailto:press@tasklync.pk"
-              className="text-[#1F6F5F] underline underline-offset-2"
-            >
-              press@tasklync.pk
-            </a>{" "}
-            for interviews, company information, founder commentary, or media
-            assets.
+            {t.rich("bottom", {
+              mail: (chunks) => (
+                <a
+                  href="mailto:press@tasklync.pk"
+                  className="text-[#1F6F5F] underline underline-offset-2"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
           </p>
         </div>
       </div>

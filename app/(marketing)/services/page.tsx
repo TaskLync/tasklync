@@ -1,23 +1,27 @@
+import { getTranslations } from "next-intl/server";
+
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
 import HowItWorks from "@/components/sections/HowItWorks";
-import PageHero from "@/components/sections/PageHero";
 import ServiceCategoryGrid from "@/components/sections/ServiceCategoryGrid";
 import ServicesHero from "@/components/sections/ServiceHero";
 import LaunchCTA from "@/components/sections/LaunchCTA";
 
-import { generateMetadata } from "@/lib/seo/metadata";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata";
 import {
   buildSchemaGraph,
   buildBreadcrumbSchema,
 } from "@/lib/seo/schemas";
 
-export const metadata = generateMetadata({
-  title: "Home Services & Task Categories",
-  description:
-    "From furniture assembly to plumbing basics, browse every home service TaskLync professionals handle. Book trusted local pros in your city.",
-  path: "/services",
-});
+export async function generateMetadata() {
+  const t = await getTranslations("servicesPage");
+
+  return buildMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/services",
+  });
+}
 
 export default function Page() {
   const schema = buildSchemaGraph([
@@ -36,7 +40,7 @@ export default function Page() {
           __html: JSON.stringify(schema),
         }}
       />
-      <ServicesHero/>
+      <ServicesHero />
       <section className="bg-[#F7F7F5]">
         <div className="w-full">
           <ServiceCategoryGrid />

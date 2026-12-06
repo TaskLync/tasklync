@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ForProfessionals() {
+  const t = useTranslations("proSection");
   const router = useRouter();
 
   return (
@@ -21,7 +23,7 @@ export function ForProfessionals() {
             className="inline-block mb-4 text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.14em]"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
-            For Professionals
+            {t("eyebrow")}
           </span>
 
           <h2
@@ -31,9 +33,9 @@ export function ForProfessionals() {
               fontSize: "clamp(2rem, 3.8vw, 3rem)",
             }}
           >
-            Turn your skills into{" "}
-            <em className="not-italic text-[#4ECBA5]">steady income,</em>{" "}
-            on your own terms.
+            {t("headingPre")}{" "}
+            <em className="not-italic text-[#4ECBA5]">{t("headingEm")}</em>{" "}
+            {t("headingPost")}
           </h2>
 
           <p
@@ -44,10 +46,7 @@ export function ForProfessionals() {
               maxWidth: "420px",
             }}
           >
-            Pakistan has millions of skilled workers and millions of homes that need them.
-            TaskLync connects the two giving professionals like you a verified profile,
-            real bookings, and a platform that actually works for you. No middlemen,
-            no guesswork, no waiting around for word of mouth.
+            {t("p1")}
           </p>
 
           <p
@@ -58,9 +57,7 @@ export function ForProfessionals() {
               maxWidth: "420px",
             }}
           >
-            Set your own hours, build your reputation with verified reviews, and get
-            paid securely after every job. Whether you're an electrician, plumber,
-            AC technician, or cleaner, there's demand waiting for you right now.
+            {t("p2")}
           </p>
 
           {/* CTAs */}
@@ -70,7 +67,7 @@ export function ForProfessionals() {
               className="cursor-pointer inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-opacity duration-200 hover:opacity-85"
               style={{ fontFamily: "'Poppins', sans-serif", background: "#1F6F5F" }}
             >
-              Download Worker App <ArrowRight size={14} strokeWidth={2} />
+              {t("downloadWorker")} <ArrowRight size={14} strokeWidth={2} />
             </Link>
 
             <button
@@ -78,7 +75,7 @@ export function ForProfessionals() {
               className="cursor-pointer inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium border border-[rgba(13,31,28,0.15)] text-[rgba(13,31,28,0.55)] transition-colors duration-200 hover:border-[#1F6F5F] hover:text-[#1F6F5F]"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
-              See how it works
+              {t("seeHow")}
             </button>
           </div>
         </div>
@@ -91,7 +88,7 @@ export function ForProfessionals() {
           >
             <Image
               src="/images/home/tasklync-worker-fixing-ac-home-service-pakistan.png"
-              alt="Verified TaskLync professional fixing AC unit at a home in Pakistan"
+              alt={t("imageAlt")}
               fill
               className="object-cover object-center"
               sizes="(max-width: 1440px) 45vw, 620px"

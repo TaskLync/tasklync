@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import { MapPin, Mail, ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useConsentStore } from "@/lib/cookies/store";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 // ─── Social icons ───
 
@@ -42,33 +44,33 @@ function YoutubeIcon() {
 
 const NAV_COLUMNS = [
   {
-    label: "Product",
+    id: "product",
     links: [
-      { label: "How It Works",      href: "/how-it-works" },
-      { label: "For Customers",     href: "/services" },
-      { label: "For Professionals", href: "/for-professionals" },
-      { label: "Download App",      href: "/download" },
+      { key: "howItWorks",       href: "/how-it-works" },
+      { key: "forCustomers",     href: "/services" },
+      { key: "forProfessionals", href: "/for-professionals" },
+      { key: "downloadApp",      href: "/download" },
     ],
   },
   {
-    label: "Company",
+    id: "company",
     links: [
-      { label: "About Us",  href: "/about" },
-      { label: "Blog",      href: "/blog" },
-      { label: "Careers",   href: "/careers" },
-      { label: "Press Kit", href: "/press" },
-      { label: "Contact",   href: "/contact" },
+      { key: "aboutUs",  href: "/about" },
+      { key: "blog",     href: "/blog" },
+      { key: "careers",  href: "/careers" },
+      { key: "pressKit", href: "/press" },
+      { key: "contact",  href: "/contact" },
     ],
   },
   {
-    label: "Legal",
+    id: "legal",
     links: [
-      { label: "Privacy Policy",   href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-      { label: "Cookie Settings",  href: "/cookies" },
+      { key: "privacy",        href: "/privacy" },
+      { key: "terms",          href: "/terms" },
+      { key: "cookieSettings", href: "/cookies" },
     ],
   },
-];
+] as const;
 
 const SOCIALS = [
   { Icon: TwitterX,      label: "X (Twitter)", href: "#" },
@@ -77,9 +79,13 @@ const SOCIALS = [
   { Icon: YoutubeIcon,   label: "YouTube",     href: "#" },
 ];
 
+/** Footer links that should open in a new tab. */
+const NEW_TAB_KEYS: string[] = ["privacy", "terms"];
+
 // ─── Footer ───
 
 export function Footer() {
+  const t = useTranslations("footer");
   const { openModal } = useConsentStore();
 
   return (
@@ -103,7 +109,7 @@ export function Footer() {
           <div className="flex flex-col gap-5 md:max-w-60">
 
             {/* Logo */}
-            <Link href="/" aria-label="TaskLync Home" className="flex items-center gap-2 w-fit">
+            <Link href="/" aria-label={t("homeAria")} className="flex items-center gap-2 w-fit">
               <span className="font-['Fredoka'] text-2xl font-bold tracking-[-0.02em] text-[#e8f5f0] leading-none">
                 Task<span className="text-[#2FA084]">Lync</span>
               </span>
@@ -111,14 +117,14 @@ export function Footer() {
 
             {/* Tagline */}
             <p className="font-['Poppins'] text-[13.5px] leading-[1.7] text-[rgba(232,245,240,0.42)]">
-              Pakistan&apos;s trusted home service platform. Now serving Faisalabad.
+              {t("tagline")}
             </p>
 
             {/* Contact info */}
             <ul className="flex flex-col gap-2.5">
               {[
-                { Icon: MapPin, text: "Faisalabad, Pakistan" },
-                { Icon: Mail,   text: "team@tasklync.pk"     },
+                { Icon: MapPin, text: t("location") },
+                { Icon: Mail,   text: "team@tasklync.pk" },
               ].map(({ Icon, text }) => (
                 <li key={text} className="flex items-center gap-2 font-['Poppins'] text-[12.5px] text-[rgba(232,245,240,0.36)]">
                   <Icon size={13} strokeWidth={1.8} className="text-[#2FA084] shrink-0" />
@@ -157,17 +163,18 @@ export function Footer() {
           {/* Nav columns */}
           <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3">
             {NAV_COLUMNS.map((col) => (
-              <div key={col.label}>
+              <div key={col.id}>
                 <p className="font-['Poppins'] text-[10.5px] font-semibold tracking-[0.12em] uppercase text-[#2FA084] mb-4">
-                  {col.label}
+                  {t(`columns.${col.id}`)}
                 </p>
 
                 <ul className="flex flex-col gap-2.5">
-                  {col.links.map(({ label, href }) => {
+                  {col.links.map(({ key, href }) => {
+                    const label = t(`links.${key}`);
 
-                    if (label === "Cookie Settings") {
+                    if (key === "cookieSettings") {
                       return (
-                        <li key={label}>
+                        <li key={key}>
                           <button
                             onClick={openModal}
                             className="font-['Poppins'] text-[13.5px] text-[rgba(232,245,240,0.46)] bg-none border-none p-0 cursor-pointer text-left transition-colors duration-200 hover:text-[#e8f5f0]"
@@ -179,13 +186,16 @@ export function Footer() {
                     }
 
                     return (
-                      <li key={label}>
+                      <li key={key}>
                         <Link
                           href={href}
+                          {...(NEW_TAB_KEYS.includes(key)
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
                           className="font-['Poppins'] text-[13.5px] text-[rgba(232,245,240,0.46)] no-underline inline-flex items-center gap-1 transition-colors duration-200 hover:text-[#e8f5f0]"
                         >
                           {label}
-                          {label === "Press Kit" && (
+                          {key === "pressKit" && (
                             <ArrowUpRight size={11} strokeWidth={2} className="opacity-40" />
                           )}
                         </Link>
@@ -204,8 +214,10 @@ export function Footer() {
             suppressHydrationWarning
             className="font-['Poppins'] text-[12px] text-[rgba(232,245,240,0.25)] tracking-[0.01em]"
           >
-            &copy; {new Date().getFullYear()} TaskLync. All rights reserved.
+            {t("copyright", { year: new Date().getFullYear() })}
           </p>
+
+          <LanguageSwitcher className="text-[rgba(232,245,240,0.6)]" />
         </div>
 
       </div>

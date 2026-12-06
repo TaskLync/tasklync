@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { useTranslations } from "next-intl";
 
 export type ToastVariant = "success" | "error";
 
@@ -32,6 +33,7 @@ export function useToast() {
 const AUTO_DISMISS_MS = 5000;
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("toast");
   const [queue, setQueue] = useState<ToastMessage[]>([]);
   const [current, setCurrent] = useState<ToastMessage | null>(null);
   const [visible, setVisible] = useState(false);
@@ -152,7 +154,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
           <button
             onClick={dismiss}
-            aria-label="Dismiss notification"
+            aria-label={t("dismiss")}
             style={{
               background: "none",
               border: "none",

@@ -1,0 +1,75 @@
+{
+  "professionalsPage": {
+    "title": "Ghar ki Khidmaat ke Professionals ke Liye",
+    "description": "TaskLync mein verified professional ke tor par shamil hon. Bharosemand job leads, yaqeeni adaigiyan, aur aisa platform hasil karein jo aap ki tarah mehnat karta hai."
+  },
+  "professionalsHero": {
+    "ariaLabel": "TaskLync Professionals ke Liye",
+    "alt": "Pakistan mein shehar ki imaraton ke samne khara pur-aitmaad TaskLync professional, ghar ke malikon ki khidmat ke liye tayyar",
+    "eyebrow": "Professional ke tor par shamil hon",
+    "pre": "Aap ki Mahaarat ko",
+    "em": "Bara Stage Chahiye",
+    "sub": "Faisalabad mein TaskLync ke verified professional ke tor par shamil hon. Apni saakh banayein, lachakdar tareeqe se kaam karein aur apne ilaqe ke customers se match hon.",
+    "primary": "Worker App Download Karein",
+    "secondary": "Dekhein Kaise Kaam Karta Hai"
+  },
+  "proSteps": {
+    "eyebrow": "Professionals ke liye Kaise Kaam Karta Hai",
+    "headingPre": "Kamana shuru karein",
+    "headingEm": "4 aasan qadam mein.",
+    "subtitle": "Shuruaat tez hai. Sign up se le kar apni pehli adaa shuda job tak, hum har qadam par aap ki rehnumai karte hain.",
+    "learnMore": "Kaam karne ke tareeqe ke bare mein mazeed jaanein",
+    "goToStep": "Qadam {n} par jaayein",
+    "steps": {
+      "apply": {
+        "title": "Apply Karein",
+        "description": "Professional ke tor par sign up karein aur apna bunyadi profile aur service categories jama karayein.",
+        "stat": "Sirf 5 minute",
+        "alt": "Pakistan mein online registration aur profile setup mukammal karta hua TaskLync professional"
+      },
+      "verify": {
+        "title": "Verified Hon",
+        "description": "Apna bharosemand TaskLync badge hasil karne ke liye shanakht aur mahaarat ki verification mukammal karein.",
+        "stat": "24 ghante mein badge",
+        "alt": "Pakistan mein shanakht aur mahaarat ki jaanch ke baad verified badge hasil karta hua TaskLync professional"
+      },
+      "accept": {
+        "title": "Jobs Qabool Karein",
+        "description": "Apni location, mahaarat aur dastiyabi ke mutabiq real time mein job requests hasil karein.",
+        "stat": "Real time dispatch",
+        "alt": "Pakistan mein app par match shuda job request dekhta aur qabool karta hua TaskLync professional"
+      },
+      "paid": {
+        "title": "Adaigi Hasil Karein",
+        "description": "Kaam mukammal hone ke 24 ghante ke andar mehfooz adaigi seedhe apne account mein hasil karein.",
+        "stat": "24 ghante mein adaigi",
+        "alt": "Ghar ki khidmat ka kaam mukammal karne ke baad bank account mein mehfooz adaigi hasil karta hua TaskLync professional"
+      }
+    }
+  },
+  "platformBenefits": {
+    "eyebrow": "Platform ke Fawaid",
+    "headingPre": "Jo hum sambhalte hain",
+    "headingEm": "aap ke liye.",
+    "learnMore": "Mazeed jaanein",
+    "scrollHint": "Dekhne ke liye scroll karein",
+    "items": {
+      "scheduling": {
+        "heading": "Scheduling",
+        "alt": "Pakistan mein professional ki dastiyabi ko customer bookings se milata hua TaskLync ka smart scheduling system"
+      },
+      "payments": {
+        "heading": "Adaigiyan",
+        "alt": "Pakistan mein professionals ke liye 24 ghante ke andar process hone wali TaskLync ki mehfooz payout"
+      },
+      "chat": {
+        "heading": "App Mein Chat",
+        "alt": "Pakistan mein professionals ke liye privacy ki hifazat ke sath TaskLync ki in-app customer raabta aur messaging"
+      },
+      "insurance": {
+        "heading": "Insurance ki Jaanch",
+        "alt": "Pakistan mein verified ghar ki khidmat dene walon ke liye TaskLync ka shanakht aur insurance ki tasdeeq ka badge"
+      }
+    }
+  }
+}

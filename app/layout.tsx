@@ -7,6 +7,8 @@ import {
   Poppins,
   Fredoka,
 } from "next/font/google";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -53,24 +55,29 @@ const fredoka = Fredoka({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: "TaskLync | On-Demand Home Services",
-    template: "%s | TaskLync",
-  },
-  description :
-    "Connect with verified home service professionals in minutes. TaskLync is the intelligent layer between homeowners and the tradespeople they trust.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meta");
 
-export default function RootLayout({
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: {
+      default: t("defaultTitle"),
+      template: "%s | TaskLync",
+    },
+    description: t("defaultDescription"),
+  };
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`
         ${playfair.variable}
         ${dmSans.variable}
@@ -93,7 +100,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-surface antialiased">
-        {children}
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

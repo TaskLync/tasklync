@@ -1,4 +1,8 @@
+import { useTranslations } from 'next-intl'
+
 export function BlogHero() {
+  const t = useTranslations('blogHero')
+
   return (
     <section
       className="relative pt-[100px] sm:pt-[120px] pb-14 overflow-hidden"
@@ -25,14 +29,14 @@ export function BlogHero() {
           className="inline-flex items-center gap-2 mb-5 font-['Poppins'] text-[11px] font-bold uppercase tracking-[0.12em]"
           style={{ color: '#1F6F5F' }}
         >
-          The TaskLync Blog
+          {t('eyebrow')}
         </div>
         {/* Headline */}
         <h1
           className="font-['Fredoka'] font-bold leading-[1.05] tracking-[-0.03em] mb-5"
           style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', color: '#0D1F1C' }}
         >
-          Home Services,{' '}
+          {t('headingPre')}{' '}
           <span
             style={{
               backgroundImage: 'linear-gradient(100deg,#1F6F5F 0%,#2FA084 60%,#6FCF97 100%)',
@@ -41,7 +45,7 @@ export function BlogHero() {
               backgroundClip: 'text',
             }}
           >
-            Demystified.
+            {t('headingEm')}
           </span>
         </h1>
         {/* Subtitle */}
@@ -49,8 +53,7 @@ export function BlogHero() {
           className="font-['Poppins'] max-w-xl leading-[1.72]"
           style={{ fontSize: '1rem', color: 'rgba(13,31,28,0.48)' }}
         >
-          Expert guides on hiring the right professional, what home services
-          actually cost, and what's happening inside TaskLync.
+          {t('sub')}
         </p>
       </div>
     </section>

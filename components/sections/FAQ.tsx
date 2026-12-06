@@ -3,49 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 interface FAQItem {
   q: string;
   a: string;
 }
 
-const homeownerFAQs: FAQItem[] = [
-  {
-    q: "How quickly can I get a professional to my home?",
-    a: "Where professionals are available in your area, requests can be matched quickly and scheduled for the same day or a time that suits you. Availability varies by location, service and time of day while we onboard professionals in Faisalabad.",
-  },
-  {
-    q: "How do I know the professionals are trustworthy?",
-    a: "Every professional completes a strict verification process that includes identity checks, background screening, license validation where required, and skills review before joining the platform.",
-  },
-  {
-    q: "What happens if something goes wrong with the job?",
-    a: "All bookings are covered by the TaskLync Guarantee. If something is not completed as expected, you can raise a dispute within 24 hours. Our team reviews and resolves it fairly with payment protection in place.",
-  },
-  {
-    q: "Which cities is TaskLync available in?",
-    a: "TaskLync is now available in Faisalabad, Pakistan. Download the app to check available services in your area. Availability depends on your location and the service you choose, and some areas may not have professionals yet. We will expand to more cities over time.",
-  },
-];
-
-const professionalFAQs: FAQItem[] = [
-  {
-    q: "How much does it cost to join as a professional?",
-    a: "Joining TaskLync is free. There are no upfront fees or subscriptions, and TaskLync is currently commission-free. If fees are introduced later, we will tell you in advance.",
-  },
-  {
-    q: "What does the verification process involve?",
-    a: "We verify your identity, relevant licenses, and skills depending on your service category. Some categories may include additional checks before approval.",
-  },
-  {
-    q: "How does TaskLync help me grow my income?",
-    a: "You receive job requests from customers in your area without spending on advertising. How many requests you get depends on demand for your service and location, and higher-rated professionals get better visibility.",
-  },
-  {
-    q: "What if a customer raises a dispute?",
-    a: "All disputes are reviewed using job records and communication history. We ensure fair outcomes based on evidence and protect professionals from misuse.",
-  },
-];
+const HOMEOWNER_IDS = ["h1", "h2", "h3", "h4"] as const;
+const PROFESSIONAL_IDS = ["p1", "p2", "p3", "p4"] as const;
 
 const EXPO_OUT = "0.16,1,0.3,1";
 
@@ -63,7 +29,7 @@ function FAQRow({ item, isOpen, onToggle }: {
     if (answerRef.current) {
       setHeight(isOpen ? answerRef.current.scrollHeight : 0);
     }
-  }, [isOpen]);
+  }, [isOpen, item.a]);
 
   return (
     <div className="border-b border-[rgba(31,111,95,0.1)] last:border-0">
@@ -113,14 +79,24 @@ function FAQRow({ item, isOpen, onToggle }: {
 // ─── FAQ ──────────────────────────────────────────────────────────────────────
 
 export default function FAQ() {
+  const t = useTranslations("faq");
   const [tab, setTab] = useState<"homeowner" | "professional">("homeowner");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const router = useRouter();
 
-  const faqs = tab === "homeowner" ? homeownerFAQs : professionalFAQs;
+  const faqs: FAQItem[] =
+    tab === "homeowner"
+      ? HOMEOWNER_IDS.map((id) => ({
+          q: t(`homeowner.${id}.q`),
+          a: t(`homeowner.${id}.a`),
+        }))
+      : PROFESSIONAL_IDS.map((id) => ({
+          q: t(`professional.${id}.q`),
+          a: t(`professional.${id}.a`),
+        }));
 
-  const handleTabChange = (t: "homeowner" | "professional") => {
-    setTab(t);
+  const handleTabChange = (next: "homeowner" | "professional") => {
+    setTab(next);
     setOpenIndex(0);
   };
 
@@ -145,7 +121,7 @@ export default function FAQ() {
 
           <div>
             <div className="inline-flex items-center gap-2 mb-5 font-['Poppins'] text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F6F5F]">
-              FAQ
+              {t("eyebrow")}
             </div>
 
             <h2
@@ -154,7 +130,7 @@ export default function FAQ() {
                 fontSize: "clamp(2rem, 3.5vw, 2.8rem)",
               }}
             >
-              Everything you<br />
+              {t("headingPre")}<br />
               <span
                 style={{
                   backgroundImage: "linear-gradient(100deg,#1F6F5F 0%,#2FA084 60%,#6FCF97 100%)",
@@ -163,7 +139,7 @@ export default function FAQ() {
                   backgroundClip: "text",
                 }}
               >
-                need to know.
+                {t("headingEm")}
               </span>
             </h2>
           </div>
@@ -171,8 +147,7 @@ export default function FAQ() {
           {/* Subtitle + tab switcher */}
           <div>
             <p className="font-['Poppins'] text-[15px] leading-[1.72] mb-8 text-[rgba(13,31,28,0.48)]">
-              Got questions? We&apos;ve got straight answers. If you don&apos;t find what
-              you&apos;re looking for, our team is one message away.
+              {t("subtitle")}
             </p>
 
             {/* Tab switcher */}
@@ -183,20 +158,20 @@ export default function FAQ() {
                 border: "1px solid rgba(31,111,95,0.12)",
               }}
             >
-              {(["homeowner", "professional"] as const).map((t) => (
+              {(["homeowner", "professional"] as const).map((key) => (
                 <button
-                  key={t}
-                  onClick={() => handleTabChange(t)}
+                  key={key}
+                  onClick={() => handleTabChange(key)}
                   className="px-5 py-2 rounded-full font-['Poppins'] text-[13px] font-semibold cursor-pointer border-none transition-[color,box-shadow] duration-200"
                   style={{
-                    background: tab === t
+                    background: tab === key
                       ? "linear-gradient(135deg,#1F6F5F 0%,#2FA084 100%)"
                       : "transparent",
-                    color: tab === t ? "#fff" : "rgba(13,31,28,0.5)",
-                    boxShadow: tab === t ? "0 2px 12px rgba(47,160,132,0.25)" : "none",
+                    color: tab === key ? "#fff" : "rgba(13,31,28,0.5)",
+                    boxShadow: tab === key ? "0 2px 12px rgba(47,160,132,0.25)" : "none",
                   }}
                 >
-                  {t === "homeowner" ? "Homeowners" : "Professionals"}
+                  {key === "homeowner" ? t("tabHomeowners") : t("tabProfessionals")}
                 </button>
               ))}
             </div>
@@ -225,7 +200,7 @@ export default function FAQ() {
         {/* Bottom CTA */}
         <div className="mt-10 text-center">
           <p className="font-['Poppins'] text-[14px] mb-3 text-[rgba(13,31,28,0.4)]">
-            Still have questions?
+            {t("stillHaveQuestions")}
           </p>
 
           <button
@@ -233,7 +208,7 @@ export default function FAQ() {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-['Poppins'] text-[13.5px] font-semibold border cursor-pointer bg-transparent text-[#1F6F5F] transition-colors duration-200 hover:bg-[rgba(31,111,95,0.06)] hover:border-[#1F6F5F]"
             style={{ borderColor: "rgba(31,111,95,0.25)" }}
           >
-            Contact our team →
+            {t("contactTeam")}
           </button>
         </div>
 

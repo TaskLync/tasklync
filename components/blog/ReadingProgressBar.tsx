@@ -1,8 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 export function ReadingProgressBar() {
+  const t = useTranslations('blogProgress')
   const [progress, setProgress] = useState(0)
 
   useEffect(() => {
@@ -21,6 +23,7 @@ export function ReadingProgressBar() {
       className="fixed top-0 left-0 right-0 z-50"
       style={{ height: '3px', background: 'rgba(31,111,95,0.1)' }}
       role="progressbar"
+      aria-label={t('label')}
       aria-valuenow={Math.round(progress)}
       aria-valuemin={0}
       aria-valuemax={100}

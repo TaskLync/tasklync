@@ -1,0 +1,33 @@
+{
+  "downloadPage": {
+    "title": "Download the TaskLync App | Now Serving Faisalabad",
+    "description": "Download the TaskLync Customer or Worker app. Now serving Faisalabad. Service availability depends on your location and the service you choose.",
+    "eyebrow": "Download",
+    "heading": "Get the TaskLync app",
+    "sub": "Choose the app that fits you. Pakistan's trusted home service platform, now serving Faisalabad."
+  },
+  "downloadExperience": {
+    "tabsLabel": "Choose your app",
+    "customer": {
+      "tab": "I need a service",
+      "title": "TaskLync Customer App",
+      "body": "Find verified home service professionals near you, see who is available, and book from your phone.",
+      "steps": {
+        "s1": "Download the TaskLync Customer app.",
+        "s2": "Enter your address and choose the service you need.",
+        "s3": "See professionals available for your location. If none are available yet, check again later."
+      }
+    },
+    "worker": {
+      "tab": "I'm a professional",
+      "title": "TaskLync Worker App",
+      "body": "Create your profile, submit your documents and get matched with customers in your area.",
+      "steps": {
+        "s1": "Download the TaskLync Worker app and create your profile.",
+        "s2": "Submit your identity documents and service categories for verification.",
+        "s3": "Once verified, you can receive job requests for your area."
+      },
+      "note": "We are onboarding professionals gradually in Faisalabad. The number of requests depends on demand for your service and location."
+    }
+  }
+}

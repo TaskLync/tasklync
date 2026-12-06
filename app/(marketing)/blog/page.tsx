@@ -1,15 +1,16 @@
 import { Suspense } from "react";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { getAllPosts, getFeaturedPosts } from "@/lib/content/blog";
 import { getAllCategories } from "@/lib/content/categories";
+import type { Locale } from "@/i18n/config";
 
 import { BlogHero } from "@/components/blog/BlogHero";
 import { FeaturedPost } from "@/components/blog/FeaturedPost";
 import { CategoryFilter } from "@/components/blog/CategoryFilter";
 import { PostGrid } from "@/components/blog/PostGrid";
 
-
-import { generateMetadata } from "@/lib/seo/metadata";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata";
 import {
   buildSchemaGraph,
   buildBreadcrumbSchema,
@@ -17,12 +18,15 @@ import {
 
 export const revalidate = 3600;
 
-export const metadata = generateMetadata({
-  title: "Home Services Blog | Tips, Guides & Cost Breakdowns",
-  description:
-    "Expert guides for homeowners: how to hire the right professional, what home services cost, and how to maintain your home year-round.",
-  path: "/blog",
-});
+export async function generateMetadata() {
+  const t = await getTranslations("blogIndex");
+
+  return buildMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/blog",
+  });
+}
 
 interface PageProps {
   searchParams: Promise<{ category?: string }>;
@@ -32,9 +36,10 @@ export default async function BlogIndexPage({
   searchParams,
 }: PageProps) {
   const resolvedSearchParams = await searchParams;
+  const locale = (await getLocale()) as Locale;
 
-  const allPosts = getAllPosts();
-  const [featured] = getFeaturedPosts(1);
+  const allPosts = getAllPosts(locale);
+  const [featured] = getFeaturedPosts(1, locale);
   const categories = getAllCategories();
 
   const activeCategory = resolvedSearchParams.category;

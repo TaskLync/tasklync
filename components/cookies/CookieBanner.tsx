@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useConsentStore } from "@/lib/cookies/store";
 
 export default function CookieBanner() {
+  const t = useTranslations("cookies.banner");
   const { hasResponded, acceptAll, rejectAll, openModal } = useConsentStore();
   const [visible, setVisible] = useState(false);
 
@@ -19,7 +21,7 @@ export default function CookieBanner() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Cookie consent"
+      aria-label={t("ariaLabel")}
       className="fixed inset-x-0 bottom-0 z-50 px-3 pb-3 md:px-5 md:pb-5"
     >
       <div
@@ -35,20 +37,18 @@ export default function CookieBanner() {
           {/* LEFT */}
           <div className="max-w-2xl">
             <p className="font-['Fredoka'] mb-1.5 text-[1rem] font-semibold tracking-[-0.02em] text-[#0D1F1C] md:text-[1.05rem]">
-              Privacy preferences
+              {t("title")}
             </p>
 
             <p className="font-['Poppins'] text-[13px] leading-[1.72] text-[rgba(13,31,28,0.52)] md:text-[13.5px]">
-              TaskLync uses essential cookies to keep the platform secure, reliable, and functioning
-              properly. With your permission, we may also use analytics cookies to understand product
-              usage and improve the experience over time.
+              {t("body")}
             </p>
 
             <button
               onClick={openModal}
               className="font-['Poppins'] cursor-pointer mt-2.5 inline-flex items-center text-[13px] font-medium text-[#1F6F5F] underline underline-offset-4 bg-transparent border-none p-0 hover:opacity-70"
             >
-              Manage cookie preferences
+              {t("manage")}
             </button>
           </div>
 
@@ -59,7 +59,7 @@ export default function CookieBanner() {
               className="font-['Poppins'] cursor-pointer rounded-full border px-5 py-2.5 text-[13px] font-semibold text-[#0D1F1C] bg-transparent hover:bg-black/[0.04]"
               style={{ borderColor: "rgba(13,31,28,0.15)" }}
             >
-              Essential only
+              {t("essentialOnly")}
             </button>
 
             <button
@@ -70,7 +70,7 @@ export default function CookieBanner() {
                 boxShadow: "0 0 20px rgba(47,160,132,0.2)",
               }}
             >
-              Accept all cookies
+              {t("acceptAll")}
             </button>
           </div>
 

@@ -1,4 +1,5 @@
 // NO 'use client' — server component
+import { useTranslations } from 'next-intl'
 import { FAQRow } from './FAQRow'
 import type { FAQItem } from './FAQRow'
 
@@ -7,7 +8,8 @@ interface Props {
   title?: string
 }
 
-export function FAQBlock({ items, title = 'Frequently Asked Questions' }: Props) {
+export function FAQBlock({ items, title }: Props) {
+  const t = useTranslations('blogFaq')
   const safeItems = Array.isArray(items) ? items : []
   if (safeItems.length === 0) return null
 
@@ -21,7 +23,7 @@ export function FAQBlock({ items, title = 'Frequently Asked Questions' }: Props)
           color: '#0D1F1C',
         }}
       >
-        {title}
+        {title ?? t('title')}
       </h3>
       <div
         className="rounded-2xl overflow-hidden border"

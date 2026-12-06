@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import type { Category } from '@/types/blog'
 
 const colorMap: Record<string, { bg: string; text: string; border: string }> = {
@@ -16,14 +17,18 @@ interface Props {
 }
 
 export function CategoryBadge({ category, size = 'sm' }: Props) {
+  const t = useTranslations('blogCategories')
   const c = colorMap[category.color] ?? colorMap.green
   const sizeClass = size === 'md' ? 'px-3 py-1 text-[11px]' : 'px-2.5 py-0.5 text-[10px]'
+  // The category slug is the stable identifier. The visible name is translated when a translation exists.
+  const name = t.has(category.slug) ? t(category.slug) : category.name
+
   return (
     <span
       className={`font-['Poppins'] inline-flex items-center rounded-full border font-bold uppercase tracking-widest ${sizeClass}`}
       style={{ background: c.bg, color: c.text, borderColor: c.border }}
     >
-      {category.name}
+      {name}
     </span>
   )
 }

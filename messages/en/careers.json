@@ -1,0 +1,32 @@
+{
+  "careersPage": {
+    "title": "Careers | Help Us Build TaskLync",
+    "description": "TaskLync is an early-stage startup in Pakistan. We are looking for ambitious people who want to take ownership, solve problems and grow with us.",
+    "eyebrow": "Careers",
+    "heading": "We are building TaskLync. Join us.",
+    "intro": "We are looking for talented, ambitious people who want to become part of an early-stage startup. We are interested in people who want to contribute, take ownership, solve problems and grow with the company.",
+    "values": {
+      "own": {
+        "t": "Take ownership",
+        "b": "Early-stage means real responsibility from day one."
+      },
+      "solve": {
+        "t": "Solve real problems",
+        "b": "Help make home services in Pakistan more trustworthy."
+      },
+      "grow": {
+        "t": "Grow with us",
+        "b": "Build something with a small team and grow as it grows."
+      }
+    },
+    "openApplications": "Open applications",
+    "apply": "Apply",
+    "noApplications": "We are not taking applications through the website right now. You can still write to us at <mail>{email}</mail>.",
+    "applyButton": "Apply"
+  },
+  "careersDetail": {
+    "allCareers": "All careers",
+    "titleSuffix": "Careers",
+    "defaultDescription": "Apply to join the TaskLync team."
+  }
+}

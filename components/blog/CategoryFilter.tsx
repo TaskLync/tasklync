@@ -1,5 +1,6 @@
 'use client'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import type { Category } from '@/types/blog'
 
 interface Props {
@@ -7,6 +8,8 @@ interface Props {
 }
 
 export function CategoryFilter({ categories }: Props) {
+  const t = useTranslations('blogFilter')
+  const tCat = useTranslations('blogCategories')
   const router = useRouter()
   const searchParams = useSearchParams()
   const active = searchParams.get('category') ?? 'all'
@@ -50,7 +53,7 @@ export function CategoryFilter({ categories }: Props) {
               boxShadow: active === 'all' ? '0 2px 12px rgba(47,160,132,0.22)' : 'none',
             }}
           >
-            All Posts
+            {t('all')}
           </button>
 
           {categories.map(cat => {
@@ -69,7 +72,7 @@ export function CategoryFilter({ categories }: Props) {
                   boxShadow: isActive ? '0 2px 12px rgba(47,160,132,0.22)' : 'none',
                 }}
               >
-                {cat.name}
+                {tCat.has(cat.slug) ? tCat(cat.slug) : cat.name}
               </button>
             )
           })}

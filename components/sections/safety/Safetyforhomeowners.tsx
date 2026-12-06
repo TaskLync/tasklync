@@ -2,35 +2,22 @@
 
 import { UserCheck, Eye, PhoneCall, Lock, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
+// Text lives in messages: homeownerSafety.tips.<id>
+// `link` tips have a "link" message and open the homeowner guide; the others have no link.
 const tips = [
-  {
-    Icon: UserCheck,
-    title: "Verify before the door opens",
-    body: "Every professional's profile shows their verified name, photo, trade category, and review history. Match the photo to the person at your door before letting them in. Their ID badge is available in app.",
-    link: { label: "How to check a professional's credentials", href: "/blog/practical-safety-guide-for-homeowners" },
-  },
-  {
-    Icon: Eye,
-    title: "Stay present for access jobs",
-    body: "For jobs requiring access to multiple rooms or utilities, remain at home or designate a trusted adult. You can share your live location with a contact directly from the app during any booking.",
-    link: null,
-  },
-  {
-    Icon: PhoneCall,
-    title: "If something feels wrong, stop the job",
-    body: "You are never obligated to continue. Tap \"End Job\" in the app at any point. You will not be charged for incomplete work. Our team is available 24/7 via the in app support chat.",
-    link: { label: "What to do if you feel unsafe", href: "/blog/practical-safety-guide-for-homeowners" },
-  },
-  {
-    Icon: Lock,
-    title: "Keep payments in the app",
-    body: "Never pay cash before a job starts, and never transfer money outside the platform. TaskLync holds funds in escrow and releases them only after you confirm the work is complete.",
-    link: null,
-  },
-];
+  { id: "verify",  Icon: UserCheck, hasLink: true },
+  { id: "present", Icon: Eye,       hasLink: false },
+  { id: "stop",    Icon: PhoneCall, hasLink: true },
+  { id: "payments", Icon: Lock,     hasLink: false },
+] as const;
+
+const GUIDE_HREF = "/blog/practical-safety-guide-for-homeowners";
 
 export default function SafetyForHomeowners() {
+  const t = useTranslations("homeownerSafety");
+
   return (
     <section className="bg-[#F7F7F5] py-18">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16">
@@ -38,17 +25,17 @@ export default function SafetyForHomeowners() {
         {/* Header */}
         <div className="mb-12">
           <div className="inline-flex items-center gap-2 mb-4 font-['Poppins'] text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.12em]">
-            For Homeowners
+            {t("eyebrow")}
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
             <h2
               className="font-['Fredoka'] text-[#0D1F1C] font-bold leading-[1.05] tracking-[-0.02em]"
               style={{ fontSize: "clamp(1.9rem, 3vw, 2.6rem)" }}
             >
-              Practical safety guide<br className="hidden lg:block" /> for every booking.
+              {t("headingLine1")}<br className="hidden lg:block" /> {t("headingLine2")}
             </h2>
             <p className="font-['Poppins'] text-[rgba(13,31,28,0.5)] text-[15px] leading-[1.65] max-w-xs">
-              Our vetting does the heavy lifting. These habits make every job even safer.
+              {t("subtitle")}
             </p>
           </div>
         </div>
@@ -58,11 +45,11 @@ export default function SafetyForHomeowners() {
 
           {/* Tips — spans 2 cols */}
           <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {tips.map((tip, i) => {
+            {tips.map((tip) => {
               const Icon = tip.Icon;
               return (
                 <div
-                  key={i}
+                  key={tip.id}
                   className="bg-white border border-[rgba(13,31,28,0.08)] rounded-2xl p-6 flex flex-col gap-4"
                 >
                   <div
@@ -73,18 +60,18 @@ export default function SafetyForHomeowners() {
                   </div>
                   <div>
                     <div className="font-['Fredoka'] text-[#0D1F1C] font-semibold text-[15px] leading-snug tracking-[-0.02em] mb-1.5">
-                      {tip.title}
+                      {t(`tips.${tip.id}.title`)}
                     </div>
                     <p className="font-['Poppins'] text-[13px] text-[rgba(13,31,28,0.52)] leading-[1.65]">
-                      {tip.body}
+                      {t(`tips.${tip.id}.body`)}
                     </p>
                   </div>
-                  {tip.link && (
+                  {tip.hasLink && (
                     <Link
-                      href={tip.link.href}
+                      href={GUIDE_HREF}
                       className="mt-auto flex items-center gap-1.5 font-['Poppins'] text-[#1F6F5F] text-[12px] font-semibold group"
                     >
-                      {tip.link.label}
+                      {t(`tips.${tip.id}.link`)}
                       <ArrowUpRight
                         size={13}
                         strokeWidth={2}
@@ -101,7 +88,7 @@ export default function SafetyForHomeowners() {
           <div className="relative rounded-2xl overflow-hidden min-h-[420px] lg:min-h-0">
             <img
               src="/images/safety/tasklync-homeowner-reading-safety-guide.avif"
-              alt="Homeowner Reading a TaskLync practical guide inside a home in Pakistan"
+              alt={t("imageAlt")}
               className="absolute inset-0 w-full h-full object-cover object-center"
               loading="lazy"
             />
@@ -113,10 +100,10 @@ export default function SafetyForHomeowners() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 px-5 pb-5">
               <Link
-                href="/blog/practical-safety-guide-for-homeowners"
+                href={GUIDE_HREF}
                 className="pointer-events-auto inline-flex items-center gap-1.5 font-['Poppins'] text-white text-[12px] font-semibold group"
               >
-                Full homeowner safety guide
+                {t("fullGuide")}
                 <ArrowUpRight
                   size={13}
                   strokeWidth={2}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 export const metadata = {
   title: "404 – Page Not Found",
@@ -6,11 +7,13 @@ export const metadata = {
   robots: { index: false },
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations("notFound");
+
   return (
     <main
       className="relative flex min-h-screen flex-col items-center justify-center bg-[#F7F7F2] overflow-hidden px-6 text-center"
-      aria-label="404 – Page not found"
+      aria-label={t("ariaLabel")}
     >
       <div className="relative z-10 flex max-w-130 flex-col items-center">
 
@@ -38,7 +41,7 @@ export default function NotFound() {
             fontSize: "clamp(1.5rem, 4vw, 2rem)",
           }}
         >
-          This page took the day off.
+          {t("heading")}
         </h1>
 
         {/* CTA */}
@@ -61,7 +64,7 @@ export default function NotFound() {
                 strokeLinejoin="round"
               />
             </svg>
-            Back to home
+            {t("backHome")}
           </Link>
         </div>
 

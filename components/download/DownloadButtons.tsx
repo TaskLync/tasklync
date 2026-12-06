@@ -1,6 +1,7 @@
 // components/download/DownloadButtons.tsx
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useSiteConfig } from "@/components/site/SiteConfigProvider";
 import { usePlatform } from "@/hooks/usePlatform";
 import { useAnalytics } from "@/hooks/useAnalytics";
@@ -31,6 +32,7 @@ function AppleIcon() {
 }
 
 export function DownloadButtons({ audience, tone = "light", className = "" }: Props) {
+  const t = useTranslations("downloadButtons");
   const { appLinks } = useSiteConfig();
   const platform = usePlatform();
   const { track } = useAnalytics();
@@ -38,8 +40,8 @@ export function DownloadButtons({ audience, tone = "light", className = "" }: Pr
   const app = audience === "customer" ? appLinks.customerApp : appLinks.workerApp;
 
   const stores = [
-    { id: "android" as const, label: "Google Play", kicker: "Get it on", href: app.android, Icon: PlayIcon },
-    { id: "ios" as const, label: "App Store", kicker: "Download on the", href: app.ios, Icon: AppleIcon },
+    { id: "android" as const, label: "Google Play", kicker: t("kickerGet"), href: app.android, Icon: PlayIcon },
+    { id: "ios" as const, label: "App Store", kicker: t("kickerDownload"), href: app.ios, Icon: AppleIcon },
   ];
   if (platform === "ios") stores.reverse();
 
@@ -71,7 +73,7 @@ export function DownloadButtons({ audience, tone = "light", className = "" }: Pr
               <s.Icon />
               <span className="flex flex-col text-left leading-tight">
                 <span className="text-[10px] font-medium uppercase tracking-[0.08em] opacity-80">
-                  {live ? s.kicker : "Coming soon"}
+                  {live ? s.kicker : t("comingSoon")}
                 </span>
                 <span className="text-[14px] font-semibold">{s.label}</span>
               </span>
@@ -111,7 +113,7 @@ export function DownloadButtons({ audience, tone = "light", className = "" }: Pr
             tone === "dark" ? "text-white/70" : "text-[rgba(13,31,28,0.5)]"
           }`}
         >
-          Store links are being finalised. Please check back shortly.
+          {t("finalising")}
         </p>
       )}
     </div>

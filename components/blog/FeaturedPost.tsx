@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import type { BlogListItem } from '@/types/blog'
 import { CategoryBadge } from './CategoryBadge'
 import { PostMeta } from './PostMeta'
@@ -11,6 +12,8 @@ interface Props {
 }
 
 export function FeaturedPost({ post }: Props) {
+  const t = useTranslations('blogFeatured')
+
   return (
     <section className="w-full mb-12">
       <div className="mx-auto max-w-[1300px] px-6 sm:px-10 lg:px-16">
@@ -40,7 +43,7 @@ export function FeaturedPost({ post }: Props) {
                 boxShadow: '0 2px 12px rgba(47,160,132,0.3)',
               }}
             >
-              Featured
+              {t('featured')}
             </span>
           </div>
 
@@ -94,7 +97,7 @@ export function FeaturedPost({ post }: Props) {
               className="font-['Poppins'] flex items-center gap-2 text-[13.5px] font-semibold group-hover:gap-3 transition-all duration-200"
               style={{ color: '#1F6F5F' }}
             >
-              Read article <ArrowRight className="w-4 h-4" />
+              {t('readArticle')} <ArrowRight className="w-4 h-4" />
             </div>
           </div>
         </Link>

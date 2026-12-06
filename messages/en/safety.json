@@ -1,0 +1,127 @@
+{
+  "safetyPage": {
+    "title": "Safety & Trust Standards",
+    "description": "Every TaskLync professional is background-checked, licensed, and insured. Learn how we verify every pro before they enter your home."
+  },
+  "safetyHero": {
+    "ariaLabel": "Safety at TaskLync",
+    "alt": "TaskLync professional and Pakistani homeowner exchanging house keys, representing mutual trust and safety",
+    "eyebrow": "Your Safety, Our Priority",
+    "pre": "Trust Handed Over,",
+    "em": "Both Ways",
+    "sub": "Letting someone into your home takes trust. Every TaskLync professional is background checked, verified, and badged, so that trust is never one sided.",
+    "secondary": "Our Standards"
+  },
+  "vetting": {
+    "eyebrow": "How We Vet",
+    "heading": "Six steps. Zero shortcuts.",
+    "subtitle": "Every professional completes all six stages. There is no fast track. Incomplete applications are rejected automatically.",
+    "learnMore": "Learn more",
+    "steps": {
+      "identity": {
+        "name": "Identity Verification",
+        "desc": "Government issued ID and facial match verification before approval."
+      },
+      "background": {
+        "name": "Background Check",
+        "desc": "Criminal background screening across relevant public databases."
+      },
+      "license": {
+        "name": "License Verification",
+        "desc": "Trade licences checked directly with official authorities."
+      },
+      "insurance": {
+        "name": "Insurance Validation",
+        "desc": "Coverage and policy status verified before activation."
+      },
+      "skills": {
+        "name": "Skills Assessment",
+        "desc": "Work quality, references, and certifications reviewed carefully."
+      },
+      "monitoring": {
+        "name": "Ongoing Monitoring",
+        "desc": "Continuous review of ratings, disputes, and platform behaviour."
+      }
+    }
+  },
+  "requirements": {
+    "eyebrow": "Documentation",
+    "headingPre": "What every professional",
+    "headingEm": "must provide.",
+    "learnMore": "Learn more",
+    "scrollHint": "Scroll to explore",
+    "items": {
+      "identity": {
+        "heading": "Identity",
+        "alt": "Identity card illuminated under a lamp representing TaskLync professional identity verification"
+      },
+      "licensing": {
+        "heading": "Licensing",
+        "alt": "Trade certificate hanging on a wall representing TaskLync professional licensing verification"
+      },
+      "insurance": {
+        "heading": "Insurance",
+        "alt": "Stacked 5-star review cards representing TaskLync professional insurance and trust standards"
+      },
+      "verification": {
+        "heading": "Verification",
+        "alt": "Checklist on paper representing TaskLync professional background verification process"
+      }
+    }
+  },
+  "proSafety": {
+    "eyebrow": "For Professionals",
+    "heading": "Safety works both ways.",
+    "guideLink": "Professional onboarding guide",
+    "cards": {
+      "identity": {
+        "title": "Your identity is your access",
+        "body": "Sending someone else to a job in your name is grounds for immediate permanent removal.",
+        "link": "Learn more"
+      },
+      "payments": {
+        "title": "Keep payments in the platform",
+        "body": "Requesting cash or transfers outside TaskLync violates conduct policy. Funds release after job confirmation.",
+        "link": "Learn more"
+      },
+      "scope": {
+        "title": "Agree scope before you start",
+        "body": "Extra work must be quoted and accepted in app. Unapproved charges are reversed automatically.",
+        "link": "How disputes work"
+      },
+      "rating": {
+        "title": "Your rating is your licence",
+        "body": "Accounts below 4.3 stars or above a 2% dispute rate are reviewed and may be suspended.",
+        "link": "How ratings work"
+      }
+    }
+  },
+  "homeownerSafety": {
+    "eyebrow": "For Homeowners",
+    "headingLine1": "Practical safety guide",
+    "headingLine2": "for every booking.",
+    "subtitle": "Our vetting does the heavy lifting. These habits make every job even safer.",
+    "imageAlt": "Homeowner Reading a TaskLync practical guide inside a home in Pakistan",
+    "fullGuide": "Full homeowner safety guide",
+    "tips": {
+      "verify": {
+        "title": "Verify before the door opens",
+        "body": "Every professional's profile shows their verified name, photo, trade category, and review history. Match the photo to the person at your door before letting them in. Their ID badge is available in app.",
+        "link": "How to check a professional's credentials"
+      },
+      "present": {
+        "title": "Stay present for access jobs",
+        "body": "For jobs requiring access to multiple rooms or utilities, remain at home or designate a trusted adult. You can share your live location with a contact directly from the app during any booking."
+      },
+      "stop": {
+        "title": "If something feels wrong, stop the job",
+        "body": "You are never obligated to continue. Tap \"End Job\" in the app at any point. You will not be charged for incomplete work. Our team is available 24/7 via the in app support chat.",
+        "link": "What to do if you feel unsafe"
+      },
+      "payments": {
+        "title": "Keep payments in the app",
+        "body": "Never pay cash before a job starts, and never transfer money outside the platform. TaskLync holds funds in escrow and releases them only after you confirm the work is complete."
+      }
+    }
+  }
+}

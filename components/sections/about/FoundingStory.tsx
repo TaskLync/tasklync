@@ -3,10 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function FoundingStory() {
+  const t = useTranslations("foundingStory");
+
   return (
     <section className="relative bg-[#F7F7F5] py-20 lg:py-32 overflow-hidden">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-10 lg:px-16">
@@ -27,7 +30,7 @@ export function FoundingStory() {
             >
               <Image
                 src="/images/about/founding-whiteboard-planning.png"
-                alt="Furqan and co-founder planning TaskLync late at night on a whiteboard"
+                alt={t("altWhiteboard")}
                 fill
                 className="object-cover object-center"
                 sizes="340px"
@@ -48,7 +51,7 @@ export function FoundingStory() {
             >
               <Image
                 src="/images/about/founding-person-calling-professional.png"
-                alt="Person struggling to find and call a home service professional in Pakistan"
+                alt={t("altCalling")}
                 fill
                 className="object-cover object-center"
                 sizes="200px"
@@ -69,7 +72,7 @@ export function FoundingStory() {
             >
               <Image
                 src="/images/about/founding-car-bonnet-open-road.avif"
-                alt="Car bonnet open on a Pakistani road in summer heat — showing the problem"
+                alt={t("altCar")}
                 fill
                 className="object-cover object-center"
                 sizes="200px"
@@ -100,7 +103,7 @@ export function FoundingStory() {
               className="inline-block mb-4 text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.14em]"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
-              Our Founding Story
+              {t("eyebrow")}
             </span>
 
             {/* Heading */}
@@ -111,8 +114,8 @@ export function FoundingStory() {
                 fontSize: "clamp(1.85rem, 3.6vw, 2.85rem)",
               }}
             >
-              Everyone Knows Someone.{" "}
-              <em className="not-italic text-[#4ECBA5]">Until They Don't.</em>
+              {t("headingPre")}{" "}
+              <em className="not-italic text-[#4ECBA5]">{t("headingEm")}</em>
             </h2>
 
             {/* Subheading */}
@@ -120,7 +123,7 @@ export function FoundingStory() {
               className="mt-4 font-semibold text-[rgba(13,31,28,0.45)] text-[0.83rem] tracking-[0.04em] uppercase"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
-              Pakistan, 2026. A simple job. A longer search than it should have been.
+              {t("tagline")}
             </p>
 
 
@@ -133,10 +136,7 @@ export function FoundingStory() {
                 maxWidth: "460px",
               }}
             >
-              Imagine 42°C on a Pakistani highway in July. Your car stops. Bonnet open,
-              traffic crawling past. You reach for your phone to call a mechanic
-              and suddenly realize the number you saved two years ago no longer connects.
-              The backup?
+              {t("p1")}
             </p>
 
             <p
@@ -147,11 +147,7 @@ export function FoundingStory() {
                 maxWidth: "460px",
               }}
             >
-              Pakistan has no shortage of skilled people. Every neighbourhood has a car mechanic, 
-              plumber, an electrician, a painter. Everyone has a contact saved from
-              years ago. But when you actually
-              need help when the AC stops working in July, when the kitchen needs
-              fixing before a family gathering, that network suddenly feels thin.
+              {t("p2")}
             </p>
 
 
@@ -163,10 +159,7 @@ export function FoundingStory() {
                 maxWidth: "460px",
               }}
             >
-              Pakistan has always had the professionals. What it never had was a way
-              to find them with confidence to know their name, their rating, their
-              track record, before they ever walk through your door. That missing layer
-              of trust is exactly what we set out to build.
+              {t("p3")}
             </p>
 
             {/* Learn more */}
@@ -176,7 +169,7 @@ export function FoundingStory() {
                 className="inline-flex items-center gap-2 text-[#1F6F5F] text-sm font-semibold border-b border-[#1F6F5F] pb-0.5 hover:opacity-70 transition-opacity duration-200"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
-                Learn more about our story <ArrowRight size={13} strokeWidth={2.5} />
+                {t("learnMore")} <ArrowRight size={13} strokeWidth={2.5} />
               </Link>
             </div>
 

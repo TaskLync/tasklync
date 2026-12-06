@@ -1,0 +1,207 @@
+{
+  "homePage": {
+    "title": "Trusted Home Services Platform",
+    "description": "Connect with trusted, verified home service professionals. TaskLync makes booking home services simple, fast, and reliable."
+  },
+  "homeHero": {
+    "ariaLabel": "TaskLync Hero",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "storyLabel": "Story slides",
+    "slideN": "Slide {n}",
+    "slides": {
+      "booking": {
+        "alt": "Person booking a home service professional on the TaskLync app in Pakistan",
+        "pre": "Your Home Expert,",
+        "em": "One Tap Away",
+        "sub": "Browse verified professionals nearby and book instantly, all from your phone.",
+        "primary": "Download App",
+        "secondary": "Find a Pro"
+      },
+      "pros": {
+        "alt": "Verified TaskLync professional completing a home service job in Pakistan",
+        "pre": "Top Tier Talent,",
+        "em": "In Your Home",
+        "sub": "Every professional is background verified, rated, and ready to deliver quality work.",
+        "primary": "Download App",
+        "secondary": "Meet the Pros"
+      },
+      "arrive": {
+        "alt": "TaskLync professional confirming instant job booking and arrival in Pakistan",
+        "pre": "Pros Arrive",
+        "em": "Before You Blink",
+        "sub": "Real time dispatch. Fast response. Fair pricing. Zero hidden fees.",
+        "primary": "Download App",
+        "secondary": "How It Works"
+      },
+      "trust": {
+        "alt": "Pakistani homeowner confidently welcoming a trusted TaskLync professional",
+        "pre": "Your Home,",
+        "em": "Your Trust",
+        "sub": "Escrow payments, ID verified pros, and our TaskLync guarantee every single booking.",
+        "primary": "Download App",
+        "secondary": "Our Guarantee"
+      },
+      "pakistan": {
+        "alt": "TaskLync branded badge on a professional uniform representing quality and mission",
+        "pre": "Built for",
+        "em": "Pakistan's Homes",
+        "sub": "A movement to formalize home services and empower skilled workers across Pakistan.",
+        "primary": "Download App",
+        "secondary": "Our Story"
+      },
+      "faisalabad": {
+        "alt": "Aerial view of Faisalabad neighbourhoods where TaskLync is now available",
+        "pre": "Now Serving",
+        "em": "Faisalabad",
+        "sub": "Download the TaskLync app to check available services in your area. We are expanding across Faisalabad.",
+        "primary": "Download App",
+        "secondary": "See Coverage"
+      }
+    }
+  },
+  "socialProof": {
+    "verificationSteps": "Verification Steps",
+    "avgBookingTime": "Avg. Booking Time",
+    "proAcceptanceRate": "Pro Acceptance Rate",
+    "stepsToBook": "Steps to Book",
+    "escrowProtected": "Escrow Protected",
+    "always": "Always"
+  },
+  "howItWorks": {
+    "eyebrow": "How It Works",
+    "headingPre": "Three steps to a",
+    "headingEm": "fixed home.",
+    "steps": {
+      "search": {
+        "title": "Search & Select a Service",
+        "body": "Browse services or tap what you need. Our smart matching engine shows available, nearby verified professionals with transparent pricing.",
+        "alt": "User searching and selecting a home service on TaskLync app in Pakistan"
+      },
+      "book": {
+        "title": "Book in Under 30 Seconds",
+        "body": "Pick a time slot, confirm your location, and book instantly. See the professional's profile, ratings, and estimated arrival before you confirm.",
+        "alt": "Homeowner booking a verified professional in under 30 seconds on TaskLync"
+      },
+      "pay": {
+        "title": "Job Done. Pay Securely.",
+        "body": "The professional arrives, completes the job, and you pay securely in-app or cash. Rate the experience. Dispute anything within 24 hours with full payment protection.",
+        "alt": "Pakistani homeowner paying securely after job completion on TaskLync platform"
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "What you get",
+    "headingPre": "Built for",
+    "headingEm": "both sides.",
+    "goToCard": "Go to card {n}",
+    "customers": {
+      "label": "For Customers",
+      "line1": "Get it done right,",
+      "line2": "the first time.",
+      "cta": "Get the app",
+      "items": {
+        "f1": "Find verified local professionals quickly",
+        "f2": "Review clear pricing before confirming",
+        "f3": "Real time arrival & service tracking",
+        "f4": "Dedicated support on every booking",
+        "f5": "Secure in app messaging"
+      }
+    },
+    "professionals": {
+      "label": "For Professionals",
+      "line1": "Grow a business",
+      "line2": "you're proud of.",
+      "cta": "Join as a professional",
+      "items": {
+        "f1": "Connect with customers in your area",
+        "f2": "Reliable, streamlined payouts",
+        "f3": "Build trust through verified reviews",
+        "f4": "Manage your schedule & service zones",
+        "f5": "Track growth with business analytics"
+      }
+    }
+  },
+  "proSection": {
+    "eyebrow": "For Professionals",
+    "headingPre": "Turn your skills into",
+    "headingEm": "steady income,",
+    "headingPost": "on your own terms.",
+    "p1": "Pakistan has millions of skilled workers and millions of homes that need them. TaskLync connects the two giving professionals like you a verified profile, real bookings, and a platform that actually works for you. No middlemen, no guesswork, no waiting around for word of mouth.",
+    "p2": "Set your own hours, build your reputation with verified reviews, and get paid securely after every job. Whether you're an electrician, plumber, AC technician, or cleaner, there's demand waiting for you right now.",
+    "downloadWorker": "Download Worker App",
+    "seeHow": "See how it works",
+    "imageAlt": "Verified TaskLync professional fixing AC unit at a home in Pakistan"
+  },
+  "launchCta": {
+    "headingPre": "Download TaskLync and check",
+    "headingEm": "what is available near you.",
+    "customersEyebrow": "For customers",
+    "customerApp": "Customer app",
+    "customerBody": "Find and book verified professionals for your home.",
+    "professionalsEyebrow": "For professionals",
+    "workerApp": "Worker app",
+    "workerBody": "Create your profile, get verified and receive job requests."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "headingPre": "Everything you",
+    "headingEm": "need to know.",
+    "subtitle": "Got questions? We've got straight answers. If you don't find what you're looking for, our team is one message away.",
+    "tabHomeowners": "Homeowners",
+    "tabProfessionals": "Professionals",
+    "stillHaveQuestions": "Still have questions?",
+    "contactTeam": "Contact our team →",
+    "homeowner": {
+      "h1": {
+        "q": "How quickly can I get a professional to my home?",
+        "a": "Where professionals are available in your area, requests can be matched quickly and scheduled for the same day or a time that suits you. Availability varies by location, service and time of day while we onboard professionals in Faisalabad."
+      },
+      "h2": {
+        "q": "How do I know the professionals are trustworthy?",
+        "a": "Every professional completes a strict verification process that includes identity checks, background screening, license validation where required, and skills review before joining the platform."
+      },
+      "h3": {
+        "q": "What happens if something goes wrong with the job?",
+        "a": "All bookings are covered by the TaskLync Guarantee. If something is not completed as expected, you can raise a dispute within 24 hours. Our team reviews and resolves it fairly with payment protection in place."
+      },
+      "h4": {
+        "q": "Which cities is TaskLync available in?",
+        "a": "TaskLync is now available in Faisalabad, Pakistan. Download the app to check available services in your area. Availability depends on your location and the service you choose, and some areas may not have professionals yet. We will expand to more cities over time."
+      }
+    },
+    "professional": {
+      "p1": {
+        "q": "How much does it cost to join as a professional?",
+        "a": "Joining TaskLync is free. There are no upfront fees or subscriptions, and TaskLync is currently commission-free. If fees are introduced later, we will tell you in advance."
+      },
+      "p2": {
+        "q": "What does the verification process involve?",
+        "a": "We verify your identity, relevant licenses, and skills depending on your service category. Some categories may include additional checks before approval."
+      },
+      "p3": {
+        "q": "How does TaskLync help me grow my income?",
+        "a": "You receive job requests from customers in your area without spending on advertising. How many requests you get depends on demand for your service and location, and higher-rated professionals get better visibility."
+      },
+      "p4": {
+        "q": "What if a customer raises a dispute?",
+        "a": "All disputes are reviewed using job records and communication history. We ensure fair outcomes based on evidence and protect professionals from misuse."
+      }
+    }
+  },
+  "finalCta": {
+    "eyebrow": "Now serving Faisalabad",
+    "headingPre": "Ready to get",
+    "headingEm": "things done?",
+    "subtitle": "Download the TaskLync app and connect with verified professionals in minutes, wherever you are."
+  },
+  "downloadButtons": {
+    "kickerGet": "Get it on",
+    "kickerDownload": "Download on the",
+    "comingSoon": "Coming soon",
+    "finalising": "Store links are being finalised. Please check back shortly."
+  },
+  "downloadLink": {
+    "defaultLabel": "Download App"
+  }
+}

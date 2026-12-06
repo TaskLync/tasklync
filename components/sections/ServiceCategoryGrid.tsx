@@ -3,60 +3,23 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Wrench, Zap, Hammer, Sparkles, Tv, ArrowRight } from "lucide-react";
 
+// Text lives in messages: serviceGrid.categories.<id>
 const categories = [
-  {
-    name: "Plumbing",
-    icon: Wrench,
-    href: "/services/plumbing",
-    image: "/images/services/plumbing.avif",
-    stat: "2 hr avg. response",
-    description: "From leaking pipes to full fixture installations, trusted plumbers ready for every repair.",
-  },
-  {
-    name: "Electrical",
-    icon: Zap,
-    href: "/services/electrical",
-    image: "/images/services/electrical.avif",
-    stat: "Safety certified",
-    description: "Safe and professional electrical work for lighting, wiring, outlets, and upgrades.",
-  },
-  {
-    name: "Carpentry",
-    icon: Hammer,
-    href: "/services/carpentry",
-    image: "/images/services/carpentry.avif",
-    stat: "Handcrafted finish",
-    description: "Custom woodwork, repairs, shelving, doors, and handcrafted finishing touches.",
-  },
-  {
-    name: "Car Mechanic",
-    icon: Wrench,
-    href: "/services/car-mechanic",
-    image: "/images/services/car-mechanic.avif",
-    stat: "Doorstep repairs",
-    description: "Professional vehicle maintenance and repair for diagnostics, battery issues, and routine servicing.",
-  },
-  {
-    name: "Cleaning",
-    icon: Sparkles,
-    href: "/services/cleaning",
-    image: "/images/services/cleaning.avif",
-    stat: "4.9★ avg. rating",
-    description: "Reliable home and office cleaning services tailored to your schedule and lifestyle.",
-  },
-  {
-    name: "TV & Tech",
-    icon: Tv,
-    href: "/services/tv-tech",
-    image: "/images/services/tv-tech.avif",
-    stat: "Same-day setup",
-    description: "TV mounting, smart home setup, WiFi optimization, and in-home tech assistance.",
-  },
-];
+  { id: "plumbing",    icon: Wrench,   image: "/images/services/plumbing.avif" },
+  { id: "electrical",  icon: Zap,      image: "/images/services/electrical.avif" },
+  { id: "carpentry",   icon: Hammer,   image: "/images/services/carpentry.avif" },
+  { id: "carMechanic", icon: Wrench,   image: "/images/services/car-mechanic.avif" },
+  { id: "cleaning",    icon: Sparkles, image: "/images/services/cleaning.avif" },
+  { id: "tvTech",      icon: Tv,       image: "/images/services/tv-tech.avif" },
+] as const;
+
+type Category = (typeof categories)[number];
 
 export default function ServiceCategoryGrid() {
+  const t = useTranslations("serviceGrid");
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -83,14 +46,14 @@ export default function ServiceCategoryGrid() {
         {/* Header */}
         <div className="mb-14">
           <span className="font-['Poppins'] inline-block mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F6F5F]">
-            Explore Services
+            {t("eyebrow")}
           </span>
 
           <h2
             className="font-['Fredoka'] font-bold text-[#0D1F1C] leading-[1.05] tracking-[-0.025em]"
             style={{ fontSize: "clamp(2rem, 3.8vw, 3rem)" }}
           >
-            Professional help for
+            {t("headingPre")}
             <br />
             <span
               style={{
@@ -100,18 +63,18 @@ export default function ServiceCategoryGrid() {
                 backgroundClip: "text",
               }}
             >
-              every part of your home.
+              {t("headingEm")}
             </span>
           </h2>
 
           <p className="font-['Poppins'] mt-4 text-[15px] leading-[1.72] text-[rgba(13,31,28,0.48)]">
-            Trusted professionals across a wide range of home services from quick repairs to full scale installations.
+            {t("subtitle")}
           </p>
         </div>
 
         {/* Grid — desktop */}
         <div className="hidden md:grid md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {categories.map((cat) => <ServiceCard key={cat.name} cat={cat} />)}
+          {categories.map((cat) => <ServiceCard key={cat.id} cat={cat} />)}
         </div>
 
         {/* Scroll — mobile */}
@@ -126,7 +89,7 @@ export default function ServiceCategoryGrid() {
           "
         >
           {categories.map((cat) => (
-            <div key={cat.name} className="min-w-[72vw] max-w-[72vw] snap-start shrink-0">
+            <div key={cat.id} className="min-w-[72vw] max-w-[72vw] snap-start shrink-0">
               <ServiceCard cat={cat} />
             </div>
           ))}
@@ -134,9 +97,9 @@ export default function ServiceCategoryGrid() {
 
         {/* Mobile scroll indicator */}
         <div className="flex md:hidden justify-center gap-1.5 mt-5">
-          {categories.map((_, i) => (
+          {categories.map((cat, i) => (
             <button
-              key={i}
+              key={cat.id}
               onClick={() => {
                 const el = scrollRef.current;
                 if (!el) return;
@@ -146,7 +109,7 @@ export default function ServiceCategoryGrid() {
               className={`h-1.5 rounded-full border-none cursor-pointer transition-all duration-300 ${
                 activeIndex === i ? "w-6 bg-[#1F6F5F]" : "w-1.5 bg-[#0D1F1C]/20"
               }`}
-              aria-label={`Go to ${categories[i].name}`}
+              aria-label={t("goTo", { name: t(`categories.${cat.id}.name`) })}
             />
           ))}
         </div>
@@ -156,8 +119,10 @@ export default function ServiceCategoryGrid() {
   );
 }
 
-function ServiceCard({ cat }: { cat: typeof categories[0] }) {
+function ServiceCard({ cat }: { cat: Category }) {
+  const t = useTranslations("serviceGrid");
   const Icon = cat.icon;
+  const name = t(`categories.${cat.id}.name`);
 
   return (
     <div className="group flex flex-col overflow-hidden rounded-[20px] border border-black/[0.07] bg-white hover:shadow-[0_20px_60px_rgba(13,31,28,0.08)] hover:-translate-y-0.5 transition-[box-shadow,transform] duration-300">
@@ -165,7 +130,7 @@ function ServiceCard({ cat }: { cat: typeof categories[0] }) {
       <div className="relative h-52 overflow-hidden">
         <img
           src={cat.image}
-          alt={cat.name}
+          alt={name}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
@@ -191,7 +156,7 @@ function ServiceCard({ cat }: { cat: typeof categories[0] }) {
         {/* Name */}
         <div className="absolute bottom-4 left-4 right-4">
           <h3 className="font-['Fredoka'] text-[22px] font-bold tracking-[-0.02em] text-white leading-none">
-            {cat.name}
+            {name}
           </h3>
         </div>
       </div>
@@ -201,11 +166,11 @@ function ServiceCard({ cat }: { cat: typeof categories[0] }) {
 
         {/* Stat */}
         <span className="font-['Poppins'] inline-block mb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#1F6F5F]">
-          {cat.stat}
+          {t(`categories.${cat.id}.stat`)}
         </span>
 
         <p className="font-['Poppins'] text-[13.5px] leading-[1.72] text-[rgba(13,31,28,0.52)] flex-1 mb-5">
-          {cat.description}
+          {t(`categories.${cat.id}.description`)}
         </p>
 
         {/* Divider */}
@@ -217,7 +182,7 @@ function ServiceCard({ cat }: { cat: typeof categories[0] }) {
           className="cursor-pointer flex items-center justify-between bg-transparent border-none p-0 w-full text-left"
         >
           <span className="font-['Poppins'] text-[13px] font-semibold text-[#1F6F5F]">
-            Check availability in the app
+            {t("cta")}
           </span>
           <span
             className="flex h-8 w-8 items-center justify-center rounded-full transition-colors duration-200 group-hover:bg-[#1F6F5F] group-hover:text-white"

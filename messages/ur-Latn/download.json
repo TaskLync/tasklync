@@ -1,0 +1,33 @@
+{
+  "downloadPage": {
+    "title": "TaskLync App Download Karein | Ab Faisalabad Mein Khidmat Haazir",
+    "description": "TaskLync Customer ya Worker app download karein. Ab Faisalabad mein khidmat haazir. Khidmat ki dastiyabi aap ki location aur chuni hui khidmat par munhasir hai.",
+    "eyebrow": "Download",
+    "heading": "TaskLync app hasil karein",
+    "sub": "Wohi app chunein jo aap ke liye munasib ho. Pakistan ka bharosemand home service platform, ab Faisalabad mein khidmat haazir."
+  },
+  "downloadExperience": {
+    "tabsLabel": "Apni app chunein",
+    "customer": {
+      "tab": "Mujhe khidmat chahiye",
+      "title": "TaskLync Customer App",
+      "body": "Apne qareeb verified ghar ke professionals talash karein, dekhein kaun dastiyab hai, aur apne phone se book karein.",
+      "steps": {
+        "s1": "TaskLync Customer app download karein.",
+        "s2": "Apna address darj karein aur jo khidmat chahiye woh chunein.",
+        "s3": "Apni location ke liye dastiyab professionals dekhein. Agar abhi koi dastiyab nahi to baad mein dobara dekhein."
+      }
+    },
+    "worker": {
+      "tab": "Main professional hoon",
+      "title": "TaskLync Worker App",
+      "body": "Apna profile banayein, apni dastaweezat jama karayein aur apne ilaqe ke customers se match hon.",
+      "steps": {
+        "s1": "TaskLync Worker app download karein aur apna profile banayein.",
+        "s2": "Verification ke liye apni shanakhti dastaweezat aur service categories jama karayein.",
+        "s3": "Verified hone ke baad aap apne ilaqe ke liye job requests hasil kar sakte hain."
+      },
+      "note": "Hum Faisalabad mein professionals ko tadreeji tor par onboard kar rahe hain. Requests ki tadad aap ki khidmat aur location ki demand par munhasir hai."
+    }
+  }
+}

@@ -3,10 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function MissionStatement() {
+  const t = useTranslations("missionStatement");
+
   return (
     <section
       id="mission"
@@ -30,7 +33,7 @@ export function MissionStatement() {
               className="inline-block mb-4 text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.14em]"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
-              Our Mission
+              {t("eyebrow")}
             </span>
 
             {/* Heading */}
@@ -41,13 +44,13 @@ export function MissionStatement() {
                 fontSize: "clamp(1.75rem, 3vw, 2.55rem)",
               }}
             >
-              We&rsquo;re building the{" "}
+              {t("headingPre")}{" "}
               <em className="not-italic text-[#4ECBA5]">
-                infrastructure of trust.
+                {t("headingEm")}
               </em>
             </h2>
 
-            {/* Subheading — Poppins body style, same as FoundingStory paragraphs */}
+            {/* Body paragraphs */}
             <p
               className="leading-[1.8] text-[rgba(13,31,28,0.52)] mb-4"
               style={{
@@ -56,10 +59,7 @@ export function MissionStatement() {
                 maxWidth: "460px",
               }}
             >
-              Home services run on a trillion dollar handshake and for too
-              long, that handshake has been a gamble. Homeowners cross their
-              fingers. Skilled professionals get buried next to unverified
-              strangers with nothing but a phone number.
+              {t("p1")}
             </p>
             <p
               className="leading-[1.8] text-[rgba(13,31,28,0.52)] mb-8"
@@ -69,10 +69,7 @@ export function MissionStatement() {
                 maxWidth: "460px",
               }}
             >
-              We believe reliability shouldn&rsquo;t be luck. Quality
-              shouldn&rsquo;t be invisible. And trust shouldn&rsquo;t be rebuilt
-              from scratch every single time. So we built a system that makes it
-              structural, not accidental.
+              {t("p2")}
             </p>
 
             {/* CTA */}
@@ -82,7 +79,7 @@ export function MissionStatement() {
                 className="inline-flex items-center gap-2 text-[#1F6F5F] text-sm font-semibold border-b border-[#1F6F5F] pb-0.5 hover:opacity-70 transition-opacity duration-200"
                 style={{ fontFamily: "'Poppins', sans-serif" }}
               >
-                Learn more <ArrowRight size={13} strokeWidth={2.5} />
+                {t("learnMore")} <ArrowRight size={13} strokeWidth={2.5} />
               </Link>
             </div>
 
@@ -92,7 +89,7 @@ export function MissionStatement() {
           <div className="relative w-full lg:w-[45%] self-stretch min-h-[420px] flex-shrink-0">
             <Image
               src="/images/about/mission-person-phone.png"
-              alt="Person relaxed, using phone — representing the ease TaskLync brings to hiring trusted professionals"
+              alt={t("alt")}
               fill
               className="object-cover object-center pt-10"
               sizes="(max-width: 1024px) 100vw, 45vw"

@@ -1,25 +1,29 @@
+import { getTranslations } from "next-intl/server";
+
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
-import PageHero from "@/components/sections/PageHero";
 import ProfessionalRequirements from "@/components/sections/safety/Professionalrequirements";
 import SafetyForProfessionals from "@/components/sections/safety/ProSafety";
 import SafetyForHomeowners from "@/components/sections/safety/Safetyforhomeowners";
 import SafetyHero from "@/components/sections/safety/SafetyHero";
 import VettingProcess from "@/components/sections/safety/VettingProcess";
 
-import { generateMetadata } from "@/lib/seo/metadata";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata";
 import {
   buildSchemaGraph,
   buildBreadcrumbSchema,
   buildOrganizationSchema,
 } from "@/lib/seo/schemas";
 
-export const metadata = generateMetadata({
-  title: "Safety & Trust Standards",
-  description:
-    "Every TaskLync professional is background-checked, licensed, and insured. Learn how we verify every pro before they enter your home.",
-  path: "/safety",
-});
+export async function generateMetadata() {
+  const t = await getTranslations("safetyPage");
+
+  return buildMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/safety",
+  });
+}
 
 export default function Page() {
   const schema = buildSchemaGraph([
@@ -40,7 +44,7 @@ export default function Page() {
         }}
       />
 
-      <SafetyHero/>
+      <SafetyHero />
 
       <section className="bg-[#F7F7F5]">
         <div className="w-full">

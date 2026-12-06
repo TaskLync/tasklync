@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import ContactFAQ from "./ContactFAQ";
 import DynamicForm from "@/components/forms/DynamicForm";
 import type { PublicFormDef } from "@/lib/forms/fields";
@@ -11,6 +12,7 @@ import { siteConfig } from "@/config/site";
 export type ContactType = string;
 
 export default function ContactTypeSelector({ forms }: { forms: PublicFormDef[] }) {
+  const t = useTranslations("contactSelector");
   const [selected, setSelected] = useState<ContactType>(
     forms.find((f) => f.slug === "support")?.slug ?? forms[0]?.slug ?? ""
   );
@@ -20,11 +22,14 @@ export default function ContactTypeSelector({ forms }: { forms: PublicFormDef[] 
     return (
       <section id="contact-form" className="bg-[#F7F7F5] px-6 py-16 sm:px-10 lg:px-16">
         <p className="mx-auto max-w-xl text-center font-['Poppins'] text-[14px] leading-[1.7] text-[rgba(13,31,28,0.6)]">
-          Our contact forms are temporarily unavailable. Please email{" "}
-          <a className="text-[#1F6F5F] underline" href={`mailto:${siteConfig.contact.email.support}`}>
-            {siteConfig.contact.email.support}
-          </a>
-          .
+          {t.rich("unavailable", {
+            email: siteConfig.contact.email.support,
+            mail: (chunks) => (
+              <a className="text-[#1F6F5F] underline" href={`mailto:${siteConfig.contact.email.support}`}>
+                {chunks}
+              </a>
+            ),
+          })}
         </p>
       </section>
     );
@@ -33,6 +38,7 @@ export default function ContactTypeSelector({ forms }: { forms: PublicFormDef[] 
   return (
     <section id="contact-form" className="bg-[#F7F7F5] px-6 py-16 sm:px-10 lg:px-16">
       <div className="mx-auto max-w-5xl">
+        {/* Tab titles and descriptions come from the database and are not translated. */}
         <div className="mb-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {forms.map((f) => (
             <button

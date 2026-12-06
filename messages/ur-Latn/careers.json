@@ -1,0 +1,32 @@
+{
+  "careersPage": {
+    "title": "Careers | TaskLync Banane Mein Hamari Madad Karein",
+    "description": "TaskLync Pakistan mein ek ibtidai marhale ka startup hai. Hum aise ba-salahiyat, ambitious logon ki talash mein hain jo zimmedari lena, masail hal karna aur hamare sath aage barhna chahte hon.",
+    "eyebrow": "Careers",
+    "heading": "Hum TaskLync bana rahe hain. Hamare sath shamil hon.",
+    "intro": "Hum aise ba-salahiyat, ambitious logon ki talash mein hain jo ek ibtidai marhale ke startup ka hissa banna chahte hon. Hamein aise log pasand hain jo hissa dalna, zimmedari lena, masail hal karna aur company ke sath aage barhna chahte hon.",
+    "values": {
+      "own": {
+        "t": "Zimmedari lein",
+        "b": "Ibtidai marhale ka matlab hai pehle din se haqeeqi zimmedari."
+      },
+      "solve": {
+        "t": "Haqeeqi masail hal karein",
+        "b": "Pakistan mein ghar ki khidmaat ko ziyada bharosemand banane mein madad karein."
+      },
+      "grow": {
+        "t": "Hamare sath barhein",
+        "b": "Ek chhoti team ke sath kuch banayein aur jaise yeh barhe, aap bhi barhein."
+      }
+    },
+    "openApplications": "Khuli Applications",
+    "apply": "Apply Karein",
+    "noApplications": "Filhal hum website ke zariye applications nahi le rahe. Aap phir bhi hamein <mail>{email}</mail> par likh sakte hain.",
+    "applyButton": "Apply Karein"
+  },
+  "careersDetail": {
+    "allCareers": "Tamam careers",
+    "titleSuffix": "Careers",
+    "defaultDescription": "TaskLync ki team mein shamil hone ke liye apply karein."
+  }
+}

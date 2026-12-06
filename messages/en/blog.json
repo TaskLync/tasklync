@@ -1,0 +1,103 @@
+{
+  "blogIndex": {
+    "title": "Home Services Blog | Tips, Guides & Cost Breakdowns",
+    "description": "Expert guides for homeowners: how to hire the right professional, what home services cost, and how to maintain your home year-round."
+  },
+  "blogHero": {
+    "eyebrow": "The TaskLync Blog",
+    "headingPre": "Home Services,",
+    "headingEm": "Demystified.",
+    "sub": "Expert guides on hiring the right professional, what home services actually cost, and what's happening inside TaskLync."
+  },
+  "blogFilter": {
+    "all": "All Posts"
+  },
+  "blogCategories": {
+    "home-maintenance": "Home Maintenance",
+    "hiring-professionals": "Hiring Professionals",
+    "cost-guides": "Cost Guides",
+    "safety": "Safety & Trust",
+    "local-guides": "Local Service Guides",
+    "professional-growth": "For Professionals",
+    "company": "Company",
+    "people-of-tasklync": "People of TaskLync",
+    "coverage": "Coverage",
+    "purpose": "Purpose",
+    "tech": "Tech",
+    "uncategorized": "Uncategorized"
+  },
+  "blogFeatured": {
+    "featured": "Featured",
+    "readArticle": "Read article"
+  },
+  "blogGrid": {
+    "empty": "No posts found in this category."
+  },
+  "blogPostMeta": {
+    "updated": "Updated {date}",
+    "readTime": "{minutes} min read",
+    "date": "{month} {day}, {year}",
+    "months": {
+      "jan": "January",
+      "feb": "February",
+      "mar": "March",
+      "apr": "April",
+      "may": "May",
+      "jun": "June",
+      "jul": "July",
+      "aug": "August",
+      "sep": "September",
+      "oct": "October",
+      "nov": "November",
+      "dec": "December"
+    }
+  },
+  "blogShare": {
+    "label": "Share:",
+    "copy": "Copy link",
+    "copied": "Copied!"
+  },
+  "blogToc": {
+    "title": "On this page",
+    "ariaLabel": "Table of contents"
+  },
+  "blogAuthor": {
+    "writtenBy": "Written by",
+    "authors": {
+      "tasklync-team": {
+        "title": "Home Services Experts",
+        "bio": "The TaskLync editorial team researches and writes guides to help homeowners hire smarter and professionals grow their business."
+      },
+      "furqan-dev": {
+        "title": "Founder & Product Lead",
+        "bio": "Building TaskLync to make hiring trusted local professionals simpler, faster, and safer for everyone."
+      }
+    }
+  },
+  "blogRelated": {
+    "heading": "Continue Reading"
+  },
+  "blogFaq": {
+    "title": "Frequently Asked Questions"
+  },
+  "blogCta": {
+    "eyebrow": "TaskLync",
+    "headline": "Find a vetted pro near you.",
+    "body": "TaskLync is now serving Faisalabad. Download the app to check which services are available in your area.",
+    "cta": "Download the app"
+  },
+  "blogDownload": {
+    "eyebrow": "Now serving Faisalabad",
+    "heading": "Check what is available near you.",
+    "body": "Download the TaskLync app and see which services have professionals in your area."
+  },
+  "blogPostPage": {
+    "titleSuffix": "TaskLync Blog",
+    "ctaHeadline": "Ready to find a vetted professional?",
+    "ctaBody": "TaskLync is now serving Faisalabad. Download the app to check which services are available in your area.",
+    "ctaButton": "Download the app"
+  },
+  "blogProgress": {
+    "label": "Reading progress"
+  }
+}

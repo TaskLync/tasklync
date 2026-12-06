@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 
 interface Props {
   headline?: string
@@ -8,12 +9,18 @@ interface Props {
   href?: string
 }
 
+/**
+ * Props passed from an MDX article (already written in that article's language) win.
+ * When a prop is missing, the translated default text is used.
+ */
 export function InlineCTA({
-  headline = 'Find a vetted pro near you.',
-  body = 'TaskLync is now serving Faisalabad. Download the app to check which services are available in your area.',
-  cta = 'Download the app',
+  headline,
+  body,
+  cta,
   href = '/download?for=customer',
 }: Props) {
+  const t = useTranslations('blogCta')
+
   return (
     <aside
       className="my-10 rounded-2xl p-6 sm:p-8"
@@ -27,19 +34,19 @@ export function InlineCTA({
         className="text-[11px] font-bold uppercase tracking-[0.12em] mb-2"
         style={{ fontFamily: 'var(--font-poppins)', color: '#1F6F5F' }}
       >
-        TaskLync
+        {t('eyebrow')}
       </p>
       <h3
         className="font-bold tracking-tight mb-2"
         style={{ fontFamily: 'var(--font-fredoka-one)', fontSize: '1.25rem', color: '#0D1F1C' }}
       >
-        {headline}
+        {headline ?? t('headline')}
       </h3>
       <p
         className="text-[14px] leading-[1.7] mb-5"
         style={{ fontFamily: 'var(--font-poppins)', color: 'rgba(13,31,28,0.5)' }}
       >
-        {body}
+        {body ?? t('body')}
       </p>
       <Link
         href={href}
@@ -50,7 +57,7 @@ export function InlineCTA({
           fontFamily: 'var(--font-poppins)',
         }}
       >
-        {cta} <ArrowRight className="w-4 h-4" />
+        {cta ?? t('cta')} <ArrowRight className="w-4 h-4" />
       </Link>
     </aside>
   )

@@ -1,0 +1,75 @@
+{
+  "professionalsPage": {
+    "title": "For Home Service Professionals",
+    "description": "Join TaskLync as a verified professional. Get reliable job leads, guaranteed payments, and a platform that works as hard as you do."
+  },
+  "professionalsHero": {
+    "ariaLabel": "TaskLync For Professionals",
+    "alt": "Confident TaskLync professional standing in front of city buildings in Pakistan, ready to serve homeowners",
+    "eyebrow": "Join as a Professional",
+    "pre": "Your Skills Deserve",
+    "em": "A Bigger Stage",
+    "sub": "Join TaskLync as a verified professional in Faisalabad. Build your reputation, work flexibly and get matched with customers in your area.",
+    "primary": "Download Worker App",
+    "secondary": "See How It Works"
+  },
+  "proSteps": {
+    "eyebrow": "How It Works for Professionals",
+    "headingPre": "Start earning in",
+    "headingEm": "4 simple steps.",
+    "subtitle": "Getting started is fast. From sign up to your first paid job, we guide you every step of the way.",
+    "learnMore": "Learn more about how it works",
+    "goToStep": "Go to step {n}",
+    "steps": {
+      "apply": {
+        "title": "Apply",
+        "description": "Sign up as a professional and submit your basic profile and service categories.",
+        "stat": "Takes 5 minutes",
+        "alt": "TaskLync professional completing online registration and profile setup in Pakistan"
+      },
+      "verify": {
+        "title": "Get Verified",
+        "description": "Complete identity and skill verification to earn your trusted TaskLync badge.",
+        "stat": "Badge in 24 hrs",
+        "alt": "TaskLync professional receiving verified badge after identity and skill check in Pakistan"
+      },
+      "accept": {
+        "title": "Accept Jobs",
+        "description": "Receive job requests matched to your location, skills, and availability in real time.",
+        "stat": "Real time dispatch",
+        "alt": "TaskLync professional viewing and accepting a matched job request on the app in Pakistan"
+      },
+      "paid": {
+        "title": "Get Paid",
+        "description": "Receive secure payments within 24 hours after job completion, directly to your account.",
+        "stat": "Paid within 24 hrs",
+        "alt": "TaskLync professional receiving secure payment to bank account after completing a home service job in Pakistan"
+      }
+    }
+  },
+  "platformBenefits": {
+    "eyebrow": "Platform Benefits",
+    "headingPre": "What we handle",
+    "headingEm": "for you.",
+    "learnMore": "Learn more",
+    "scrollHint": "Scroll to explore",
+    "items": {
+      "scheduling": {
+        "heading": "Scheduling",
+        "alt": "TaskLync smart scheduling system matching professional availability with customer bookings in Pakistan"
+      },
+      "payments": {
+        "heading": "Payments",
+        "alt": "TaskLync secure payment payout processed within 24 hours for professionals in Pakistan"
+      },
+      "chat": {
+        "heading": "In App Chat",
+        "alt": "TaskLync in-app customer communication and messaging for professionals with privacy protection in Pakistan"
+      },
+      "insurance": {
+        "heading": "Insurance Check",
+        "alt": "TaskLync professional identity and insurance validation badge for verified home service providers in Pakistan"
+      }
+    }
+  }
+}

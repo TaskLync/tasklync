@@ -1,0 +1,39 @@
+{
+  "dynamicForm": {
+    "optional": "(ikhtiyari)",
+    "select": "Chunein…",
+    "consentRequired": "Jaari rakhne ke liye Privacy Policy aur Terms qabool karein.",
+    "tooMany": "Bohat ziyada submissions. Barah-e-karam baad mein dobara koshish karein.",
+    "generic": "Kuch ghalat ho gaya. Barah-e-karam dobara koshish karein.",
+    "network": "Network ka masla. Barah-e-karam apna connection check karein aur dobara koshish karein.",
+    "received": "Mosool ho gaya",
+    "agree": "Main <privacy>Privacy Policy</privacy> aur <terms>Khidmat ki Shartein</terms> se ittefaq karta hoon",
+    "submit": "Jama karein",
+    "sending": "Bheja ja raha hai..."
+  },
+  "formValidation": {
+    "required": "{label} lazmi hai",
+    "maxLength": "{label} ziyada se ziyada {max} huroof ka hona chahiye",
+    "minLength": "{label} kam az kam {min} huroof ka hona chahiye",
+    "email": "{label} ek durust email address hona chahiye",
+    "tel": "{label} ek durust phone number hona chahiye",
+    "url": "{label} ek durust link hona chahiye",
+    "urlTooLong": "{label} bohat lamba hai",
+    "number": "{label} ek number hona chahiye",
+    "numberMin": "{label} kam az kam {min} hona chahiye",
+    "numberMax": "{label} ziyada se ziyada {max} hona chahiye",
+    "select": "Barah-e-karam {label} ke liye durust option chunein",
+    "pattern": "{label} umeed ki gayi shakal mein nahi hai"
+  },
+  "formApi": {
+    "notFound": "Form nahi mila",
+    "tooMany": "Bohat ziyada submissions. Barah-e-karam baad mein dobara koshish karein.",
+    "tooLarge": "Submission bohat bari hai",
+    "invalidRequest": "Na-durust request",
+    "inactive": "Yeh form is waqt submissions qabool nahi kar raha.",
+    "invalidInput": "Na-durust input",
+    "saveFailed": "Hum aap ki submission save nahi kar sake. Barah-e-karam dobara koshish karein.",
+    "unexpected": "Ek na-gahani ghalti pesh aayi. Barah-e-karam baad mein dobara koshish karein.",
+    "thanks": "Shukriya."
+  }
+}

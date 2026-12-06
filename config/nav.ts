@@ -1,13 +1,13 @@
 export type NavItem = {
-  label: string;
+  /** Key under the "nav" message namespace (messages/<locale>/core.json). */
+  key: "services" | "professionals" | "howItWorks" | "safety" | "blog";
   href: string;
-  description?: string;
 };
 
 export const NAV_LINKS: NavItem[] = [
-  { label: "Services", href: "/services", description: "Browse all home services" },
-  { label: "Professionals", href: "/for-professionals", description: "Join as a pro" },
-  { label: "How It Works", href: "/how-it-works", description: "See how TaskLync works" },
-  { label: "Safety", href: "/safety", description: "Trust & safety standards" },
-  { label: "Blog", href: "/blog", description: "Home service guides and expert tips for hiring." },
+  { key: "services", href: "/services" },
+  { key: "professionals", href: "/for-professionals" },
+  { key: "howItWorks", href: "/how-it-works" },
+  { key: "safety", href: "/safety" },
+  { key: "blog", href: "/blog" },
 ];

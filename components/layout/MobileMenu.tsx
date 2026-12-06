@@ -2,7 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { NavItem } from "@/config/nav";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 
@@ -13,16 +15,18 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
+  const t = useTranslations("mobileMenu");
+  const tNav = useTranslations("nav");
   const panelRef = useRef<HTMLDivElement>(null);
   const { track } = useAnalytics();
 
   // Focus first focusable element when opened
   useEffect(() => {
     if (!isOpen) return;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       panelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
     }, 50);
-    return () => clearTimeout(t);
+    return () => clearTimeout(timer);
   }, [isOpen]);
 
   // Close on Escape
@@ -56,7 +60,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
         id="mobile-menu"
         role="dialog"
         aria-modal="true"
-        aria-label="Navigation menu"
+        aria-label={t("dialogLabel")}
         aria-hidden={!isOpen}
         style={{
           position: "fixed",
@@ -91,7 +95,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
 
           <button
             onClick={onClose}
-            aria-label="Close navigation menu"
+            aria-label={t("closeAria")}
             style={{
               width: 36,
               height: 36,
@@ -113,7 +117,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
 
         {/* Nav links */}
         <nav
-          aria-label="Mobile navigation"
+          aria-label={t("mobileNav")}
           style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "0 24px" }}
         >
           <div style={{
@@ -125,7 +129,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
             marginBottom: 10,
             fontFamily: "'Poppins', sans-serif",
           }}>
-            Navigation
+            {t("navigation")}
           </div>
 
           <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
@@ -147,7 +151,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
                     textDecoration: "none",
                   }}
                 >
-                  {link.label}
+                  {tNav(`${link.key}.label`)}
                   <span style={{ fontSize: "0.9rem", color: "rgba(31,111,95,0.35)" }}>&rarr;</span>
                 </Link>
               </li>
@@ -157,6 +161,10 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
 
         {/* Bottom CTAs */}
         <div style={{ borderTop: "1px solid rgba(31,111,95,0.08)", padding: "20px" }}>
+          <div style={{ display: "flex", justifyContent: "center", marginBottom: 14 }}>
+            <LanguageSwitcher className="text-[#1F6F5F]" />
+          </div>
+
           <Link
             href="/for-professionals"
             onClick={onClose}
@@ -176,7 +184,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
               boxSizing: "border-box",
             }}
           >
-            For Professionals
+            {t("forProfessionals")}
           </Link>
 
           <Link
@@ -201,7 +209,7 @@ export function MobileMenu({ isOpen, onClose, links }: MobileMenuProps) {
               boxSizing: "border-box",
             }}
           >
-            Download App
+            {t("downloadApp")}
           </Link>
         </div>
       </div>

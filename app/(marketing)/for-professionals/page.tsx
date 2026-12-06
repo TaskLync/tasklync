@@ -1,24 +1,28 @@
+import { getTranslations } from "next-intl/server";
+
 import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
-import PageHero from "@/components/sections/PageHero";
 import PlatformBenefits from "@/components/sections/PlatformBenefits";
 import ProfessionalsHero from "@/components/sections/ProfessionalsHero";
 import ProSteps from "@/components/sections/ProSteps";
 import LaunchCTA from "@/components/sections/LaunchCTA";
 
-import { generateMetadata } from "@/lib/seo/metadata";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata";
 import {
   buildSchemaGraph,
   buildBreadcrumbSchema,
   buildOrganizationSchema,
 } from "@/lib/seo/schemas";
 
-export const metadata = generateMetadata({
-  title: "For Home Service Professionals",
-  description:
-    "Join TaskLync as a verified professional. Get reliable job leads, guaranteed payments, and a platform that works as hard as you do.",
-  path: "/for-professionals",
-});
+export async function generateMetadata() {
+  const t = await getTranslations("professionalsPage");
+
+  return buildMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/for-professionals",
+  });
+}
 
 export default function Page() {
   const schema = buildSchemaGraph([
@@ -39,7 +43,7 @@ export default function Page() {
         }}
       />
 
-      <ProfessionalsHero/>
+      <ProfessionalsHero />
 
       <section className="bg-[#F7F7F5] pt-12">
         <div className="w-full">

@@ -1,0 +1,59 @@
+{
+  "servicesPage": {
+    "title": "Home Services & Task Categories",
+    "description": "From furniture assembly to plumbing basics, browse every home service TaskLync professionals handle. Book trusted local pros in your city."
+  },
+  "servicesHero": {
+    "ariaLabel": "TaskLync Services",
+    "alt": "Spotlessly clean and beautifully maintained home interior showcasing TaskLync professional home services in Pakistan",
+    "eyebrow": "Professional Home Services",
+    "pre": "Your Home Deserves",
+    "em": "Nothing But Tasklync",
+    "sub": "From deep cleaning to repairs and beyond book verified local professionals who treat your home like their own.",
+    "primary": "Book a Service",
+    "secondary": "How It Works"
+  },
+  "serviceGrid": {
+    "eyebrow": "Explore Services",
+    "headingPre": "Professional help for",
+    "headingEm": "every part of your home.",
+    "subtitle": "Trusted professionals across a wide range of home services from quick repairs to full scale installations.",
+    "cta": "Check availability in the app",
+    "goTo": "Go to {name}",
+    "categories": {
+      "plumbing": {
+        "name": "Plumbing",
+        "stat": "2 hr avg. response",
+        "description": "From leaking pipes to full fixture installations, trusted plumbers ready for every repair."
+      },
+      "electrical": {
+        "name": "Electrical",
+        "stat": "Safety certified",
+        "description": "Safe and professional electrical work for lighting, wiring, outlets, and upgrades."
+      },
+      "carpentry": {
+        "name": "Carpentry",
+        "stat": "Handcrafted finish",
+        "description": "Custom woodwork, repairs, shelving, doors, and handcrafted finishing touches."
+      },
+      "carMechanic": {
+        "name": "Car Mechanic",
+        "stat": "Doorstep repairs",
+        "description": "Professional vehicle maintenance and repair for diagnostics, battery issues, and routine servicing."
+      },
+      "cleaning": {
+        "name": "Cleaning",
+        "stat": "4.9★ avg. rating",
+        "description": "Reliable home and office cleaning services tailored to your schedule and lifestyle."
+      },
+      "tvTech": {
+        "name": "TV & Tech",
+        "stat": "Same-day setup",
+        "description": "TV mounting, smart home setup, WiFi optimization, and in-home tech assistance."
+      }
+    }
+  },
+  "pageHero": {
+    "home": "Home"
+  }
+}

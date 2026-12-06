@@ -2,10 +2,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useToast } from "@/components/ui/Toast";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
-import { validateSubmission, type FormFieldDef, type PublicFormDef } from "@/lib/forms/fields";
+import {
+  validateSubmission,
+  type FormFieldDef,
+  type PublicFormDef,
+  type ValidationMessenger,
+} from "@/lib/forms/fields";
 
 const CONTROL =
   "w-full rounded-xl border bg-[#F7F7F5] px-4 font-['Poppins'] text-[13px] text-[#0D1F1C] placeholder:text-[rgba(13,31,28,0.35)] focus:outline-none focus:ring-2 focus:ring-[#1F6F5F]/30";
@@ -18,8 +24,14 @@ function autoComplete(f: FormFieldDef): string | undefined {
 }
 
 export default function DynamicForm({ form, showTitle = true }: { form: PublicFormDef; showTitle?: boolean }) {
+  const t = useTranslations("dynamicForm");
+  const tVal = useTranslations("formValidation");
   const { show } = useToast();
   const { track } = useAnalytics();
+
+  // Field labels, placeholders, options, titles and success messages come from the database
+  // and are intentionally NOT translated. Only the validation sentence around the label is.
+  const messenger: ValidationMessenger = (code, params) => tVal(code, params);
 
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -52,7 +64,7 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
     e.preventDefault();
     if (loading) return;
 
-    const result = validateSubmission(form.fields, values);
+    const result = validateSubmission(form.fields, values, messenger);
     if (!result.ok) {
       setErrors(result.errors);
       const first = form.fields.find((f) => result.errors[f.name]);
@@ -60,7 +72,7 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
       return;
     }
     if (!agree) {
-      show({ message: "Please accept the Privacy Policy and Terms to continue.", variant: "error" });
+      show({ message: t("consentRequired"), variant: "error" });
       return;
     }
 
@@ -78,19 +90,19 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
       const data = await res.json().catch(() => ({}));
 
       if (res.status === 429) {
-        show({ message: "Too many submissions. Please try again later.", variant: "error" });
+        show({ message: t("tooMany"), variant: "error" });
         return;
       }
       if (!res.ok || !data.success) {
         if (data.fieldErrors) setErrors(data.fieldErrors);
-        show({ message: data.error ?? "Something went wrong. Please try again.", variant: "error" });
+        show({ message: data.error ?? t("generic"), variant: "error" });
         return;
       }
 
       track(ANALYTICS_EVENTS.FORM_SUBMITTED, { form: form.slug });
       setDoneMessage(data.message ?? form.successMessage);
     } catch {
-      show({ message: "Network error. Please check your connection and try again.", variant: "error" });
+      show({ message: t("network"), variant: "error" });
     } finally {
       setLoading(false);
     }
@@ -99,7 +111,7 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
   if (doneMessage) {
     return (
       <div role="status" className="rounded-2xl border border-[rgba(31,111,95,0.12)] p-8 text-center">
-        <p className="font-['Fredoka'] text-[18px] font-semibold text-[#1F6F5F]">Received</p>
+        <p className="font-['Fredoka'] text-[18px] font-semibold text-[#1F6F5F]">{t("received")}</p>
         <p className="mx-auto mt-2 max-w-sm font-['Poppins'] text-[14px] leading-[1.7] text-[rgba(13,31,28,0.6)]">
           {doneMessage}
         </p>
@@ -127,7 +139,9 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
           <div key={f.id}>
             <label htmlFor={id(f)} className="mb-1.5 block font-['Poppins'] text-[13px] font-medium text-[#0D1F1C]">
               {f.label}
-              {!f.required && <span className="ml-1 text-[11px] font-normal text-[rgba(13,31,28,0.4)]">(optional)</span>}
+              {!f.required && (
+                <span className="ml-1 text-[11px] font-normal text-[rgba(13,31,28,0.4)]">{t("optional")}</span>
+              )}
             </label>
 
             {f.type === "textarea" ? (
@@ -144,7 +158,7 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
                 onChange={(e) => set(f.name, e.target.value)}
                 className={`${common.className} h-11`}
               >
-                <option value="">Select…</option>
+                <option value="">{t("select")}</option>
                 {f.options.map((o) => (
                   <option key={o} value={o}>
                     {o}
@@ -197,9 +211,28 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
           className="mt-0.5 cursor-pointer"
         />
         <span>
-          I agree to the{" "}
-          <a href="/privacy" className="text-[#1F6F5F] underline">Privacy Policy</a> and{" "}
-          <a href="/terms" className="text-[#1F6F5F] underline">Terms of Service</a>
+          {t.rich("agree", {
+            privacy: (chunks) => (
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1F6F5F] underline"
+              >
+                {chunks}
+              </a>
+            ),
+            terms: (chunks) => (
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1F6F5F] underline"
+              >
+                {chunks}
+              </a>
+            ),
+          })}
         </span>
       </label>
 
@@ -208,7 +241,7 @@ export default function DynamicForm({ form, showTitle = true }: { form: PublicFo
         disabled={loading}
         className="h-12 w-full cursor-pointer rounded-xl bg-[#1F6F5F] font-['Poppins'] text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {loading ? "Sending..." : "Submit"}
+        {loading ? t("sending") : t("submit")}
       </button>
     </form>
   );

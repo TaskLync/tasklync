@@ -4,45 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 
-// ─── Content ──────────────────────────────────────────────────────────────────
+// ─── Content (text lives in messages: companyValues.cards.<id>) ───────────────
 
 const cards = [
-  {
-    image: "/images/about/value-verification-magnifying-glass.png",
-    alt: "Close-up of a person reviewing a document through a magnifying glass — TaskLync verification process",
-    heading: "Verified First",
-    href: "/blog/our-values",
-  },
-  {
-    image: "/images/about/value-tasklync-office-wall-docs.png",
-    alt: "TaskLync team member reviewing documents on an office wall, back toward camera",
-    heading: "Built Here",
-    href: "/blog/our-values",
-  },
-  {
-    image: "/images/about/value-seed-growing-soil.png",
-    alt: "Seed growing from soil — representing professional growth and opportunity on TaskLync",
-    heading: "Grow With Us",
-    href: "/blog/our-values",
-  },
-  {
-    image: "/images/about/value-worker-walking-street.png",
-    alt: "TaskLync professional walking down a street, shot from behind — representing trust and reliability",
-    heading: "Real Trust",
-    href: "/blog/our-values",
-  },
-  {
-    image: "/images/about/value-worker-badge-shirt.png",
-    alt: "Close-up of a TaskLync worker badge on a shirt showing name and TaskLync branding",
-    heading: "Your Name. Our Platform.",
-    href: "/blog/our-values",
-  },
-];
+  { id: "verified", image: "/images/about/value-verification-magnifying-glass.png", href: "/blog/our-values" },
+  { id: "built",    image: "/images/about/value-tasklync-office-wall-docs.png",     href: "/blog/our-values" },
+  { id: "grow",     image: "/images/about/value-seed-growing-soil.png",             href: "/blog/our-values" },
+  { id: "trust",    image: "/images/about/value-worker-walking-street.png",         href: "/blog/our-values" },
+  { id: "name",     image: "/images/about/value-worker-badge-shirt.png",            href: "/blog/our-values" },
+] as const;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ValueCards() {
+  const t = useTranslations("companyValues");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -54,7 +31,7 @@ export function ValueCards() {
           className="inline-block mb-3 text-[#1F6F5F] uppercase text-[11px] font-semibold tracking-[0.14em]"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
-          What We Stand For
+          {t("eyebrow")}
         </span>
         <h2
           className="text-[#0D1F1C] font-bold leading-[1.1] tracking-[-0.025em]"
@@ -63,8 +40,8 @@ export function ValueCards() {
             fontSize: "clamp(1.85rem, 3.4vw, 2.7rem)",
           }}
         >
-          The values behind{" "}
-          <em className="not-italic text-[#4ECBA5]">everything we build.</em>
+          {t("headingPre")}{" "}
+          <em className="not-italic text-[#4ECBA5]">{t("headingEm")}</em>
         </h2>
       </div>
 
@@ -90,7 +67,7 @@ export function ValueCards() {
 
           {cards.map((card) => (
             <div
-              key={card.heading}
+              key={card.id}
               className="value-card group flex-none"
               style={{
                 width: "calc((100%) / 3 - 14px)",
@@ -106,7 +83,7 @@ export function ValueCards() {
                 {/* Image */}
                 <Image
                   src={card.image}
-                  alt={card.alt}
+                  alt={t(`cards.${card.id}.alt`)}
                   fill
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                   sizes="(max-width: 768px) 80vw, 33vw"
@@ -131,7 +108,7 @@ export function ValueCards() {
                       textShadow: "0 1px 8px rgba(0,0,0,0.35)",
                     }}
                   >
-                    {card.heading}
+                    {t(`cards.${card.id}.heading`)}
                   </h3>
                 </div>
 
@@ -142,7 +119,7 @@ export function ValueCards() {
                     className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-semibold text-white border border-white/40 backdrop-blur-sm bg-white/10 hover:bg-white/20 transition-colors duration-200"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
-                    Learn more <ArrowRight size={11} strokeWidth={2.5} />
+                    {t("learnMore")} <ArrowRight size={11} strokeWidth={2.5} />
                   </Link>
                 </div>
 
@@ -161,12 +138,12 @@ export function ValueCards() {
           className="text-[rgba(13,31,28,0.35)] text-[11px] tracking-wide"
           style={{ fontFamily: "'Poppins', sans-serif" }}
         >
-          Scroll to explore
+          {t("scrollHint")}
         </p>
         <div className="flex gap-1.5">
           {cards.map((c, i) => (
             <div
-              key={i}
+              key={c.id}
               className="rounded-full bg-[#1F6F5F]"
               style={{ width: i === 0 ? "18px" : "6px", height: "6px", opacity: i === 0 ? 1 : 0.2 }}
             />

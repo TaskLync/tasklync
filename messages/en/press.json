@@ -1,0 +1,101 @@
+{
+  "pressPage": {
+    "title": "TaskLync Press Kit",
+    "description": "Press kit, media assets, coverage, and contact information for journalists covering TaskLync."
+  },
+  "pressHero": {
+    "ariaLabel": "TaskLync Press Kit",
+    "alt": "Microphone in the foreground with a speaker in the background, representing TaskLync's media presence",
+    "eyebrow": "Press & Media",
+    "pre": "The TaskLync Story,",
+    "em": "Ready to Tell",
+    "sub": "Logos, brand assets, founder bios, and the facts behind Pakistan's fastest growing home services platform, everything you need to cover TaskLync.",
+    "primary": "Download Press Kit",
+    "secondary": "Media Enquiries"
+  },
+  "pressKit": {
+    "eyebrow": "Press Kit",
+    "heading": "Brand and media assets",
+    "sub": "Official TaskLync logos, founder photos, product screenshots, and media resources for publications, articles, interviews, and editorial coverage.",
+    "assetsCount": "{count} Assets",
+    "download": "Download Asset",
+    "categories": {
+      "logos": "Logos"
+    },
+    "items": {
+      "primarySvg": {
+        "name": "Primary Logo",
+        "usage": "Main brand logo for editorial and digital use."
+      },
+      "primaryPng": {
+        "name": "Primary Logo",
+        "usage": "Transparent background version for general use."
+      },
+      "dark": {
+        "name": "Dark Background Logo",
+        "usage": "Optimized for dark surfaces and overlays."
+      },
+      "icon": {
+        "name": "TaskLync Symbol",
+        "usage": "App icon, favicon, and square placements."
+      }
+    }
+  },
+  "pressMentions": {
+    "eyebrow": "Coverage",
+    "heading": "Press and announcements",
+    "sub": "TaskLync is currently in its early stage. This section includes company updates, founder stories, platform announcements, and future media coverage.",
+    "learnMore": "Learn more",
+    "bottom": "Are you a journalist, publication, podcast, or creator interested in covering TaskLync? Reach out at <mail>press@tasklync.pk</mail> for interviews, company information, founder commentary, or media assets.",
+    "items": {
+      "trust": {
+        "heading": "Why TaskLync is building a trust first platform",
+        "alt": "TaskLync trust first platform for home services in Pakistan",
+        "type": "Company Update",
+        "date": "May 2026"
+      },
+      "story": {
+        "heading": "The problem that led to the creation of TaskLync",
+        "alt": "The founder story behind TaskLync",
+        "type": "Story",
+        "date": "March 2026"
+      },
+      "verification": {
+        "heading": "Inside the verification systems built for trust",
+        "alt": "Inside TaskLync's verification systems",
+        "type": "Product",
+        "date": "March 2026"
+      }
+    }
+  },
+  "boilerplate": {
+    "eyebrow": "Company Description",
+    "heading": "Boilerplate copy",
+    "intro": "Use these descriptions for articles, profiles, interviews, company references, and media coverage related to TaskLync. For additional information, contact <mail>press@tasklync.pk</mail>.",
+    "items": {
+      "sentence": {
+        "label": "One sentence",
+        "text": "TaskLync is a trust focused home services platform building a more reliable way for homeowners to connect with verified professionals across Pakistan."
+      },
+      "paragraph": {
+        "label": "One paragraph",
+        "text": "TaskLync is a Pakistan based technology company building a modern platform for home services. The company is focused on improving trust, accountability, and transparency in a category that has historically relied on informal referrals and inconsistent service standards. TaskLync is developing verification systems designed to help homeowners connect with professionals more confidently while giving skilled service providers a platform where quality and reliability matter more than visibility alone."
+      },
+      "extended": {
+        "label": "Extended (for profiles and features)",
+        "text": "TaskLync is a Pakistan based startup building infrastructure for trust in the home services industry. Founded in 2026, the company is focused on creating a platform where homeowners can discover and hire professionals through a more structured and verification driven experience. Rather than operating as a traditional classified marketplace, TaskLync is building systems around accountability, professional standards, and long term platform reliability. The company is in its early stage. It has launched in Faisalabad, Pakistan, and is onboarding professionals gradually while it continues to develop product infrastructure, professional onboarding systems, and marketplace operations."
+      }
+    },
+    "keyFactsTitle": "Key facts for accuracy",
+    "facts": {
+      "founded": { "label": "Founded", "value": "2026" },
+      "hq": { "label": "Headquarters", "value": "Pakistan" },
+      "industry": { "label": "Industry", "value": "Home Services Technology" },
+      "stage": { "label": "Stage", "value": "Early stage, launched in Faisalabad" },
+      "website": { "label": "Website", "value": "tasklync.pk" },
+      "category": { "label": "Category", "value": "Home Services Marketplace" },
+      "focus": { "label": "Focus", "value": "Trust and Verification Infrastructure" },
+      "press": { "label": "Press contact", "value": "press@tasklync.pk" }
+    }
+  }
+}

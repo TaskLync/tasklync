@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl'
 import type { BlogListItem } from '@/types/blog'
 import { PostCard } from './PostCard'
 
@@ -6,6 +7,7 @@ interface Props {
 }
 
 export function RelatedPosts({ posts }: Props) {
+  const t = useTranslations('blogRelated')
   const safePosts = posts.filter(
     (post): post is BlogListItem => !!post && typeof post.slug === 'string'
   )
@@ -25,7 +27,7 @@ export function RelatedPosts({ posts }: Props) {
           color: '#0D1F1C',
         }}
       >
-        Continue Reading
+        {t('heading')}
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

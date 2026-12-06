@@ -37,7 +37,7 @@ export default function TermsPage() {
 
       <LegalLayout
         title="Terms of Service"
-        lastUpdated="24 May 2026"
+        lastUpdated="06 Dec 2026"
         summary="These terms form the contract between you and TaskLync Inc. They apply to all users. Section 4 covers homeowner specific terms. Section 5 covers professional specific terms. If you use the platform, you have accepted these terms."
         sections={TERMS_SECTIONS}
       />

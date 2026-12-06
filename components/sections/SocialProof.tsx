@@ -2,10 +2,18 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { CountUp } from "@/components/motion/CountUp";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
+
+type LabelKey =
+  | "verificationSteps"
+  | "avgBookingTime"
+  | "proAcceptanceRate"
+  | "stepsToBook"
+  | "escrowProtected";
 
 type StatItem =
   | {
@@ -13,22 +21,24 @@ type StatItem =
       target: number;
       suffix?: string;
       prefix?: string;
-      label: string;
+      labelKey: LabelKey;
     }
   | {
       type: "static";
+      /** Plain number, or "always" which is translated. */
       display: string;
-      label: string;
+      translateDisplay?: boolean;
+      labelKey: LabelKey;
     };
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
 const STATS: StatItem[] = [
-  { type: "counter", target: 7,  suffix: "×", label: "Verification Steps"  },
-  { type: "counter", target: 60, suffix: "s", label: "Avg. Booking Time"   },
-  { type: "counter", target: 94, suffix: "%", label: "Pro Acceptance Rate" },
-  { type: "static",  display: "3",      label: "Steps to Book"    },
-  { type: "static",  display: "Always", label: "Escrow Protected" },
+  { type: "counter", target: 7,  suffix: "×", labelKey: "verificationSteps"  },
+  { type: "counter", target: 60, suffix: "s", labelKey: "avgBookingTime"   },
+  { type: "counter", target: 94, suffix: "%", labelKey: "proAcceptanceRate" },
+  { type: "static",  display: "3",      labelKey: "stepsToBook"    },
+  { type: "static",  display: "always", translateDisplay: true, labelKey: "escrowProtected" },
 ];
 
 // ─── useClientSideFlags ───────────────────────────────────────────────────────
@@ -52,9 +62,12 @@ function useClientSideFlags() {
 // ─── StatNumber ───────────────────────────────────────────────────────────────
 
 function StatNumber({ stat, animate }: { stat: StatItem; animate: boolean }) {
+  const t = useTranslations("socialProof");
   const { isMobile, reducedMotion } = useClientSideFlags();
 
-  if (stat.type === "static") return <>{stat.display}</>;
+  if (stat.type === "static") {
+    return <>{stat.translateDisplay ? t(stat.display as "always") : stat.display}</>;
+  }
 
   if (isMobile || reducedMotion) {
     return (
@@ -78,6 +91,7 @@ function StatNumber({ stat, animate }: { stat: StatItem; animate: boolean }) {
 // ─── StatCell ─────────────────────────────────────────────────────────────────
 
 function StatCell({ stat, index, inView }: { stat: StatItem; index: number; inView: boolean }) {
+  const t = useTranslations("socialProof");
   const { reducedMotion } = useClientSideFlags();
 
   return (
@@ -120,7 +134,7 @@ function StatCell({ stat, index, inView }: { stat: StatItem; index: number; inVi
           textAlign: "center" as const,
         }}
       >
-        {stat.label}
+        {t(stat.labelKey)}
       </div>
     </div>
   );

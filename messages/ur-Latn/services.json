@@ -1,0 +1,59 @@
+{
+  "servicesPage": {
+    "title": "Ghar ki Khidmaat aur Task Categories",
+    "description": "Furniture assembly se le kar plumbing ke bunyadi kaamon tak, TaskLync professionals ki di jane wali har ghar ki khidmat dekhein. Apne shehar ke bharosemand local professionals book karein."
+  },
+  "servicesHero": {
+    "ariaLabel": "TaskLync Khidmaat",
+    "alt": "Bilkul saaf suthra aur khoobsurti se sanbhala hua ghar ka andar, jo Pakistan mein TaskLync ki professional ghar ki khidmaat dikhata hai",
+    "eyebrow": "Professional Ghar ki Khidmaat",
+    "pre": "Aap ka Ghar Sirf",
+    "em": "Tasklync Ka Haqdar Hai",
+    "sub": "Deep cleaning se le kar marammat aur is se aage tak, verified local professionals book karein jo aap ke ghar ko apna ghar samajhte hain.",
+    "primary": "Khidmat Book Karein",
+    "secondary": "Kaise Kaam Karta Hai"
+  },
+  "serviceGrid": {
+    "eyebrow": "Khidmaat Dekhein",
+    "headingPre": "Aap ke ghar ke",
+    "headingEm": "har hisse ke liye professional madad.",
+    "subtitle": "Ghar ki mukhtalif khidmaat ke bharosemand professionals, chhoti marammat se le kar bade installations tak.",
+    "cta": "App mein dastiyabi check karein",
+    "goTo": "{name} par jaayein",
+    "categories": {
+      "plumbing": {
+        "name": "Plumbing",
+        "stat": "Ausat jawab 2 ghante",
+        "description": "Tapakte pipes se le kar mukammal fixtures ke installation tak, har marammat ke liye bharosemand plumbers tayyar hain."
+      },
+      "electrical": {
+        "name": "Electrical",
+        "stat": "Safety certified",
+        "description": "Lighting, wiring, outlets aur upgrades ke liye mehfooz aur professional electrical kaam."
+      },
+      "carpentry": {
+        "name": "Carpentry",
+        "stat": "Hath se bani finishing",
+        "description": "Custom lakri ka kaam, marammat, shelving, darwaze aur hath se tayyar kardah finishing."
+      },
+      "carMechanic": {
+        "name": "Car Mechanic",
+        "stat": "Darwaze par marammat",
+        "description": "Diagnostics, battery ke masail aur routine servicing ke liye gari ki professional dekh-bhal aur marammat."
+      },
+      "cleaning": {
+        "name": "Safai",
+        "stat": "Ausat rating 4.9★",
+        "description": "Aap ke schedule aur tarz-e-zindagi ke mutabiq ghar aur daftar ki bharosemand safai ki khidmaat."
+      },
+      "tvTech": {
+        "name": "TV aur Tech",
+        "stat": "Usi din setup",
+        "description": "TV mounting, smart home setup, WiFi behtar banana, aur ghar par tech madad."
+      }
+    }
+  },
+  "pageHero": {
+    "home": "Home"
+  }
+}

@@ -3,107 +3,59 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { DownloadLink } from "@/components/download/DownloadLink";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type TransitionType = "door" | "grid" | "diagonal" | "iris" | "venetian" | "cube";
 
+type SlideId = "booking" | "pros" | "arrive" | "trust" | "pakistan" | "faisalabad";
+
 interface Slide {
+  id: SlideId;
   image: string;
-  alt: string;
-  headline: React.ReactNode;
-  sub: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
+  secondaryHref: string;
   transition: TransitionType;
 }
 
-// ─── Slide Data ───────────────────────────────────────────────────────────────
+// ─── Slide Data (text lives in messages: homeHero.slides.<id>) ────────────────
 
 const SLIDES: Slide[] = [
   {
+    id: "booking",
     image: "tasklync-app-booking-professional-pakistan.png",
-    alt: "Person booking a home service professional on the TaskLync app in Pakistan",
-    headline: (
-      <>
-        Your Home Expert,{" "}
-        <em className="not-italic text-[#4ECBA5]">One Tap Away</em>
-      </>
-    ),
-    sub: "Browse verified professionals nearby and book instantly, all from your phone.",
-    primaryCta: { label: "Download App", href: "/download?for=customer" },
-    secondaryCta: { label: "Find a Pro", href: "/services" },
+    secondaryHref: "/services",
     transition: "door",
   },
   {
+    id: "pros",
     image: "verified-home-service-professional-working-pakistan.png",
-    alt: "Verified TaskLync professional completing a home service job in Pakistan",
-    headline: (
-      <>
-        Top Tier Talent,{" "}
-        <em className="not-italic text-[#4ECBA5]">In Your Home</em>
-      </>
-    ),
-    sub: "Every professional is background verified, rated, and ready to deliver quality work.",
-    primaryCta: { label: "Download App", href: "/download?for=customer" },
-    secondaryCta: { label: "Meet the Pros", href: "/for-professionals" },
+    secondaryHref: "/for-professionals",
     transition: "grid",
   },
   {
+    id: "arrive",
     image: "instant-home-service-booking-confirmation-tasklync.png",
-    alt: "TaskLync professional confirming instant job booking and arrival in Pakistan",
-    headline: (
-      <>
-        Pros Arrive{" "}
-        <em className="not-italic text-[#4ECBA5]">Before You Blink</em>
-      </>
-    ),
-    sub: "Real time dispatch. Fast response. Fair pricing. Zero hidden fees.",
-    primaryCta: { label: "Download App", href: "/download?for=customer" },
-    secondaryCta: { label: "How It Works", href: "/how-it-works" },
+    secondaryHref: "/how-it-works",
     transition: "diagonal",
   },
   {
+    id: "trust",
     image: "homeowner-trusting-tasklync-professional-home-services.png",
-    alt: "Pakistani homeowner confidently welcoming a trusted TaskLync professional",
-    headline: (
-      <>
-        Your Home,{" "}
-        <em className="not-italic text-[#4ECBA5]">Your Trust</em>
-      </>
-    ),
-    sub: "Escrow payments, ID verified pros, and our TaskLync guarantee every single booking.",
-    primaryCta: { label: "Download App", href: "/download?for=customer" },
-    secondaryCta: { label: "Our Guarantee", href: "/safety" },
+    secondaryHref: "/safety",
     transition: "iris",
   },
   {
+    id: "pakistan",
     image: "tasklync-branded-professional-uniform-badge-pakistan.png",
-    alt: "TaskLync branded badge on a professional uniform representing quality and mission",
-    headline: (
-      <>
-        Built for{" "}
-        <em className="not-italic text-[#4ECBA5]">Pakistan&apos;s Homes</em>
-      </>
-    ),
-    sub: "A movement to formalize home services and empower skilled workers across Pakistan.",
-    primaryCta: { label: "Download App", href: "/download?for=customer" },
-    secondaryCta: { label: "Our Story", href: "/blog/our-founding-story" },
+    secondaryHref: "/blog/our-founding-story",
     transition: "venetian",
   },
   {
+    id: "faisalabad",
     image: "tasklync-home-services-coverage-across-pakistan-cities.png",
-    alt: "Aerial view of Faisalabad neighbourhoods where TaskLync is now available",
-    headline: (
-      <>
-        Now Serving{" "}
-        <em className="not-italic text-[#4ECBA5]">Faisalabad</em>
-      </>
-    ),
-    sub: "Download the TaskLync app to check available services in your area. We are expanding across Faisalabad.",
-    primaryCta: { label: "Download App", href: "/download?for=customer" },
-    secondaryCta: { label: "See Coverage", href: "/blog/where-is-tasklync-available-right-now" },
+    secondaryHref: "/blog/where-is-tasklync-available-right-now",
     transition: "cube",
   },
 ];
@@ -256,6 +208,7 @@ function NavArrow({ dir }: { dir: "left" | "right" }) {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function HomeHero() {
+  const t = useTranslations("homeHero");
   const [current, setCurrent] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -361,7 +314,7 @@ export function HomeHero() {
 
   return (
     <section
-      aria-label="TaskLync Hero"
+      aria-label={t("ariaLabel")}
       className="relative h-[60svh] sm:h-[100svh] min-h-[500px] w-full overflow-hidden bg-[#e5ebea]"
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
@@ -377,7 +330,7 @@ export function HomeHero() {
       <Image
         key={slide.image}
         src={`/images/home/${slide.image}`}
-        alt={slide.alt}
+        alt={t(`slides.${slide.id}.alt`)}
         fill
         priority={current === 0}
         loading={current === 0 ? "eager" : "lazy"}
@@ -404,7 +357,8 @@ export function HomeHero() {
           className="mb-4 font-['Fredoka'] font-bold leading-[1.06] tracking-[-0.01em] text-white text-[clamp(2rem,5.5vw,3.75rem)] max-w-[min(620px,92vw)] drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]"
           style={contentStyle(40)}
         >
-          {slide.headline}
+          {t(`slides.${slide.id}.pre`)}{" "}
+          <em className="not-italic text-[#4ECBA5]">{t(`slides.${slide.id}.em`)}</em>
         </h1>
 
         {/* Short description */}
@@ -412,18 +366,18 @@ export function HomeHero() {
           className="mb-8 font-['Poppins'] text-[clamp(0.85rem,1.35vw,1rem)] font-normal leading-[1.6] text-white/70 max-w-[min(420px,85vw)] drop-shadow-[0_1px_8px_rgba(0,0,0,0.5)]"
           style={contentStyle(130)}
         >
-          {slide.sub}
+          {t(`slides.${slide.id}.sub`)}
         </p>
 
         {/* CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3" style={contentStyle(210)}>
-          <DownloadLink audience="customer" label={slide.primaryCta.label} />
+          <DownloadLink audience="customer" label={t(`slides.${slide.id}.primary`)} />
 
           <Link
-            href={slide.secondaryCta.href}
+            href={slide.secondaryHref}
             className="inline-flex items-center gap-[6px] rounded-full border border-white/30 bg-white/10 px-6 py-[11px] font-['Poppins'] text-[0.875rem] font-medium text-white backdrop-blur-sm transition-[background,border-color] duration-200 hover:border-white/55 hover:bg-white/20 active:scale-[0.97]"
           >
-            {slide.secondaryCta.label}
+            {t(`slides.${slide.id}.secondary`)}
             <ChevronRight />
           </Link>
         </div>
@@ -432,7 +386,7 @@ export function HomeHero() {
       {/* ── Arrows — desktop only ── */}
       <button
         type="button"
-        aria-label="Previous slide"
+        aria-label={t("previous")}
         onClick={() => goTo((current - 1 + SLIDES.length) % SLIDES.length)}
         className="absolute left-5 top-1/2 z-30 -translate-y-1/2 hidden lg:flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-[background,border-color] duration-150 hover:border-white/40 hover:bg-black/35"
       >
@@ -441,7 +395,7 @@ export function HomeHero() {
 
       <button
         type="button"
-        aria-label="Next slide"
+        aria-label={t("next")}
         onClick={() => goTo((current + 1) % SLIDES.length)}
         className="absolute right-5 top-1/2 z-30 -translate-y-1/2 hidden lg:flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-sm transition-[background,border-color] duration-150 hover:border-white/40 hover:bg-black/35"
       >
@@ -451,7 +405,7 @@ export function HomeHero() {
       {/* ── Story progress lines ── */}
       <div
         role="tablist"
-        aria-label="Story slides"
+        aria-label={t("storyLabel")}
         className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 gap-[6px] px-0"
         style={{ width: "min(480px, calc(100vw - 48px))" }}
       >
@@ -461,7 +415,7 @@ export function HomeHero() {
             type="button"
             role="tab"
             aria-selected={i === current}
-            aria-label={`Slide ${i + 1}`}
+            aria-label={t("slideN", { n: i + 1 })}
             onClick={() => goTo(i)}
             className="group relative flex-1 h-[3px] rounded-full overflow-hidden bg-white/20 cursor-pointer transition-transform duration-150 hover:scale-y-[1.8]"
           >

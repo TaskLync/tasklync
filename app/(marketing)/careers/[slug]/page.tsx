@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import DynamicForm from "@/components/forms/DynamicForm";
 import { getPublicForms } from "@/lib/forms/server";
 import { generateMetadata as buildMetadata } from "@/lib/seo/metadata";
@@ -12,17 +13,20 @@ type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
+  const t = await getTranslations("careersDetail");
   const form = (await getPublicForms("careers")).find((f) => f.slug === slug);
   if (!form) return {};
   return buildMetadata({
-    title: `${form.title} | Careers`,
-    description: form.description ?? "Apply to join the TaskLync team.",
+    // form.title and form.description come from the database and are not translated.
+    title: `${form.title} | ${t("titleSuffix")}`,
+    description: form.description ?? t("defaultDescription"),
     path: `/careers/${form.slug}`,
   });
 }
 
 export default async function CareersFormPage({ params }: Params) {
   const { slug } = await params;
+  const t = await getTranslations("careersDetail");
   const form = (await getPublicForms("careers")).find((f) => f.slug === slug);
   if (!form) notFound();
 
@@ -30,7 +34,7 @@ export default async function CareersFormPage({ params }: Params) {
     <main className="bg-[#F7F7F5] px-6 pb-24 pt-[130px] sm:px-10 lg:px-16">
       <div className="mx-auto max-w-[760px]">
         <Link href="/careers" className="font-['Poppins'] text-[13px] text-[#1F6F5F] underline underline-offset-2">
-          All careers
+          {t("allCareers")}
         </Link>
         <h1
           className="mt-3 font-['Fredoka'] font-bold leading-[1.1] tracking-[-0.03em] text-[#0D1F1C]"

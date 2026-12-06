@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import {
   getPostBySlug,
@@ -7,6 +8,7 @@ import {
   getRelatedPosts,
 } from "@/lib/content/blog";
 import { extractTOC } from "@/lib/content/toc";
+import type { Locale } from "@/i18n/config";
 
 import { BlogLayout } from "@/components/layout/BlogLayout";
 import { ArticleHeader } from "@/components/blog/ArticleHeader";
@@ -33,12 +35,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("blogPostPage");
 
-  const post = getPostBySlug(slug);
+  const post = getPostBySlug(slug, locale);
   if (!post) return {};
 
   return {
-    title: post.metaTitle ?? `${post.title} | TaskLync Blog`,
+    title: post.metaTitle ?? `${post.title} | ${t("titleSuffix")}`,
     description: post.metaDescription ?? post.excerpt,
 
     alternates: {
@@ -86,11 +90,13 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations("blogPostPage");
 
-  const post = getPostBySlug(slug);
+  const post = getPostBySlug(slug, locale);
   if (!post) notFound();
 
-  const relatedPosts = getRelatedPosts(post.slug);
+  const relatedPosts = getRelatedPosts(post.slug, 3, locale);
   const toc = extractTOC(post.content);
 
   const schema = buildSchemaGraph([
@@ -128,9 +134,9 @@ export default async function BlogPostPage({
         />
 
         <InlineCTA
-          headline="Ready to find a vetted professional?"
-          body="TaskLync is now serving Faisalabad. Download the app to check which services are available in your area."
-          cta="Download the app"
+          headline={t("ctaHeadline")}
+          body={t("ctaBody")}
+          cta={t("ctaButton")}
         />
 
         <AuthorBox author={post.authorData} />

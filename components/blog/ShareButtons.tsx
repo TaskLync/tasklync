@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Link2, Check } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 
 interface Props {
   title: string
@@ -34,6 +35,7 @@ const FacebookIcon = () => (
 )
 
 export function ShareButtons({ title, url }: Props) {
+  const t = useTranslations('blogShare')
   const [copied, setCopied] = useState(false)
 
   function copyLink() {
@@ -45,6 +47,7 @@ export function ShareButtons({ title, url }: Props) {
 
   const encoded = { title: encodeURIComponent(title), url: encodeURIComponent(url) }
 
+  // Network names (Twitter, WhatsApp, LinkedIn, Facebook) are brand names and are not translated.
   const shareLinks = [
     {
       label: 'Twitter',
@@ -100,7 +103,7 @@ export function ShareButtons({ title, url }: Props) {
         className="text-[13px] mr-1"
         style={{ fontFamily: 'var(--font-poppins)', color: 'rgba(13,31,28,0.35)' }}
       >
-        Share:
+        {t('label')}
       </span>
 
       {shareLinks.map(({ label, href, icon }) => (
@@ -124,9 +127,9 @@ export function ShareButtons({ title, url }: Props) {
         onMouseLeave={onLeave}
       >
         {copied ? (
-          <><Check className="w-3.5 h-3.5" style={{ color: '#1F6F5F' }} /> Copied!</>
+          <><Check className="w-3.5 h-3.5" style={{ color: '#1F6F5F' }} /> {t('copied')}</>
         ) : (
-          <><Link2 className="w-3.5 h-3.5" /> Copy link</>
+          <><Link2 className="w-3.5 h-3.5" /> {t('copy')}</>
         )}
       </button>
     </div>
