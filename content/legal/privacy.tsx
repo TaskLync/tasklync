@@ -407,11 +407,14 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         </ul>
         <p>
           <strong>Account deletion.</strong>{" "}
-          <H>You can ask us to delete your account at privacy@tasklync.pk.</H> We will delete or
-          anonymise your data, except records we are required or entitled to keep (such as booking
-          records, records needed for a dispute or investigation, and security logs). Copies in
-          backups are removed as backups are replaced in the ordinary cycle, so deletion may not be
-          instant or complete.
+          <H>
+            You can delete your account online at{" "}
+            <a href="/delete-account">tasklync.pk/delete-account</a> or email privacy@tasklync.pk.
+          </H>{" "}
+          We will delete or anonymise your data, except records we are required or entitled to keep
+          (such as booking records, records needed for a dispute or investigation, and security
+          logs). Copies in backups are removed as backups are replaced in the ordinary cycle, so
+          deletion may not be instant or complete.
         </p>
       </>
     ),

@@ -67,6 +67,7 @@ const NAV_COLUMNS = [
     links: [
       { key: "privacy",        href: "/privacy" },
       { key: "terms",          href: "/terms" },
+      { key: "deleteAccount",  href: "/delete-account" },
       { key: "cookieSettings", href: "/cookies" },
     ],
   },
